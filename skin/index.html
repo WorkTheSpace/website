@@ -306,6 +306,7 @@
 @media(max-width:800px){#wts .idx{grid-template-columns:minmax(0,1fr)}#wts .ix{grid-template-columns:48px minmax(0,1fr)}#wts .ix .n{font-size:26px}}
 #wts .dl .coffee{margin:14px 0 4px}
 #wts .news{display:block}
+#wts .sh.shc{flex-direction:column;align-items:center;text-align:center;gap:10px}
 
 /* round 4: bigger highlight screens, varied reveals, looping chips, carousel entrance */
 @media(min-width:1001px){
@@ -511,14 +512,13 @@
   <section class="sec" id="wts-highlights"><div class="w" id="wts-hl"></div></section>
 
   <section class="sec" id="wts-gallery" style="padding-top:0"><div class="w">
-    <div class="sh"><h2>Screens</h2><p>Drag, swipe or use the arrow keys. Click the front screen to see it full size.</p></div>
+    <div class="sh shc"><h2>Screens</h2><p>Drag, swipe or use the arrow keys. Click the front screen to see it full size.</p></div>
     <div class="cfw">
       <div class="cf" id="wts-track" tabindex="0" aria-roledescription="carousel" aria-label="Screenshots, use the arrow keys to move"></div>
       <button class="ib p" type="button" id="wts-prev" aria-label="Previous screenshot">&#8249;</button>
       <button class="ib n" type="button" id="wts-next" aria-label="Next screenshot">&#8250;</button>
     </div>
     <div class="cfcap" id="wts-cap" aria-live="polite"></div>
-    <div class="days" id="wts-days" aria-label="Choose a screen"></div>
   </div></section>
 
   <section class="sec" id="wts-download" style="padding-top:0"><div class="w">
@@ -586,13 +586,13 @@
      kick:"Rebuilt", h:"Core screens, rebuilt", t:"The screens you open every day, redesigned from the ground up. Same native data, links and buttons, laid out so the important things are where you look first."},
     {imgs:[["data-hub-list","Data Hub"],["shortlist-board","Shortlist Board"],["skin-preferences","Season snapshots"]], kick:"Recruitment", h:"The Recruitment Data Hub", t:"A new home for scouting. One list of every player in the leagues you pick, scored against their own division, with per 90 figures and percentiles. See them as a Shortlist Board of percentile cards, plot any two figures on the Scatter Board, and save season snapshots to look back on any season.",
      rows:[["Find Similar Players, with a similarity score","New"],["Shortlist Board, Scatter Board and comparison","New"],["Season snapshots and a season filter","New"]]},
-    {imgs:[["expert-mode","Expert mode"]], kick:"Expert mode", h:"A new way to play", t:"Turn on Expert mode for a save and player attributes disappear. You judge players the way real clubs do: on per 90 data, percentile charts against their league and position, scouting reports and what you see on the pitch.",
+    {imgs:[["expert-mode","Expert mode profile"],["comparison-expert","Expert mode comparison"]], kick:"Expert mode", h:"A new way to play", t:"Turn on Expert mode for a save and player attributes disappear. You judge players the way real clubs do: on per 90 data, percentile charts against their league and position, scouting reports and what you see on the pitch.",
      rows:[["Attributes hidden, data and reports instead","New"],["Percentile charts against league peers","New"],["Optional, per save","New"]]},
     {imgs:[["manager-profile","My Profile"],["squad-info","Squad Info"]], kick:"Career and squad", h:"Your career and your squad", t:"My Profile gathers your trophy shelf, career totals, job history club by club and league history. Squad Info adds leaders, make-up and live charts under your squad list: top scorers, ratings and minutes, nationalities and age against minutes.",
      rows:[["Trophy shelf and career totals","New"],["Job history and league history","New"],["Squad leaders and live charts","New"]]},
     {imgs:[["club-history","Club History"]], kick:"Club", h:"A proper trophy room", t:"Club History shows each club's biggest honours as featured cards, the full collection, an honours timeline since the club was founded, and an all-time Best XI.",
      rows:[["Featured trophies and collection","New"],["Honours timeline","New"],["All-time Best XI","New"]]},
-    {imgs:[["match-two-panels","Two match player panels"]], kick:"Match", h:"Every player, mid-match", t:"Click a player during a match for his xG, xA, distance, sprints, passing, defending and a heat map, for the match or the whole season.",
+    {imgs:[["match-two-panels","Two players side by side"],["match-greaves","One player in depth"]], kick:"Match", h:"Every player, mid-match", t:"Click a player during a match for his xG, xA, distance, sprints, passing, defending and a heat map, for the match or the whole season.",
      rows:[["xG, xA, distance and sprints","New"],["Passing, defending and heat map","New"],["Match or season view","New"]]}
   ];
 
@@ -694,7 +694,7 @@
   $("wts-qa").innerHTML = QA.map(([t, q, a]) =>
     `<details><summary><small>${esc(t)}</small>${esc(q)}</summary><p>${esc(a).replace("discord.gg/workthespace", '<a href="https://discord.gg/workthespace" target="_blank" rel="noopener">discord.gg/workthespace</a>')}</p></details>`).join("");
 
-  const track = $("wts-track"), row = $("wts-days"), slides = [...track.querySelectorAll(".slide")], cap = $("wts-cap");
+  const track = $("wts-track"), row = document.createElement("div"), slides = [...track.querySelectorAll(".slide")], cap = $("wts-cap");
   const N = SLIDES.length; let cur = 0, prevCur = null;
   const lay = () => slides.forEach((el, i) => {
     let o = (i - cur + N) % N; if (o > N / 2) o -= N;
