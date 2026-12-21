@@ -237,70 +237,77 @@
 #wts .nav{background:linear-gradient(90deg,rgb(42 10 28/.8),rgb(22 22 27/.72) 60%);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
 #wts .prog{position:absolute;left:0;bottom:-1px;height:2px;width:100%;background:linear-gradient(90deg,var(--pink),var(--violet));transform:scaleX(var(--sp,0));transform-origin:0 50%;pointer-events:none}
 
-/* hero: split layout, tilted live screen, drifting colour */
-#wts .hero{min-height:calc(100vh - 94px);min-height:calc(100svh - 94px);background:#0d0911}
-#wts .hero::before{display:none}
-#wts .hero::after{background:radial-gradient(120% 80% at 0% 50%,rgb(13 9 17/.9),transparent 60%),linear-gradient(0deg,var(--bg),transparent 18%)}
-#wts .hero>.w{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(24px,4vw,64px);align-items:center}
+/* hero: the photo set into the header */
+#wts .hero{min-height:min(80vh,780px)}
+#wts .hero::before{z-index:-2}
+#wts .hero .in{max-width:700px}
 #wts .hero h1{font-size:clamp(46px,6.4vw,96px);line-height:.92}
+#wts .hero .ctas{flex-wrap:nowrap}
+#wts .hero .ctas .btn{padding:0 20px;white-space:nowrap}
+@media(max-width:640px){#wts .hero .ctas{flex-wrap:wrap}}
 #wts .wd{display:inline-block}
-#wts .hx{perspective:1400px;--rx:0deg;--ry:0deg;--hs:0}
-#wts .hxf{position:relative;border-radius:12px;overflow:hidden;border:1px solid rgb(255 255 255/.14);box-shadow:0 40px 100px rgb(0 0 0/.6);transform:rotateY(calc((-18deg + var(--ry)) * (1 - var(--hs)))) rotateX(calc((7deg + var(--rx)) * (1 - var(--hs)))) translateY(calc(var(--hs) * -30px)) scale(calc(1 + var(--hs) * .06));transition:transform .25s ease-out;will-change:transform}
-#wts .hxf img{width:100%;height:auto;aspect-ratio:1600/1053;object-fit:cover}
-#wts .hxf::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgb(255 255 255/.12) 45%,transparent 60%);background-size:250% 100%;background-position:calc(100% - var(--gx,50%)) 0;pointer-events:none}
-#wts .blobs{position:absolute;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
-#wts .blobs i{position:absolute;border-radius:50%;filter:blur(90px);opacity:.42}
+#wts .blobs{position:absolute;inset:0;z-index:-3;overflow:hidden;pointer-events:none}
+#wts .blobs i{position:absolute;border-radius:50%;filter:blur(90px);opacity:.5}
 #wts .blobs i:nth-child(1){width:46vw;height:46vw;left:-10vw;top:-16vw;background:#7a0a4a}
-#wts .blobs i:nth-child(2){width:38vw;height:38vw;right:-8vw;bottom:-14vw;background:#4b1d8a}
-#wts .blobs i:nth-child(3){width:26vw;height:26vw;left:38vw;top:30%;background:#b00d3c;opacity:.25}
-@media(max-width:900px){#wts .hero>.w{grid-template-columns:minmax(0,1fr)}#wts .hx{order:2;margin-top:8px}#wts .hxf{transform:none}}
-
-/* stat strip as a moving ticker */
-#wts.mo .stats{overflow:hidden}
-#wts.mo .stats .w.mq{display:flex;width:max-content;max-width:none;padding:0;animation:wtsmq 36s linear infinite}
-#wts.mo .stats .w.mq:hover{animation-play-state:paused}
-#wts.mo .stats .w.mq>div{flex:none;padding:16px 46px;border-left:1px solid var(--line)!important;border-bottom:0!important}
-#wts.mo .stats .w.mq b{display:inline;margin-right:10px}
-@keyframes wtsmq{to{transform:translateX(-50%)}}
+#wts .blobs i:nth-child(2){width:38vw;height:38vw;left:20vw;bottom:-18vw;background:#4b1d8a}
+#wts .blobs i:nth-child(3){width:26vw;height:26vw;left:30vw;top:20%;background:#b00d3c;opacity:.3}
 
 /* section headings */
 #wts .sh h2{font-size:clamp(36px,5vw,68px);line-height:.95}
 
-/* highlights: scroll story with a sticky screen */
-#wts .story .screen{display:none}
-#wts .step{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:clamp(20px,3vw,44px);align-items:center}
+/* highlights: alternating rows that stack as you scroll */
+#wts .step>.in{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:clamp(20px,3vw,48px);align-items:center}
+#wts .step.flip>.in{grid-template-columns:minmax(0,4fr) minmax(0,7fr)}
+#wts .step.flip .pics{order:2}
 #wts .step+.step{margin-top:clamp(40px,6vw,90px)}
-#wts .step:nth-child(even) .pics{order:2}
-#wts .pics{display:grid;gap:12px}
-#wts .pics:has(.shotw+.shotw){grid-template-columns:1fr 1fr}
+#wts .step.duo>.in{grid-template-columns:minmax(0,1fr)}
+#wts .step.duo .pics{display:grid;grid-template-columns:1fr 1fr;gap:clamp(12px,2vw,24px)}
+#wts .step.duo figure{margin:0}
+#wts .step.duo figcaption{display:block;background:none;border:0;padding:12px 2px 0}
+#wts .step.duo figcaption b{display:block;margin-bottom:2px;font:700 20px "Barlow Condensed",sans-serif;text-transform:uppercase}
+#wts .step.duo figcaption span{color:var(--soft)}
+#wts .step.duo .tx{text-align:center;max-width:760px;margin:0 auto}
 #wts .no{display:block;font:800 clamp(64px,7vw,110px)/.8 "Barlow Condensed",sans-serif;color:transparent;-webkit-text-stroke:1.5px rgb(255 255 255/.25);margin-bottom:14px}
 #wts .tx h2{font-size:clamp(32px,3.6vw,52px);margin-bottom:14px;line-height:.95}
 #wts .tx p.t{color:#cfcfd8;font-size:16px}
-#wts .duoc li{display:block}#wts .duoc b{color:var(--ink)}
-@media(max-width:900px){#wts .step{grid-template-columns:minmax(0,1fr)}#wts .step:nth-child(even) .pics{order:0}}
-@media(min-width:1001px){
-  #wts.mo .story{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(30px,5vw,90px)}
-  #wts.mo .story .step{display:flex;align-items:center;min-height:80vh;margin:0}
-  #wts.mo .story .step .pics{display:none}
-  #wts.mo .story .step .tx{opacity:.2;transform:translateY(16px);transition:opacity .5s ease,transform .6s cubic-bezier(.2,.8,.2,1)}
-  #wts.mo .story .step.on .tx{opacity:1;transform:none}
-  #wts.mo .story .step.on .no{-webkit-text-stroke-color:var(--pink)}
-  #wts.mo .story .screen{display:flex;flex-direction:column;justify-content:center;gap:18px;position:sticky;top:94px;height:calc(100vh - 110px);perspective:1600px;--tx:0deg;--ty:0deg}
-  #wts.mo .sf{position:relative;width:100%;aspect-ratio:16/9;transform:rotateX(var(--tx)) rotateY(var(--ty));transition:transform .3s ease-out;transform-style:preserve-3d}
-  #wts.mo .fr{position:absolute;inset:0;border-radius:12px;overflow:hidden;border:1px solid rgb(255 255 255/.14);box-shadow:0 40px 90px rgb(0 0 0/.6);opacity:0;clip-path:inset(100% 0 0 0 round 12px);transform:scale(1.05);transition:clip-path .9s cubic-bezier(.7,0,.2,1),opacity .35s,transform 1s cubic-bezier(.2,.8,.2,1);pointer-events:none}
-  #wts.mo .fr.on{opacity:1;clip-path:inset(0 0 0 0 round 12px);transform:none;pointer-events:auto;z-index:2}
-  #wts.mo .fr img{width:100%;height:100%;object-fit:cover;cursor:zoom-in}
-  #wts.mo .fr.two img:last-child{position:absolute;right:3%;bottom:5%;width:46%;height:auto;aspect-ratio:16/9;border-radius:8px;border:1px solid rgb(255 255 255/.25);box-shadow:0 20px 50px rgb(0 0 0/.7);transform:translateY(30px);opacity:0;transition:transform .8s cubic-bezier(.2,.8,.2,1) .35s,opacity .5s .35s}
-  #wts.mo .fr.two.on img:last-child{transform:none;opacity:1}
-  #wts.mo .rail{display:flex;gap:8px;justify-content:center}
-  #wts.mo .rail i{width:8px;height:8px;border-radius:99px;background:rgb(255 255 255/.2);transition:width .4s,background .3s}
-  #wts.mo .rail i.on{width:28px;background:var(--pink)}
+@media(max-width:900px){#wts .step>.in,#wts .step.flip>.in{grid-template-columns:minmax(0,1fr)}#wts .step.flip .pics{order:0}#wts .step.duo .pics{grid-template-columns:minmax(0,1fr)}}
+@media(min-width:1001px) and (min-height:700px){
+  #wts.mo .story{position:relative}
+  #wts.mo .step{position:sticky;top:94px;height:calc(100vh - 94px);margin:0;display:flex;align-items:center;background:var(--bg);border-top:1px solid var(--line);--q:0}
+  #wts.mo .step:first-child{border-top:0}
+  #wts.mo .step>.in{width:100%;transform:scale(calc(1 - var(--q) * .07));opacity:calc(1 - var(--q) * .75);transform-origin:50% 0;will-change:transform}
+  #wts.mo .step .shotw{clip-path:inset(0 0 0 100% round 8px);transition:clip-path 1.1s cubic-bezier(.7,0,.2,1) .1s}
+  #wts.mo .step:not(.flip) .shotw{clip-path:inset(0 100% 0 0 round 8px)}
+  #wts.mo .step.duo .shotw{clip-path:inset(100% 0 0 0 round 8px)}
+  #wts.mo .step.duo figure+figure .shotw{transition-delay:.3s}
+  #wts.mo .step.on .shotw{clip-path:inset(0 0 0 0 round 8px)}
+  #wts.mo .step .shotw img{transform:scale(1.12);transition:transform 1.6s cubic-bezier(.2,.8,.2,1) .1s}
+  #wts.mo .step.on .shotw img{transform:none}
+  #wts.mo .step .tx>*{opacity:0;transform:translateY(24px);transition:opacity .6s ease,transform .7s cubic-bezier(.2,.8,.2,1)}
+  #wts.mo .step.on .tx>*{opacity:1;transform:none}
+  #wts.mo .step.on .tx>:nth-child(2){transition-delay:.25s}#wts.mo .step.on .tx>:nth-child(3){transition-delay:.35s}#wts.mo .step.on .tx>:nth-child(4){transition-delay:.45s}#wts.mo .step.on .tx>:nth-child(5){transition-delay:.55s}
+  #wts.mo .step.on .no{-webkit-text-stroke-color:var(--pink)}
+  #wts.mo .step .pics.rv,#wts.mo .step .tx.rv{opacity:1;transform:none}
 }
 
-/* new in 1.0: cursor spotlight */
-#wts .nw{overflow:hidden;isolation:isolate}
-#wts .nw::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(260px circle at var(--x,50%) var(--y,50%),rgb(255 15 138/.28),transparent 70%);opacity:0;transition:opacity .3s}
-#wts .nw:hover::before{opacity:1}
+/* new in 1.0: a numbered index instead of boxes */
+#wts .idx{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(24px,4vw,64px);border-top:1px solid var(--line)}
+#wts .ix{position:relative;display:grid;grid-template-columns:64px minmax(0,1fr);gap:8px;padding:22px 8px 22px 0;border-bottom:1px solid var(--line);isolation:isolate}
+#wts .ix::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgb(255 15 138/.14),transparent 80%);transform:scaleX(0);transform-origin:0 50%;transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+#wts .ix:hover::before{transform:none}
+#wts .ix .n{font:800 34px/1 "Barlow Condensed",sans-serif;color:transparent;-webkit-text-stroke:1px rgb(255 255 255/.3);padding-left:6px;transition:color .3s,-webkit-text-stroke-color .3s}
+#wts .ix:hover .n{color:var(--pink);-webkit-text-stroke-color:var(--pink)}
+#wts .ix small{display:block;font:600 11px Inter,sans-serif;text-transform:uppercase;letter-spacing:.14em;color:var(--pink2);margin-bottom:6px}
+#wts .ix b{display:block;font:700 clamp(24px,2.2vw,30px)/1 "Barlow Condensed",sans-serif;text-transform:uppercase;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+#wts .ix:hover b{transform:translateX(6px)}
+#wts .ix p{color:var(--soft);font-size:14px;margin-top:8px!important;max-width:44em}
+@media(max-width:800px){#wts .idx{grid-template-columns:minmax(0,1fr)}#wts .ix{grid-template-columns:48px minmax(0,1fr)}#wts .ix .n{font-size:26px}}
+#wts .dl .coffee{margin:14px 0 4px}
+#wts .news{display:block}
+#wts .step.duo .pics{max-width:min(100%,112vh);margin-inline:auto}
+#wts .step.duo .tx{margin-top:clamp(10px,2vh,24px)}
+#wts .step.duo .no{font-size:clamp(44px,5vw,72px);margin-bottom:8px}
+#wts .step.duo .tx h2{font-size:clamp(28px,3vw,44px)}
 
 /* screens: 3D coverflow */
 #wts .cfw{position:relative;perspective:1700px}
@@ -333,8 +340,6 @@
 #wts .inbox details[open] summary::after{transform:rotate(45deg);background:var(--pink)}
 #wts.mo .inbox details[open] p{animation:wtsup .35s ease both}
 
-/* magnetic buttons */
-#wts.mo .btn,#wts.mo .cont{transition:transform .25s cubic-bezier(.2,.8,.2,1),background-color .15s}
 
 @media(prefers-reduced-motion:no-preference){
   #wts .blobs i:nth-child(1){animation:wtsb1 18s ease-in-out infinite alternate}
@@ -342,7 +347,6 @@
   #wts .blobs i:nth-child(3){animation:wtsb1 26s ease-in-out infinite alternate-reverse}
   #wts.mo .hero h1{animation:none}
   #wts.mo .hero h1 .wd{animation:wtsword .8s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(.3s + var(--d) * 70ms)}
-  #wts.mo .hx{animation:wtsin 1.1s cubic-bezier(.2,.8,.2,1) .2s both}
   #wts .rv.cfw{transform:translateY(60px) scale(.96)}#wts .rv.cfw.on{transform:none}
 }
 @keyframes wtsb1{to{transform:translate(12vw,8vw) scale(1.15)}}
@@ -373,17 +377,9 @@
       <a class="btn alt" href="#wts-gallery">See the screens</a>
     </div>
     <p class="fine">Free. Windows only. One installer, one uninstaller, and your saves are never touched.</p>
-  </div><div class="hx" aria-hidden="true"><div class="hxf"><img id="wts-heroimg" alt="" width="1600" height="1053"></div></div></div>
+  </div></div>
   <div class="blobs" aria-hidden="true"><i></i><i></i><i></i></div></section>
 
-  <div class="stats"><div class="w">
-    <div><b>1.0</b><span>For FM27 27.2.1</span></div>
-    <div><b>Windows</b><span>Steam, Epic, Microsoft Store</span></div>
-    <div><b>1920×1080</b><span>1080p</span></div>
-    <div><b>2560×1440</b><span>1440p</span></div>
-    <div><b>3840×2160</b><span>4K</span></div>
-    <div><b>Free</b><span>No paywall</span></div>
-  </div></div>
 
 
   <section class="sec" id="wts-highlights"><div class="w" id="wts-hl"></div></section>
@@ -409,11 +405,11 @@
     <div class="dl">
       <div class="card">
         <h3>WTS Skin 1.0 <span class="pill">Free</span></h3>
+        <div id="wts-files"></div>
         <div class="coffee">
           <div><strong>Enjoying the skin? Say thanks</strong><small>WTS Skin is free and always will be. If it's made your saves better, you can buy me a coffee as a little thank you. It helps keep the updates coming.</small></div>
           <a class="btn y" href="https://buymeacoffee.com/workthespace" target="_blank" rel="noopener">Buy me a coffee</a>
         </div>
-        <div id="wts-files"></div>
         <details class="rn" id="wts-notes">
           <summary><span><strong>Release notes</strong><small>What's in 1.0, and known issues</small></span><span class="btn alt">Show</span></summary>
           <div class="rnb">
@@ -545,19 +541,17 @@
   const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 
   document.querySelector("#wts .hero").style.setProperty("--hero", `url("${src("hero")}")`);
-  $("wts-heroimg").src = src("hero");
 
   const pics = h => (h.duo ? h.duo.map(d => [d[0], d[1]]) : [[h.img, h.kick]]);
   const imgTag = ([img, cap]) => `<img src="${esc(src(img))}" alt="${esc(cap + " screen in WTS Skin")}" loading="lazy" width="1920" height="1080">`;
-  $("wts-hl").innerHTML = `<div class="story"><div class="steps">${HL.map((h, i) => `<article class="step" data-i="${i}">
-      <div class="pics">${pics(h).map(x => `<div class="shotw">${imgTag(x)}</div>`).join("")}</div>
+  let side = 0;
+  $("wts-hl").innerHTML = `<div class="story">${HL.map((h, i) => `<article class="step${h.duo ? " duo" : (side++ % 2 ? " flip" : "")}" data-i="${i}"><div class="in">
+      <div class="pics">${h.duo ? h.duo.map(([img, cap, txt]) => `<figure><div class="shotw">${imgTag([img, cap])}</div><figcaption><b>${esc(cap)}</b><span>${esc(txt)}</span></figcaption></figure>`).join("")
+                               : `<div class="shotw">${imgTag([h.img, h.kick])}</div>`}</div>
       <div class="tx"><span class="no" aria-hidden="true">${String(i + 1).padStart(2, "0")}</span><p class="kick">${esc(h.kick)}</p><h2>${esc(h.h)}</h2><p class="t">${esc(h.t)}</p>
-      ${h.duo ? `<ul class="ticks duoc">${h.duo.map(([, cap, txt]) => `<li><span><b>${esc(cap)}</b> ${esc(txt)}</span></li>`).join("")}</ul>`
-              : `<ul class="ticks">${h.rows.map(([a, b]) => `<li><span>${esc(a)}</span><em>${esc(b)}</em></li>`).join("")}</ul>`}</div></article>`).join("")}</div>
-    <div class="screen" aria-hidden="true"><div class="sf">${HL.map((h, i) => `<div class="fr${i ? "" : " on"}${h.duo ? " two" : ""}" data-i="${i}">${pics(h).map(imgTag).join("")}</div>`).join("")}</div>
-      <div class="rail">${HL.map((h, i) => `<i class="${i ? "" : "on"}"></i>`).join("")}</div></div></div>`;
+      ${h.duo ? "" : `<ul class="ticks">${h.rows.map(([a, b]) => `<li><span>${esc(a)}</span><em>${esc(b)}</em></li>`).join("")}</ul>`}</div></div></article>`).join("")}</div>`;
 
-  $("wts-news").innerHTML = NEWS.map(([k, b, t]) => `<div class="nw"><i>NEW</i><small>${esc(k)}</small><b>${esc(b)}</b><p>${esc(t)}</p></div>`).join("");
+  $("wts-news").innerHTML = `<ol class="idx">${NEWS.map(([k, b, t], i) => `<li class="ix"><span class="n" aria-hidden="true">${String(i + 1).padStart(2, "0")}</span><div><small>${esc(k)}</small><b>${esc(b)}</b><p>${esc(t)}</p></div></li>`).join("")}</ol>`;
 
   $("wts-days").innerHTML = SLIDES.map(([tag, name], i) =>
     `<button class="day" type="button" data-i="${i}" aria-current="${i === 0}"><small>${esc(tag)}</small><b>${esc(name)}</b></button>`).join("");
@@ -603,12 +597,12 @@
   mark(0);
   // Scroll-in: only for things below the first screen, so nothing on screen at load is hidden.
   if ("IntersectionObserver" in window && matchMedia("(prefers-reduced-motion: no-preference)").matches) {
-    const items = [...document.querySelectorAll("#wts .sh, #wts .nw, #wts .step .tx, #wts .step .pics, #wts .cfw, #wts .dl>.card, #wts .inbox details")];
+    const items = [...document.querySelectorAll("#wts .sh, #wts .ix, #wts .step .tx, #wts .step .pics, #wts .cfw, #wts .dl>.card, #wts .inbox details")];
     const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("on"); io.unobserve(e.target); } }), {rootMargin: "0px 0px -8% 0px"});
     items.forEach((el, i) => {
       if (el.getBoundingClientRect().top < innerHeight) return;
       el.classList.add("rv");
-      if (el.matches(".nw, .inbox details")) el.style.transitionDelay = ((i % 4) * 70) + "ms";
+      if (el.matches(".ix, .inbox details")) el.style.transitionDelay = ((i % 4) * 70) + "ms";
       io.observe(el);
     });
     const sweep = () => items.forEach(el => { if (el.classList.contains("rv") && !el.classList.contains("on") && el.getBoundingClientRect().top < innerHeight * 0.95) el.classList.add("on"); });
@@ -616,7 +610,7 @@
     setTimeout(() => items.forEach(el => el.classList.add("on")), 8000);
   }
   // Lightbox: click any screenshot to see it large; arrows, Esc or click to close.
-  const shots = () => [...document.querySelectorAll(innerWidth > 1000 && root.classList.contains("mo") ? "#wts .sf img, #wts .slide img" : "#wts .shotw img, #wts .slide img")];
+  const shots = () => [...document.querySelectorAll("#wts .shotw img, #wts .slide img")];
   let lb, lbi = 0;
   const show = i => { const all = shots(); lbi = (i + all.length) % all.length; const im = all[lbi]; lb.querySelector("img").src = im.currentSrc || im.src; lb.querySelector("img").alt = im.alt; lb.querySelector("figcaption").textContent = im.alt.replace(/ screen in WTS Skin$/, ""); };
   const close = () => { if (!lb) return; const l = lb; lb = null; l.classList.remove("on"); document.removeEventListener("keydown", key); setTimeout(() => l.remove(), 200); };
@@ -628,51 +622,31 @@
     document.body.appendChild(lb); show(shots().indexOf(im)); document.addEventListener("keydown", key);
     requestAnimationFrame(() => lb && lb.classList.add("on")); lb.querySelector(".x").focus();
   };
-  document.addEventListener("click", e => { const im = e.target.closest("#wts .shotw img, #wts .sf .fr.on img, #wts .slide.on img"); if (!im) return; e.preventDefault(); open(im); });
+  document.addEventListener("click", e => { const im = e.target.closest("#wts .shotw img, #wts .slide.on img"); if (!im) return; e.preventDefault(); open(im); });
   // ===== fluid layer =====
   const clamp01 = v => Math.max(0, Math.min(1, v));
-  const nav = root.querySelector(".nav"), hero = root.querySelector(".hero"), hx = root.querySelector(".hx");
-  const steps = [...root.querySelectorAll(".step")], frs = [...root.querySelectorAll(".fr")], rail = [...root.querySelectorAll(".rail i")];
-  let curStep = -1;
-  const setStep = i => { if (i === curStep) return; curStep = i;
-    steps.forEach((s, j) => s.classList.toggle("on", j === i)); frs.forEach((f, j) => f.classList.toggle("on", j === i)); rail.forEach((r, j) => r.classList.toggle("on", j === i)); };
+  const nav = root.querySelector(".nav");
+  const steps = [...root.querySelectorAll(".step")];
+  const stack = () => MO && innerWidth > 1000 && innerHeight >= 700;
   let rq = 0;
   const onScroll = () => { rq = 0;
     const max = document.documentElement.scrollHeight - innerHeight;
     nav.style.setProperty("--sp", (max > 0 ? scrollY / max : 0).toFixed(4));
-    if (MO) hx.style.setProperty("--hs", clamp01(scrollY / (hero.offsetHeight * 0.8)).toFixed(3));
-    if (steps.length) { let best = 0, bd = Infinity; const mid = innerHeight / 2;
-      steps.forEach((s, j) => { const r = s.getBoundingClientRect(), d = Math.abs(r.top + r.height / 2 - mid); if (d < bd) { bd = d; best = j; } }); setStep(best); }
+    if (!stack()) return;
+    steps.forEach((s, j) => {
+      const r = s.getBoundingClientRect();
+      if (r.top < innerHeight * 0.65) s.classList.add("on");
+      const nx = steps[j + 1], q = nx ? clamp01(1 - (nx.getBoundingClientRect().top - 94) / (innerHeight - 94)) : 0;
+      s.style.setProperty("--q", q.toFixed(3));
+    });
   };
   addEventListener("scroll", () => { if (!rq) rq = requestAnimationFrame(onScroll); }, {passive: true});
   addEventListener("resize", () => { if (!rq) rq = requestAnimationFrame(onScroll); });
   onScroll();
   if (MO) {
-    // hero headline, word by word
-    const h1 = hero.querySelector("h1"); h1.setAttribute("aria-label", h1.textContent);
+    const h1 = root.querySelector(".hero h1"); h1.setAttribute("aria-label", h1.textContent);
     h1.innerHTML = h1.textContent.split(" ").map((w, i) => `<span class="wd" aria-hidden="true" style="--d:${i}">${esc(w)}</span>`).join(" ");
-    // the hero screen and the story screen lean towards the pointer
-    const fine = matchMedia("(pointer: fine)").matches;
-    if (fine) {
-      hero.addEventListener("pointermove", e => { const r = hero.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
-        hx.style.setProperty("--ry", (x * 14).toFixed(2) + "deg"); hx.style.setProperty("--rx", (-y * 10).toFixed(2) + "deg"); hx.style.setProperty("--gx", ((x + .5) * 100).toFixed(1) + "%"); });
-      hero.addEventListener("pointerleave", () => { hx.style.setProperty("--ry", "0deg"); hx.style.setProperty("--rx", "0deg"); });
-      const scr = root.querySelector(".screen");
-      if (scr) { scr.addEventListener("pointermove", e => { const r = scr.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
-          scr.style.setProperty("--ty", (x * 8).toFixed(2) + "deg"); scr.style.setProperty("--tx", (-y * 6).toFixed(2) + "deg"); });
-        scr.addEventListener("pointerleave", () => { scr.style.setProperty("--ty", "0deg"); scr.style.setProperty("--tx", "0deg"); }); }
-      // magnetic buttons
-      root.querySelectorAll(".btn, .cont").forEach(b => {
-        b.addEventListener("pointermove", e => { const r = b.getBoundingClientRect(); b.style.transform = `translate(${((e.clientX - r.left) / r.width - .5) * 10}px,${((e.clientY - r.top) / r.height - .5) * 8}px)`; });
-        b.addEventListener("pointerleave", () => { b.style.transform = ""; });
-      });
-    }
-    // stat strip ticker
-    const sw2 = root.querySelector(".stats .w");
-    if (sw2) { const kids = [...sw2.children]; for (let r = 0; r < 3; r++) kids.forEach(k => { const c = k.cloneNode(true); c.setAttribute("aria-hidden", "true"); sw2.appendChild(c); }); sw2.classList.add("mq"); }
   }
-  // new in 1.0 spotlight
-  root.querySelectorAll(".nw").forEach(c => c.addEventListener("pointermove", e => { const r = c.getBoundingClientRect(); c.style.setProperty("--x", (e.clientX - r.left) + "px"); c.style.setProperty("--y", (e.clientY - r.top) + "px"); }));
 }
 </script>
 </body>
