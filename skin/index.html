@@ -244,7 +244,10 @@
 #wts .hero h1{font-size:clamp(46px,6.4vw,96px);line-height:.92}
 #wts .hero .ctas{flex-wrap:nowrap}
 #wts .hero .ctas .btn{padding:0 20px;white-space:nowrap}
-@media(max-width:640px){#wts .hero .ctas{flex-wrap:wrap}}
+@media(max-width:640px){#wts .hero .ctas{flex-wrap:nowrap}
+#wts .hero .ctas .btn{padding:0 16px;font-size:15px;min-height:46px}
+#wts .hero .btn.go{padding:0 10px 0 16px;gap:10px}
+@media(max-width:1180px){#wts .hero .ctas{flex-wrap:wrap}}}
 #wts .wd{display:inline-block}
 #wts .blobs{position:absolute;inset:0;z-index:-3;overflow:hidden;pointer-events:none}
 #wts .blobs i{position:absolute;border-radius:50%;filter:blur(90px);opacity:.5}
@@ -305,7 +308,14 @@
 #wts .news{display:block}
 
 /* header as FM's own UI: date and clock, inbox, Continue-style download */
-#wts .hero>.w{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(24px,4vw,64px);align-items:center}
+#wts .hero>.w{display:grid;grid-template-columns:minmax(0,12fr) minmax(0,10fr);gap:clamp(28px,4vw,64px);align-items:center}
+#wts .hero .big{width:clamp(160px,15vw,240px);margin-bottom:22px}
+#wts .hero h1{font-size:clamp(44px,5vw,80px);max-width:9em}
+#wts .hero .lead{font-size:17px;max-width:34em;margin:18px 0 26px!important}
+#wts .hero .ctas{flex-wrap:nowrap}
+#wts .hero .ctas .btn{padding:0 16px;font-size:15px;min-height:46px}
+#wts .hero .btn.go{padding:0 10px 0 16px;gap:10px}
+@media(max-width:1180px){#wts .hero .ctas{flex-wrap:wrap}}
 #wts .hero::before{opacity:.45}
 #wts .gm{display:flex;flex-direction:column;gap:10px}
 #wts .clock{align-self:flex-end;display:flex;align-items:center;gap:10px;background:rgb(22 22 27/.85);border:1px solid var(--line);border-radius:4px;padding:6px 6px 6px 12px;backdrop-filter:blur(8px)}
@@ -331,9 +341,12 @@
 #wts #wts-inbox b{display:block;font-size:14px;color:#dcdce2}
 #wts #wts-inbox .mt>span{display:block;font-size:13px;color:var(--soft);line-height:1.4}
 #wts #wts-inbox time{font-size:12px;color:var(--dim);font-variant-numeric:tabular-nums}
-#wts #wts-inbox li.wait{display:none}
-#wts #wts-inbox li.new{animation:wtsmsg .5s cubic-bezier(.2,.8,.2,1) both}
-@keyframes wtsmsg{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:none}}
+#wts #wts-inbox li{display:grid;grid-template-rows:1fr;transition:grid-template-rows .7s cubic-bezier(.2,.8,.2,1),border-color .4s}
+#wts #wts-inbox li>a{overflow:hidden;min-height:0;transition:opacity .6s ease .12s,transform .8s cubic-bezier(.2,.8,.2,1) .05s,padding .7s cubic-bezier(.2,.8,.2,1),background-color .2s}
+#wts #wts-inbox li.wait{grid-template-rows:0fr;border-top-color:transparent}
+#wts #wts-inbox li.wait>a{opacity:0;transform:translateX(28px);padding-block:0}
+#wts #wts-inbox li.new .dot{animation:wtsdot 1.2s ease-out .3s both}
+@keyframes wtsdot{0%{box-shadow:0 0 0 0 rgb(255 15 138/.7)}100%{box-shadow:0 0 0 9px rgb(255 15 138/0)}}
 #wts .btn.go{background:linear-gradient(90deg,#e8127c,#ff2f8e);padding:0 14px 0 22px;gap:14px}
 #wts .btn.go .chev{display:grid;place-items:center;height:30px;padding:0 8px;border-left:1px solid rgb(255 255 255/.35);font-size:20px;line-height:1}
 @media(prefers-reduced-motion:no-preference){#wts .btn.go .chev{animation:wtsnudge 1.6s ease-in-out infinite}}
@@ -446,6 +459,15 @@
     </div>
   </div></div>
   <div class="blobs" aria-hidden="true"><i></i><i></i><i></i></div></section>
+
+  <div class="stats"><div class="w">
+    <div><b>1.0</b><span>For FM27 27.2.1</span></div>
+    <div><b>Windows</b><span>Steam, Epic, Microsoft Store</span></div>
+    <div><b>1920×1080</b><span>1080p</span></div>
+    <div><b>2560×1440</b><span>1440p</span></div>
+    <div><b>3840×2160</b><span>4K</span></div>
+    <div><b>Free</b><span>No paywall</span></div>
+  </div></div>
 
 
 
@@ -732,8 +754,8 @@
     const ul = $("wts-inbox"), un = $("wts-unread");
     ul.innerHTML = INBOX.map(([tag, h, t, href], i) => `<li><a href="${href}"><span class="dot" aria-hidden="true"></span><span class="mt"><small>${esc(tag)}</small><b>${esc(h)}</b><span>${esc(t)}</span></span><time>${String(9 + Math.floor(i * 7 / 10)).padStart(2, "0")}:${String((i * 7 * 6) % 60).padStart(2, "0")}</time></a></li>`).join("");
     const lis = [...ul.children];
-    if (MO) { lis.forEach(li => li.classList.add("wait")); let k = 0;
-      const next = () => { if (k >= lis.length) return; lis[k].classList.remove("wait"); lis[k].classList.add("new"); k++; un.textContent = k; setTimeout(next, k < 2 ? 900 : 700); };
+    if (MO) { ul.style.minHeight = ul.offsetHeight + "px"; lis.forEach(li => li.classList.add("wait")); let k = 0;
+      const next = () => { if (k >= lis.length) return; lis[k].classList.remove("wait"); lis[k].classList.add("new"); k++; un.textContent = k; setTimeout(next, 650); };
       setTimeout(next, 700);
     } else un.textContent = lis.length;
     lis.forEach(li => li.addEventListener("click", () => { if (li.classList.contains("new")) { li.classList.remove("new"); un.textContent = ul.querySelectorAll(".new").length; } }));
