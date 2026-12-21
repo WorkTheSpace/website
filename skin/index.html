@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WTS Skin 1.0 for Football Manager 27 | WorkTheSpace</title>
+<link rel="icon" href="../assets/icon-256.png">
+<meta name="claude:search" content="Landing page for WTS Skin 1.0, a free Windows skin for Football Manager 27. It mirrors the skin itself: a game-style top bar, a main-menu hero with the WTS logo, three highlighted screens, a screenshot carousel framed like the in-game Processing window, supported resolutions, download and install panels, and an inbox-style FAQ.">
+<meta name="description" content="WTS Skin 1.0: a free Windows skin for Football Manager 27. Supports 1920x1080, 2560x1440 and 3840x2160.">
+<style>html{scroll-padding-top:64px;background:#0c0c10}body{margin:0}</style>
+</head>
+<body>
+<!-- WTS Skin 1.0 landing page. Source for both index.html and the Squarespace Code Block (build.py).
+     Image files are looked up under IMG (with IDS for Squarespace's image library folders) (set in the script at the bottom). Everything is scoped to #wts. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+#wts{--logo:url("../assets/wts-logo.png");--bg:#0c0c10;--p1:#16161b;--p2:#1d1d23;--p3:#26262e;--line:rgb(255 255 255/.08);--ink:#f2f2f5;--soft:#a0a0ac;--dim:#6e6e7a;--pink:#ff0f8a;--pink2:#ff3aa0;--violet:#d36bff;--good:#9be15d;--red:#c8102e;
+  background:var(--bg);color:var(--ink);font:15px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;text-align:left;-webkit-font-smoothing:antialiased}
+#wts *{box-sizing:border-box;min-width:0}
+#wts img{max-width:100%;display:block}
+#wts h1,#wts h2,#wts h3{font-family:"Barlow Condensed",Impact,sans-serif;font-weight:700;line-height:1;margin:0;color:var(--ink);text-transform:uppercase;letter-spacing:.01em}
+#wts h1{font-size:clamp(42px,6vw,76px);font-weight:800}
+#wts h2{font-size:clamp(28px,3.2vw,40px)}
+#wts h3{font-size:16px;font-family:Inter,sans-serif;text-transform:none;font-weight:700;letter-spacing:0}
+#wts p{margin:0}
+#wts a{color:inherit}
+#wts a:focus-visible,#wts button:focus-visible{outline:2px solid var(--pink);outline-offset:2px}
+#wts .w{max-width:1360px;margin:0 auto;padding-inline:max(3vw,16px)}
+
+/* top bar, like FM's */
+#wts .nav{background:linear-gradient(90deg,#2a0a1c,#16161b 60%);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}
+#wts .nav .w{display:flex;align-items:center;gap:18px;height:58px}
+#wts .arrows{display:flex;gap:4px}
+#wts .arrows a{width:28px;height:30px;border-radius:4px;background:rgb(255 255 255/.14);display:grid;place-items:center;color:#fff;font-size:14px;text-decoration:none}
+#wts .arrows a:hover{background:var(--pink)}
+#wts .sub a{color:var(--soft);text-decoration:none;flex:none}#wts .sub a:hover{color:#fff}
+#wts .arrows span{width:28px;height:30px;border-radius:4px;background:rgb(255 255 255/.08);display:grid;place-items:center;color:var(--soft);font-size:14px}
+#wts .lg{display:block;background:var(--logo) center/contain no-repeat;aspect-ratio:360/163}
+#wts .logo{height:30px}
+#wts .tabs{display:flex;gap:24px;overflow-x:auto;scrollbar-width:none}
+#wts .tabs a{font:700 16px "Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:.03em;color:#dcdce2;text-decoration:none;white-space:nowrap;padding:18px 0 16px;border-bottom:2px solid transparent}
+#wts .tabs a:hover{color:#fff;border-bottom-color:var(--pink)}
+#wts .cont{margin-left:auto;display:inline-flex;align-items:center;gap:14px;height:38px;padding:0 16px;border-radius:4px;background:linear-gradient(90deg,var(--pink),#ff3d6e);color:#fff;font:700 16px "Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:.03em;text-decoration:none;white-space:nowrap}
+#wts .cont:hover{filter:brightness(1.1)}
+#wts .sub{background:var(--p1);border-bottom:1px solid var(--line)}
+#wts .sub .w{display:flex;gap:22px;height:36px;align-items:center;font-size:13px;color:var(--soft);overflow-x:auto;scrollbar-width:none;white-space:nowrap}
+#wts .sub b{color:var(--ink);font-weight:600}
+#wts .sub span,#wts .sub b{flex:none}
+@media(max-width:860px){#wts .tabs,#wts .arrows{display:none}}
+
+/* hero, like the main menu */
+#wts .hero{position:relative;isolation:isolate;min-height:min(78vh,760px);display:flex;align-items:center;padding-block:56px;background:#160b1a}
+#wts .hero::before{content:"";position:absolute;top:0;bottom:0;right:0;aspect-ratio:2388/1780;max-width:none;z-index:-2;background:var(--hero) center/cover no-repeat;-webkit-mask-image:linear-gradient(90deg,transparent,#000 40%);mask-image:linear-gradient(90deg,transparent,#000 40%)}
+#wts .hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#1a0c1c 0%,#1f0d1d 30%,rgb(31 13 29/.7) 48%,rgb(31 13 29/.15) 66%,transparent 80%),linear-gradient(0deg,var(--bg),transparent 22%)}
+#wts .hero .w{width:100%}
+#wts .hero .in{max-width:620px}
+#wts .hero .big{width:clamp(200px,24vw,320px);margin-bottom:30px}
+#wts .ver{display:inline-flex;align-items:center;gap:10px;margin-bottom:16px;font:700 18px "Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:.04em;border-left:4px solid var(--pink);padding-left:12px}
+#wts .lead{font-size:18px;color:#e4dfe8;margin:20px 0 30px!important}
+#wts .ctas{display:flex;flex-wrap:wrap;gap:10px}
+#wts .btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 24px;border-radius:4px;background:var(--pink);color:#fff;font:700 16px Inter,sans-serif;text-decoration:none;border:0;cursor:pointer}
+#wts .btn:hover{background:var(--pink2)}
+#wts .btn.alt{background:rgb(255 255 255/.08);border:1px solid rgb(255 255 255/.22)}
+#wts .btn.alt:hover{background:rgb(255 255 255/.16)}
+#wts .fine{margin-top:16px!important;font-size:13px;color:#cfc6d4}
+@media(max-width:760px){#wts .hero{min-height:0}#wts .hero::before{left:0;aspect-ratio:auto;background-position:70% top;-webkit-mask-image:none;mask-image:none}#wts .hero::after{background:linear-gradient(90deg,rgb(26 12 28/.94),rgb(26 12 28/.75)),linear-gradient(0deg,var(--bg),transparent 30%)}}
+
+/* stat strip, like the manager profile totals */
+#wts .stats{background:var(--p1);border-block:1px solid var(--line)}
+#wts .stats .w{display:grid;grid-template-columns:repeat(6,minmax(0,1fr))}
+#wts .stats div{padding:16px 8px;text-align:center;border-left:1px solid var(--line)}
+#wts .stats div:first-child{border-left:0}
+#wts .stats b{display:block;font:700 clamp(24px,2.4vw,32px)/1.05 "Barlow Condensed",sans-serif;white-space:nowrap}
+#wts .stats span{font-size:13px;color:var(--soft)}
+@media(max-width:860px){#wts .stats .w{grid-template-columns:repeat(3,minmax(0,1fr))}#wts .stats div:nth-child(4){border-left:0}#wts .stats div:nth-child(-n+3){border-bottom:1px solid var(--line)}}
+
+#wts .sec{padding-block:clamp(40px,5vw,80px)}
+#wts .sh{display:flex;align-items:end;justify-content:space-between;gap:16px;margin-bottom:20px;flex-wrap:wrap}
+#wts .sh p{color:var(--soft);max-width:46em}
+
+/* new in 1.0 */
+#wts .news{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+#wts .nw{position:relative;background:linear-gradient(160deg,#2a0f22,var(--p1) 55%);border:1px solid rgb(255 15 138/.35);border-radius:6px;padding:16px 16px 18px}
+#wts .nw i{position:absolute;top:14px;right:14px;font:700 11px/1 Inter,sans-serif;font-style:normal;letter-spacing:.06em;background:var(--pink);color:#fff;padding:4px 7px;border-radius:3px}
+#wts .nw small{display:block;font-size:11px;color:var(--soft);font-weight:600;text-transform:uppercase;margin-bottom:6px}
+#wts .nw b{display:block;font:700 22px/1.05 "Barlow Condensed",sans-serif;text-transform:uppercase;padding-right:44px}
+#wts .nw p{color:var(--soft);font-size:14px;margin-top:8px!important}
+@media(max-width:1000px){#wts .news{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){#wts .news{grid-template-columns:minmax(0,1fr)}}
+
+/* highlights */
+#wts .hl{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:clamp(20px,3vw,44px);align-items:center}
+#wts .hl+.hl,#wts .duo+.hl{margin-top:clamp(36px,5vw,72px)}
+#wts .duo{margin-top:clamp(36px,5vw,72px)}
+#wts .dh{max-width:760px;margin:0 auto 22px;text-align:center}
+#wts .dh h2{margin-bottom:12px}
+#wts .dh p.t{color:#cfcfd8;font-size:16px}
+#wts .dg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(12px,2vw,24px)}
+#wts .dg figure{margin:0}
+#wts .dg figcaption{background:none;border:0;padding:12px 2px 0;display:block}
+#wts .dg figcaption b{display:block;margin-bottom:2px}
+@media(max-width:800px){#wts .dg{grid-template-columns:minmax(0,1fr)}}
+#wts .hl.flip{grid-template-columns:minmax(0,4fr) minmax(0,7fr)}
+#wts .hl.flip .shotw{order:2}
+#wts .shotw{border-radius:8px;overflow:hidden;border:1px solid var(--line);box-shadow:0 24px 60px rgb(0 0 0/.55);background:var(--p1)}
+#wts .shotw img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
+#wts .kick{font:700 15px "Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:.04em;color:var(--pink);margin-bottom:10px!important}
+#wts .hl h2{margin-bottom:14px}
+#wts .hl p.t{color:#cfcfd8;font-size:16px}
+#wts .ticks{list-style:none;padding:0;margin:16px 0 0}
+#wts .ticks li{padding:7px 10px;border-radius:3px;font-size:14px;display:flex;justify-content:space-between;gap:12px;margin:0}
+#wts .ticks li:nth-child(odd){background:rgb(255 255 255/.03)}
+#wts .ticks em{font-style:normal;color:var(--good);font-weight:600;white-space:nowrap}
+@media(max-width:900px){#wts .hl,#wts .hl.flip{grid-template-columns:minmax(0,1fr)}#wts .hl.flip .shotw{order:0}}
+
+/* gallery, framed like the Processing window */
+#wts .modal{border:2px solid var(--red);border-radius:8px;overflow:hidden;background:var(--p1);box-shadow:0 30px 80px rgb(0 0 0/.6)}
+#wts .mh{display:flex;align-items:center;gap:14px;padding:12px 16px;background:linear-gradient(90deg,#b30d2a,#5c0818)}
+#wts .mh h2{font-size:clamp(22px,2.6vw,30px)}
+#wts .ring{width:20px;height:20px;border-radius:50%;border:3px solid rgb(255 255 255/.35);border-top-color:#fff;flex:none}
+#wts .stage{position:relative}
+#wts .ov{position:absolute;left:0;right:0;top:0;aspect-ratio:16/9;display:flex;align-items:center;justify-content:space-between;padding:0 14px;pointer-events:none}
+#wts .ib{pointer-events:auto;width:52px;height:52px;border-radius:50%;border:1px solid rgb(255 255 255/.3);background:rgb(12 12 16/.72);color:#fff;font-size:28px;line-height:1;cursor:pointer;display:grid;place-items:center;backdrop-filter:blur(4px);box-shadow:0 6px 20px rgb(0 0 0/.5);transition:background-color .2s,transform .2s}
+#wts .ib:hover{background:var(--pink);transform:scale(1.08)}
+@media(max-width:560px){#wts .ib{width:40px;height:40px;font-size:22px}#wts .ov{padding:0 8px}}
+#wts .days{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(max-content,1fr);gap:8px;padding:12px;border-top:1px solid var(--line);overflow-x:auto;scrollbar-width:thin;scrollbar-color:#3a3a44 transparent}
+#wts .day{all:unset;box-sizing:border-box;cursor:pointer;min-height:70px;min-width:150px;padding:10px 16px;border-radius:4px;background:var(--p2);display:flex;flex-direction:column;justify-content:space-between;gap:8px;border-left:3px solid transparent}
+#wts .day:hover{background:var(--p3)}
+#wts .day:focus-visible{outline:2px solid var(--pink)}
+#wts .day small{font-size:11px;color:var(--soft);font-weight:600;text-transform:uppercase}
+#wts .day b{font:700 19px/1 "Barlow Condensed",sans-serif;text-transform:uppercase;color:var(--ink);white-space:nowrap}
+#wts .day[aria-current=true]{background:var(--red);border-left-color:#fff}
+#wts .day[aria-current=true] small{color:#ffd6de}
+#wts .track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;background:#08080b;align-items:flex-start}
+#wts .track::-webkit-scrollbar{display:none}
+#wts .slide{flex:0 0 100%;scroll-snap-align:start;margin:0}
+#wts .slide a{display:block}
+#wts .slide img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;background:#101015}
+#wts figcaption{display:flex;gap:16px;align-items:baseline;flex-wrap:wrap;padding:14px 16px;background:var(--p1);border-top:1px solid var(--line)}
+#wts figcaption b{font:700 20px "Barlow Condensed",sans-serif;text-transform:uppercase}
+#wts figcaption span{color:var(--soft)}
+
+/* panels, like FM's cards */
+#wts .card{background:var(--p1);border-radius:6px;padding:18px;border:1px solid var(--line)}
+#wts .card>h3{margin-bottom:10px}
+#wts .dl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+#wts .coffee{margin-top:10px;display:flex;flex-wrap:wrap;gap:16px 28px;align-items:center;justify-content:space-between;background:linear-gradient(135deg,rgb(255 242 0/.10),var(--p1) 60%);border-color:rgb(255 242 0/.28)}
+#wts .coffee>div{flex:1 1 420px}
+#wts .btn.y{background:#fff200;color:#111}
+#wts .btn.y:hover{background:#fff76a}
+#wts .pill{display:inline-block;padding:3px 10px;border-radius:999px;background:var(--pink);color:#fff;font-weight:700;font-size:13px;margin-left:6px;vertical-align:1px}
+#wts .file{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;padding:14px 0;border-top:1px solid var(--line)}
+#wts .file:first-child{border-top:0}
+#wts .file strong{display:block;font-size:17px}
+#wts .file small{color:var(--soft);font-size:13px}
+#wts .rn{border-top:1px solid var(--line)}
+#wts .rn summary{list-style:none;cursor:pointer;display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;padding:14px 0}
+#wts .rn summary::-webkit-details-marker{display:none}
+#wts .rn summary strong{display:block;font-size:17px}
+#wts .rn summary small{color:var(--soft);font-size:13px}
+#wts .rn[open] summary .btn{background:var(--p3)}
+#wts .rnb{background:var(--p2);border-radius:4px;padding:14px 16px;margin-bottom:6px}
+#wts .rnb ul{margin:0;padding-left:18px;color:#d4d4dc;font-size:14px}
+#wts .rnb li{margin:5px 0}
+@media(prefers-reduced-motion:no-preference){#wts .rn[open] .rnb{animation:wtsup .35s ease both}}
+#wts .req{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}
+#wts .req div{background:var(--p2);border-radius:4px;padding:10px 6px;text-align:center}
+#wts .req b{display:block;font:700 22px/1.1 "Barlow Condensed",sans-serif;white-space:nowrap}
+#wts .req span{font-size:12px;color:var(--soft)}
+#wts .fx{display:grid;grid-template-columns:70px minmax(0,1fr);gap:12px;padding:11px 0;border-top:1px solid var(--line);font-size:14px}
+#wts .card>h3+.fx{border-top:0}
+#wts .fx b{font:700 16px "Barlow Condensed",sans-serif;text-transform:uppercase;color:var(--violet)}
+#wts .fx span{color:var(--soft)}
+#wts .fx strong{color:var(--ink);display:block;font-weight:600}
+#wts code{background:var(--p3);padding:1px 6px;border-radius:3px;font-size:13px;overflow-wrap:anywhere;color:var(--ink)}
+#wts .note{font-size:13px;color:var(--soft);margin-top:12px!important}
+@media(max-width:900px){#wts .dl{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:420px){#wts .req b{font-size:18px}}
+
+/* questions, like the inbox */
+#wts .inbox details{border-top:1px solid var(--line);padding:12px 8px}
+#wts .inbox details:first-child{border-top:0}
+#wts .inbox summary{cursor:pointer;list-style:none;font-weight:600;font-size:16px}
+#wts .inbox summary::-webkit-details-marker{display:none}
+#wts .inbox summary small{display:block;color:var(--dim);font-size:12px;font-weight:500;margin-bottom:2px}
+#wts .inbox details[open]{background:rgb(255 255 255/.03)}
+#wts .inbox details p{color:var(--soft);margin-top:8px!important;max-width:64em}
+
+#wts .foot{border-top:1px solid var(--line);padding-block:28px;font-size:12px;color:var(--dim);text-align:center}
+#wts .foot .fl{height:26px;margin:0 auto 14px;opacity:.9}
+@media(prefers-reduced-motion:no-preference){#wts .ring{animation:wtsspin 1.1s linear infinite}}
+@keyframes wtsspin{to{transform:rotate(360deg)}}
+/* motion (off when the viewer prefers less motion) */
+@media(prefers-reduced-motion:no-preference){
+  #wts .hero::before{animation:wtszoom 18s ease-out both}
+  #wts .hero .big{animation:wtsslash .9s cubic-bezier(.2,.8,.2,1) both}
+  #wts .hero .ver,#wts .hero h1,#wts .hero .lead,#wts .hero .ctas,#wts .hero .fine{animation:wtsup .7s cubic-bezier(.2,.8,.2,1) both}
+  #wts .hero .ver{animation-delay:.25s}#wts .hero h1{animation-delay:.35s}#wts .hero .lead{animation-delay:.45s}#wts .hero .ctas{animation-delay:.55s}#wts .hero .fine{animation-delay:.65s}
+  #wts .btn:not(.alt){background-image:linear-gradient(110deg,transparent 35%,rgb(255 255 255/.28) 50%,transparent 65%);background-size:200% 100%;background-repeat:no-repeat;animation:wtsshine 4.5s ease-in-out 1.2s infinite}
+  #wts .cont{background-image:linear-gradient(110deg,transparent 35%,rgb(255 255 255/.28) 50%,transparent 65%),linear-gradient(90deg,var(--pink),#ff3d6e);background-size:200% 100%,100% 100%;background-repeat:no-repeat;animation:wtsshine 4.5s ease-in-out 1.2s infinite}
+  #wts .nw i{animation:wtspulse 2.4s ease-in-out infinite}
+  #wts .nw,#wts .shotw,#wts .card,#wts .day{transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease,background-color .2s}
+  #wts .nw:hover{transform:translateY(-4px);border-color:var(--pink);box-shadow:0 14px 30px rgb(255 15 138/.18)}
+  #wts .shotw:hover{transform:translateY(-4px) scale(1.01);box-shadow:0 30px 70px rgb(0 0 0/.65)}
+  #wts .day:hover{transform:translateY(-2px)}
+  #wts .rv{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.8,.2,1)}
+  #wts .rv.l{transform:translateX(-40px)}#wts .rv.r{transform:translateX(40px)}
+  #wts .rv.on{opacity:1;transform:none}
+}
+@keyframes wtszoom{from{transform:scale(1.08)}to{transform:scale(1)}}
+@keyframes wtsslash{from{opacity:0;transform:translateX(-60px) skewX(-12deg)}to{opacity:1;transform:none}}
+@keyframes wtsup{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes wtsshine{0%{background-position:150% 0,0 0}30%,100%{background-position:-50% 0,0 0}}
+@keyframes wtspulse{0%,100%{box-shadow:0 0 0 0 rgb(255 15 138/.55)}50%{box-shadow:0 0 0 6px rgb(255 15 138/0)}}
+</style>
+
+<div id="wts">
+  <div class="nav"><div class="w">
+    <div class="arrows"><a href="../" aria-label="Back to WorkTheSpace">&#8249;</a><span aria-hidden="true">&#8250;</span></div>
+    <a href="#wts-top" aria-label="WTS Skin, back to top"><span class="logo lg" role="img" aria-label="WTS"></span></a>
+    <div class="tabs">
+      <a href="#wts-highlights">Highlights</a><a href="#wts-new">New in 1.0</a><a href="#wts-gallery">Screens</a><a href="#wts-download">Download</a><a href="#wts-faq">Questions</a>
+    </div>
+    <a class="cont" href="#wts-download">Download 1.0 <span aria-hidden="true">&#187;</span></a>
+  </div></div>
+  <div class="sub"><div class="w"><a href="../">WorkTheSpace</a><b>WTS Skin</b><span>Version 1.0</span><span>Football Manager 27 · 27.2.1</span><span>Windows: Steam, Epic, Microsoft Store</span><span>1920×1080 · 2560×1440 · 3840×2160</span></div></div>
+
+  <section class="hero" id="wts-top"><div class="w"><div class="in">
+    <span class="big lg" role="img" aria-label="WTS Skin"></span>
+    <div class="ver">Version 1.0 · FM27 27.2.1 · Windows</div>
+    <h1>Football Manager 27, rebuilt</h1>
+    <p class="lead">WTS Skin redesigns the screens you live in and adds ones FM doesn't have: a Recruitment Data Hub with similar-player search and season snapshots, Squad Info, a career profile and a club trophy room. Every native button, link and figure is kept.</p>
+    <div class="ctas">
+      <a class="btn" href="#wts-download">Download WTS Skin 1.0</a>
+      <a class="btn alt" href="#wts-gallery">See the screens</a>
+    </div>
+    <p class="fine">Free. Windows only. One installer, one uninstaller, and your saves are never touched.</p>
+  </div></div></section>
+
+  <div class="stats"><div class="w">
+    <div><b>1.0</b><span>For FM27 27.2.1</span></div>
+    <div><b>Windows</b><span>Steam, Epic, Microsoft Store</span></div>
+    <div><b>1920×1080</b><span>1080p</span></div>
+    <div><b>2560×1440</b><span>1440p</span></div>
+    <div><b>3840×2160</b><span>4K</span></div>
+    <div><b>Free</b><span>No paywall</span></div>
+  </div></div>
+
+
+  <section class="sec" id="wts-highlights"><div class="w" id="wts-hl"></div></section>
+
+  <section class="sec" id="wts-new" style="padding-top:0"><div class="w">
+    <div class="sh"><h2>New in WTS Skin 1.0</h2><p>Not just a new look: these are screens and tools Football Manager 27 doesn't have.</p></div>
+    <div class="news" id="wts-news"></div>
+  </div></section>
+
+  <section class="sec" id="wts-gallery" style="padding-top:0"><div class="w">
+    <div class="modal">
+      <div class="mh">
+        <span class="ring" aria-hidden="true"></span>
+        <h2>Screens</h2>
+      </div>
+      <div class="stage">
+        <div class="track" id="wts-track" tabindex="0" aria-label="Screenshots, use the arrow keys to move"></div>
+        <div class="ov">
+          <button class="ib" type="button" id="wts-prev" aria-label="Previous screenshot">&#8249;</button>
+          <button class="ib" type="button" id="wts-next" aria-label="Next screenshot">&#8250;</button>
+        </div>
+      </div>
+      <div class="days" id="wts-days" aria-label="Choose a screen"></div>
+    </div>
+  </div></section>
+
+  <section class="sec" id="wts-download" style="padding-top:0"><div class="w">
+    <div class="sh"><h2>Download</h2></div>
+    <div class="dl">
+      <div class="card">
+        <h3>WTS Skin 1.0 <span class="pill">Free</span></h3>
+        <div id="wts-files"></div>
+        <details class="rn" id="wts-notes">
+          <summary><span><strong>Release notes</strong><small>What's in 1.0, and known issues</small></span><span class="btn alt">Show</span></summary>
+          <div class="rnb">
+            <p class="kick">Version 1.0 · for FM27 27.2.1</p>
+            <ul id="wts-rn"></ul>
+            <p class="kick" style="margin-top:14px!important">Known issues</p>
+            <ul>
+              <li>English is fully supported. In other languages, some of the newer WTS screens and settings show in English.</li>
+              <li>Only 1920×1080, 2560×1440 and 3840×2160 are officially supported.</li>
+            </ul>
+          </div>
+        </details>
+        <h3 style="margin-top:18px">Officially supported resolutions</h3>
+        <div class="req">
+          <div><b>1920×1080</b><span>Full HD, 1080p</span></div>
+          <div><b>2560×1440</b><span>QHD, 1440p</span></div>
+          <div><b>3840×2160</b><span>4K UHD</span></div>
+        </div>
+        <p class="note">For Football Manager 27 version 27.2.1 on Windows: Steam, Epic Games Store and Microsoft Store (Windows Store) editions. Other resolutions and macOS are not supported in 1.0.</p>
+      </div>
+      <div class="card">
+        <h3>Install</h3>
+        <div class="fx"><b>Step 1</b><div><strong>Close Football Manager 27 and unzip</strong><span>Right click the ZIP and choose Extract All.</span></div></div>
+        <div class="fx"><b>Step 2</b><div><strong>Run Install WTS Skin.bat</strong><span>It finds the game and backs up every file it replaces before installing.</span></div></div>
+        <div class="fx"><b>Step 3</b><div><strong>Choose the skin</strong><span>In game, open Preferences, Interface, and pick WTS Skin. Its own settings are in the WTS Skin tab.</span></div></div>
+        <p class="note">To remove it, run <code>Uninstall WTS Skin.bat</code>. It puts back every file it replaced.</p>
+      </div>
+    </div>
+    <div class="card coffee">
+      <div><h3>Enjoying the skin? Say thanks</h3><p class="note">WTS Skin is free and always will be. If it's made your saves better, you can buy me a coffee as a little thank you. It helps keep the updates coming.</p></div>
+      <a class="btn y" href="https://buymeacoffee.com/workthespace" target="_blank" rel="noopener">Buy me a coffee</a>
+    </div>
+  </div></section>
+
+  <section class="sec" id="wts-faq" style="padding-top:0"><div class="w" style="max-width:1000px">
+    <div class="sh"><h2>Questions</h2></div>
+    <div class="card inbox" id="wts-qa"></div>
+  </div></section>
+
+  <div class="foot"><div class="w"><span class="fl lg" aria-hidden="true"></span>WTS Skin is an unofficial, community-created modification for Football Manager. It is not affiliated with or endorsed by Sports Interactive or SEGA. All trademarks belong to their respective owners. No game files are distributed: the installer works from your own copy of the game.</div></div>
+</div>
+
+<script>
+{
+  // Where the screenshot files live: "img/" next to the page, or your Squarespace file links.
+  const IMG = "../assets/skin/", IDS = {};
+  const src = n => IDS[n] ? IMG + IDS[n] + "/wts-" + n + ".jpg" : IMG + "wts-" + n + ".jpg";
+
+  // Downloads. Replace these once the 1.0 release is uploaded.
+  const FILES = [
+    {name:"WTS Skin 1.0 with Stadium Pack", note:"Skin, installer and uninstaller, plus the stadium photo pack. Larger ZIP.", url:"https://github.com/OWNER/wts-skin-site/releases/latest/download/WTS-Skin-1.0-Stadium-Pack.zip", label:"Download with Stadium Pack"},
+    {name:"WTS Skin 1.0 without Stadium Pack", note:"Skin, installer and uninstaller only. Smaller ZIP.", url:"https://github.com/OWNER/wts-skin-site/releases/latest/download/WTS-Skin-1.0.zip", label:"Download without Stadium Pack", alt:true}
+  ];
+
+  const HL = [
+    {img:"manager-profile", kick:"Career", h:"Your whole career on one page", t:"My Profile gathers your trophy shelf, career totals, job history club by club, league history, coaching badges, contract and relationships.",
+     rows:[["Trophy shelf and career totals","New"],["Job history by club and season","New"],["League history chart","New"]]},
+    {duo:[["player-profile","Player profile","Attributes, attribute shape, positions, percentiles and career, in one view."],["club-overview","Club overview","Identity, results, fixtures, first team, kits, finances, transfers and honours."]],
+     kick:"Rebuilt", h:"Core screens, rebuilt", t:"The screens you open every day, redesigned from the ground up. Same native data, links and buttons, laid out so the important things are where you look first."},
+    {img:"data-hub-list", kick:"Recruitment", h:"The Recruitment Data Hub", t:"A new home for scouting. One list of every player in the leagues you pick, scored against their own division, with per 90 figures, percentiles and a pizza chart for whoever you select.",
+     rows:[["Find Similar Players, with a similarity score","New"],["Scored against each player's own division","New"],["Quick filters, saved views and Edit Search","New"]]},
+    {img:"shortlist-board", kick:"Recruitment", h:"Scout with data", t:"See the same players as a Shortlist Board of percentile cards, plot any two figures on the Scatter Board, or put two players side by side.",
+     rows:[["Shortlist Board and Scatter Board","New"],["Percentile pizza charts","New"],["Player comparison","New"]]},
+    {img:"skin-preferences", kick:"Season snapshots", h:"Look back at any season", t:"Save a snapshot of the leagues you track, by hand, at season end or every month. Pick a saved season from the Data Hub's season filter and every list, chart and hover card shows that season. Snapshots are kept in your WTS Skin Data folder.",
+     rows:[["Season filter across the Data Hub","New"],["Season-end and monthly snapshots","New"],["Your own percentile colours","New"]]},
+    {img:"squad-info", kick:"Squad", h:"Squad Info", t:"Under your squad list, Squad Info adds leaders, make-up and live charts: top scorers, assists, ratings and minutes, a rating against minutes scatter, nationalities and age against minutes. Expand it or open it full screen.",
+     rows:[["Squad leaders","New"],["Rating, minutes and age charts","New"],["Nationalities and languages","New"]]},
+    {img:"club-history", kick:"Club", h:"A proper trophy room", t:"Club History shows each club's biggest honours as featured cards, the full collection, an honours timeline since the club was founded, and an all-time Best XI.",
+     rows:[["Featured trophies and collection","New"],["Honours timeline","New"],["All-time Best XI","New"]]}
+  ];
+
+  const SLIDES = [
+    ["Club","Overview","club-overview","Club identity, results, fixtures, first team, kits, finances, transfers and honours."],
+    ["Career","My Profile","manager-profile","Trophies, career totals, job history and league history."],
+    ["Recruitment","Data Hub","data-hub-list","Every player in your chosen leagues, scored, with similar players and interest filters."],
+    ["Player","Profile","player-profile","Attributes, attribute shape, positions, percentiles and career."],
+    ["Club","History","club-history","Trophy room, honours timeline and all-time Best XI."],
+    ["Recruitment","Scatter Board","data-hub-scatter","Plot any two per 90 figures across the leagues you choose."],
+    ["Recruitment","Shortlist Board","shortlist-board","Every target as a percentile card."],
+    ["Recruitment","Comparison","player-comparison","Two players side by side, by percentile."],
+    ["Squad","Squad Info","squad-info","Squad view with leaders, make-up and charts underneath."],
+    ["Portal","Overview","portal","Next match, results, fixtures, training and news."],
+    ["Competition","Overview","competition","Table, team of the week, results and player stats."],
+    ["Club","Finances","finances","Balance, budgets, income and spending at a glance."],
+    ["Tactics","Opposition","opposition","Expected XI, formations used and expected style."],
+    ["Match","Team News","team-news","Both line-ups, opposition news and staff advice."],
+    ["Match","Player panel","match-player-panel","Live player stats, positions and heat maps during matches."],
+    ["Processing","This week","processing","Your week, inbox and table while the game processes."],
+    ["Settings","WTS Skin tab","skin-preferences","Expert mode, smooth loading, season snapshots, percentile colours and mouse navigation."]
+  ];
+
+  const QA = [
+    ["Platform","Which versions of the game does it work with?","WTS Skin 1.0 supports Football Manager 27 version 27.2.1 on Windows. The Steam, Epic Games Store and Microsoft Store (Windows Store) editions all work. Mac is not supported."],
+    ["Screens","Which resolutions are supported?","1920×1080 (1080p), 2560×1440 (1440p) and 3840×2160 (4K). Other resolutions may work but are not officially supported in 1.0."],
+    ["Languages","Which languages are supported?","English is fully supported. Other languages work, and wherever FM already has the text it stays in your language, but some of the newer, more advanced WTS screens and settings are not translated yet and show in English."],
+    ["Mods","Does it work with my other BepInEx mods?","The installer checks your game folder first and tells you what it found before changing anything. Every file it replaces is backed up, and the uninstaller puts it back."],
+    ["Saves","Will it touch my saves?","No. The skin changes how screens look and load. Your saves stay where they are."],
+    ["Expert mode","What is Expert mode?","An optional setting, per save, that hides player attributes so you judge players on data, reports and what you see on the pitch."],
+    ["Updates","What happens when Football Manager updates?","A big game update can break parts of the skin until a new build is out. Check the release notes before you update if you rely on it."]
+  ];
+
+  const NEWS = [
+    ["Recruitment","Recruitment Data Hub","Every player in the leagues you pick, scored against their own division, with per 90 figures and percentiles."],
+    ["Squad","Squad Info","Leaders, make-up and live charts under your squad list, or full screen."],
+    ["Data","Season snapshots","Save the leagues you track and switch the whole Data Hub to any saved season."],
+    ["Career","My Profile","Trophy shelf, career totals, job history and league history in one place."],
+    ["Recruitment","Find Similar Players","Pick a player and get a ranked list of the closest matches, with a similarity score."],
+    ["Match","Expanded in-match stats","Click a player mid-match for xG, xA, distance, sprints, passing, defending and a heat map, for the match or the season."],
+    ["Club","Club History","Trophy room, honours timeline since founding and an all-time Best XI."],
+    ["Settings","Expert mode","Hide attributes for a save and judge players on data and reports alone."],
+    ["Recruitment","Boards and comparison","Shortlist Board, Scatter Board and side-by-side percentile comparison."],
+    ["Settings","Smooth loading","Screens wait until they are ready, so nothing jumps around as they load."],
+    ["Settings","Percentile colours","Choose your own colours and boundaries for every chart and table."],
+    ["Settings","Mouse navigation","Map Continue and Back to your mouse's side buttons."]
+  ];
+
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+  document.querySelector("#wts .hero").style.setProperty("--hero", `url("${src("hero")}")`);
+
+  { let k = 0; HL.forEach(h => { if (!h.duo) h.flip = k++ % 2 === 1; }); }
+  $("wts-hl").innerHTML = HL.map(h => h.duo
+    ? `<div class="duo"><div class="dh"><p class="kick">${esc(h.kick)}</p><h2>${esc(h.h)}</h2><p class="t">${esc(h.t)}</p></div>
+      <div class="dg">${h.duo.map(([img, cap, txt]) => `<figure><div class="shotw"><img src="${esc(src(img))}" alt="${esc(cap + " screen in WTS Skin")}" loading="lazy" width="1920" height="1080"></div><figcaption><b>${esc(cap)}</b><span>${esc(txt)}</span></figcaption></figure>`).join("")}</div></div>`
+    : `<div class="hl${h.flip ? " flip" : ""}"><div class="shotw"><img src="${esc(src(h.img))}" alt="${esc(h.kick + " screen in WTS Skin")}" loading="lazy" width="1920" height="1080"></div>
+    <div><p class="kick">${esc(h.kick)}</p><h2>${esc(h.h)}</h2><p class="t">${esc(h.t)}</p><ul class="ticks">${h.rows.map(([a, b]) => `<li><span>${esc(a)}</span><em>${esc(b)}</em></li>`).join("")}</ul></div></div>`).join("");
+
+  $("wts-news").innerHTML = NEWS.map(([k, b, t]) => `<div class="nw"><i>NEW</i><small>${esc(k)}</small><b>${esc(b)}</b><p>${esc(t)}</p></div>`).join("");
+
+  $("wts-days").innerHTML = SLIDES.map(([tag, name], i) =>
+    `<button class="day" type="button" data-i="${i}" aria-current="${i === 0}"><small>${esc(tag)}</small><b>${esc(name)}</b></button>`).join("");
+  $("wts-track").innerHTML = SLIDES.map(([tag, name, img, text], i) =>
+    `<figure class="slide"><a href="${esc(src(img))}" target="_blank" rel="noopener" aria-label="Open ${esc(tag + " " + name)} full size"><img src="${esc(src(img))}" alt="${esc(tag + " " + name + " screen in WTS Skin")}" loading="${i ? "lazy" : "eager"}" width="1920" height="1080"></a>
+      <figcaption><b>${esc(tag)} · ${esc(name)}</b><span>${esc(text)}</span></figcaption></figure>`).join("");
+
+  $("wts-files").innerHTML = FILES.map(f =>
+    `<div class="file"><div><strong>${esc(f.name)}</strong><small>${esc(f.note)}</small></div><a class="btn${f.alt ? " alt" : ""}" href="${esc(f.url)}">${esc(f.label)}</a></div>`).join("");
+
+  $("wts-rn").innerHTML = NEWS.map(([k, b, t]) => `<li><b>${esc(b)}</b>: ${esc(t)}</li>`).join("");
+  const sw = $("wts-notes"); sw.addEventListener("toggle", () => { sw.querySelector("summary .btn").textContent = sw.open ? "Hide" : "Show"; });
+
+  $("wts-qa").innerHTML = QA.map(([t, q, a]) =>
+    `<details><summary><small>${esc(t)}</small>${esc(q)}</summary><p>${esc(a)}</p></details>`).join("");
+
+  const track = $("wts-track"), row = $("wts-days"), days = [...row.querySelectorAll(".day")];
+  let cur = 0, t, lock = 0;
+  const mark = i => {
+    cur = i; days.forEach((d, j) => d.setAttribute("aria-current", j === i));
+    const d = days[i];
+    if (d && (d.offsetLeft < row.scrollLeft || d.offsetLeft + d.offsetWidth > row.scrollLeft + row.clientWidth)) row.scrollTo({left: d.offsetLeft - 12, behavior: "smooth"});
+  };
+  const go = i => { i = (i + SLIDES.length) % SLIDES.length; mark(i); lock = Date.now() + 700; track.scrollTo({left: i * track.clientWidth, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"}); };
+  days.forEach(d => d.addEventListener("click", () => go(+d.dataset.i)));
+  $("wts-prev").addEventListener("click", () => go(cur - 1));
+  $("wts-next").addEventListener("click", () => go(cur + 1));
+  track.addEventListener("keydown", e => { if (e.key === "ArrowLeft") { e.preventDefault(); go(cur - 1); } if (e.key === "ArrowRight") { e.preventDefault(); go(cur + 1); } });
+  track.addEventListener("scroll", () => { clearTimeout(t); t = setTimeout(() => { if (Date.now() > lock) mark(Math.round(track.scrollLeft / track.clientWidth)); }, 60); }, {passive: true});
+  // Scroll-in: only for things below the first screen, so nothing on screen at load is hidden.
+  if ("IntersectionObserver" in window && matchMedia("(prefers-reduced-motion: no-preference)").matches) {
+    const items = [...document.querySelectorAll("#wts .stats .w>div, #wts .sh, #wts .nw, #wts .hl .shotw, #wts .hl>div:last-child, #wts .dh, #wts .dg figure, #wts .modal, #wts .dl>.card, #wts .inbox details")];
+    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("on"); io.unobserve(e.target); } }), {rootMargin: "0px 0px -8% 0px"});
+    items.forEach((el, i) => {
+      if (el.getBoundingClientRect().top < innerHeight) return;
+      el.classList.add("rv");
+      if (el.matches(".hl:not(.flip) .shotw, .hl.flip>div:last-child")) el.classList.add("l");
+      else if (el.matches(".hl .shotw, .hl>div:last-child")) el.classList.add("r");
+      if (el.matches(".nw, .stats .w>div, .inbox details, .dg figure")) el.style.transitionDelay = ((i % 4) * 70) + "ms";
+      io.observe(el);
+    });
+    setTimeout(() => items.forEach(el => el.classList.add("on")), 8000);
+  }
+}
+</script>
+</body>
+</html>
