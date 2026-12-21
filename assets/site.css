@@ -135,3 +135,67 @@ body{margin:0}
 #wts .feat .fi img{transition:transform 1.2s cubic-bezier(.2,.8,.2,1),filter 1.2s}
 #wts .ch .chan.rv:nth-child(2){transition-delay:.1s}#wts .ch .chan.rv:nth-child(3){transition-delay:.2s}
 #wts .av.rv.pre img{transform:scale(1.08)}#wts .av img{transition:transform 1.2s cubic-bezier(.2,.8,.2,1)}
+
+/* ---- December 2026 enhancement: translucent nav, portal hero, statement fold, deck, cropped wordmark ---- */
+#wts .nav{background:linear-gradient(90deg,rgb(42 10 28/.78),rgb(22 22 27/.7) 60%);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+#wts .tabs a{transition:color .15s,border-color .15s}
+#wts .tabs a:hover{color:var(--pink2)}
+
+/* Portal. Without the .pm class (no JS or reduced motion) the hero is the finished, static page. */
+#wts .duo,#wts .pan,#wts .dots,#wts .ptitle,#wts .meta{display:none}
+#wts.pm .portal{height:200vh;position:relative}
+#wts.pm .hero{position:sticky;top:58px;height:calc(100vh - 94px);height:calc(100svh - 94px);min-height:0;--p:0;--t:1;--c:0}
+#wts.pm .hero::before{animation:none;transform:scale(calc(1.14 - var(--p) * .14));will-change:transform}
+#wts.pm .duo{display:block;position:absolute;inset:0;z-index:-1;background:linear-gradient(115deg,var(--pink),var(--yel));mix-blend-mode:overlay;opacity:calc(var(--p) * .16);pointer-events:none}
+#wts.pm .pan{display:block;position:absolute;top:0;bottom:0;width:51%;z-index:3;background:#120a12;will-change:transform}
+#wts.pm .pan.l{left:0;transform:translateX(calc(var(--p) * -105%));border-right:1px solid var(--pink)}
+#wts.pm .pan.r{right:0;transform:translateX(calc(var(--p) * 105%));border-left:1px solid var(--pink)}
+#wts.pm .dots{display:block;position:absolute;inset:0;z-index:4;pointer-events:none;opacity:var(--t)}
+#wts.pm .dots i{position:absolute;left:50%;top:50%;width:8px;height:8px;margin:-4px;border-radius:50%}
+#wts.pm .dots i:first-child{background:var(--pink);transform:translate(calc(var(--p) * -44vw),calc(var(--p) * -38vh))}
+#wts.pm .dots i:last-child{background:var(--yel);transform:translate(calc(var(--p) * 44vw),calc(var(--p) * 38vh))}
+#wts.pm .ptitle{display:flex;justify-content:center;position:absolute;left:0;right:0;top:50%;z-index:5;margin:0;pointer-events:none;white-space:nowrap;
+  font:800 clamp(52px,11vw,190px)/.9 "Barlow Condensed",Impact,sans-serif;text-transform:uppercase;color:var(--ink);
+  letter-spacing:calc(.06em - var(--p) * .07em);transform:translateY(-50%) scale(calc(1 + var(--p) * .22));opacity:var(--t)}
+#wts.pm .ptitle span{display:inline-block;will-change:transform}
+#wts.pm .ptitle span:first-child{transform:translateX(calc(var(--p) * -55%))}
+#wts.pm .ptitle span:last-child{transform:translateX(calc(var(--p) * 55%))}
+#wts .ptitle em,#wts .crop em{font-style:normal;color:var(--pink)}
+#wts.pm .meta{display:block;position:absolute;inset:0;z-index:6;pointer-events:none;opacity:var(--t);font:600 11px Inter,sans-serif;text-transform:uppercase;letter-spacing:.14em;color:var(--soft)}
+#wts.pm .meta span{position:absolute;padding:22px max(3vw,16px)}
+#wts.pm .meta span:nth-child(1){top:0;left:0}#wts.pm .meta span:nth-child(2){top:0;right:0}
+#wts.pm .meta span:nth-child(3){bottom:0;left:0;color:var(--yel)}#wts.pm .meta span:nth-child(4){bottom:0;right:0}
+#wts.pm .hero .in{opacity:var(--c);transform:translateY(calc((1 - var(--c)) * 30px))}
+#wts.pm .hero .in *{animation:none!important}
+@media(max-width:760px){#wts.pm .meta span:nth-child(2),#wts.pm .meta span:nth-child(4){display:none}#wts.pm .hero::before{background-position:72% center}}
+
+/* Statement fold */
+#wts .stmt{position:relative;overflow:hidden;min-height:70vh;display:flex;align-items:center;padding-block:80px;border-bottom:1px solid var(--line)}
+#wts .stmt .w{position:relative;width:100%}
+#wts .lab{font:600 11px Inter,sans-serif;text-transform:uppercase;letter-spacing:.14em;color:var(--soft);margin-bottom:22px!important}
+#wts .say{position:relative;z-index:1;max-width:22ch;font:700 clamp(28px,4.2vw,60px)/1.05 "Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:.005em}
+#wts .say em{font-style:normal;color:var(--pink2)}
+#wts .num{position:absolute;right:max(3vw,16px);bottom:-40px;z-index:1;font:800 clamp(110px,16vw,240px)/.8 "Barlow Condensed",sans-serif;color:transparent;-webkit-text-stroke:1.5px rgb(255 255 255/.28)}
+#wts .orb{position:absolute;right:-12vw;top:50%;margin-top:-22vw;width:44vw;max-width:620px;aspect-ratio:1;border-radius:50%;overflow:hidden;opacity:.22;z-index:0;pointer-events:none}
+#wts .orb img{width:100%;height:100%;object-fit:cover}
+@media(max-width:760px){#wts .stmt{min-height:0}#wts .orb{width:70vw;right:-30vw;margin-top:-35vw}}
+
+/* Skin feature with throwable deck */
+#wts .feat .fi{display:flex;flex-direction:column;justify-content:center;gap:16px;padding:clamp(26px,3.4vw,44px)}
+#wts .deck{position:relative;aspect-ratio:16/10;touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:grab;outline:0}
+#wts .deck:active{cursor:grabbing}
+#wts .deck:focus-visible{outline:2px solid var(--pink);outline-offset:6px;border-radius:8px}
+#wts .dk{position:absolute;left:0;right:28px;top:30px;margin:0;border-radius:8px;overflow:hidden;background:var(--p2);border:1px solid rgb(255 255 255/.12);box-shadow:0 18px 40px rgb(0 0 0/.5);transform-origin:50% 90%;transition:transform .4s cubic-bezier(.2,.8,.2,1),opacity .4s}
+#wts .dk img{width:100%;aspect-ratio:16/9;object-fit:cover;pointer-events:none;transform:none!important;filter:none!important}
+#wts .dk figcaption{position:absolute;left:12px;bottom:12px;font:600 11px Inter,sans-serif;text-transform:uppercase;letter-spacing:.14em;background:rgb(12 12 16/.82);padding:6px 10px;border-radius:3px;border-left:2px solid var(--pink)}
+#wts .dkf{display:flex;align-items:center;justify-content:space-between;gap:14px}
+#wts .hint{font:600 11px Inter,sans-serif;text-transform:uppercase;letter-spacing:.14em;color:var(--dim)}
+#wts .dkd{display:flex;gap:7px}
+#wts .dkd i{width:7px;height:7px;border-radius:50%;background:rgb(255 255 255/.2);transition:background .2s}
+#wts .dkd i.on{background:var(--pink)}
+#wts .feat:hover .fi img{transform:none}
+
+/* Close: wordmark cropped by the page edge */
+#wts .foot{padding-bottom:0}
+#wts .crop{overflow:hidden;margin-top:26px;line-height:0}
+#wts .crop span{display:block;text-align:center;white-space:nowrap;font:800 15.6vw/.8 "Barlow Condensed",Impact,sans-serif;text-transform:uppercase;letter-spacing:-.01em;color:#2a2a33;transform:translateY(22%)}

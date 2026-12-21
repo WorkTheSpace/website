@@ -26,7 +26,14 @@
   </div></div>
   <div class="sub"><div class="w"><b>WorkTheSpace</b><span>Jack Peachman</span><span>Football Manager creator since 2008</span><span>England at the FIFAe World Cup 2024</span><span>South East England</span></div></div>
 
-  <header class="hero" id="top"><div class="w"><div class="in">
+  <div class="portal" id="top">
+  <header class="hero">
+    <div class="duo" aria-hidden="true"></div>
+    <div class="pan l" aria-hidden="true"></div><div class="pan r" aria-hidden="true"></div>
+    <div class="dots" aria-hidden="true"><i></i><i></i></div>
+    <p class="ptitle" aria-hidden="true"><span>WorkThe</span><span>Space<em>.</em></span></p>
+    <div class="meta" aria-hidden="true"><span>Football Manager creator since 2008</span><span>YouTube · Twitch · WTS Skin</span><span>Scroll to open</span><span>England · FIFAe World Cup 2024</span></div>
+<div class="w"><div class="in">
     <img class="big" src="assets/wts-logo.png" alt="WorkTheSpace" width="1080" height="489">
     <p class="ver">YouTube · Twitch · WTS Skin</p>
     <h1 class="sr">WorkTheSpace</h1>
@@ -36,6 +43,7 @@
       <a class="btn alt" href="skin/">See the WTS Skin</a>
     </div>
   </div></div></header>
+  </div>
 
   <!-- Follower figures (December 2026): YouTube from SponsorRadar, Twitch from Streams Charts, X from Jack. Update by hand. -->
   <div class="stats" aria-label="Audience"><div class="w">
@@ -45,6 +53,13 @@
     <div><b>10+ years</b><span>of FM content</span></div>
     <div><b>WTS Skin</b><span>Creator</span></div>
   </div></div>
+
+  <section class="stmt" aria-label="In short"><div class="w">
+    <p class="lab">WorkTheSpace · since 2008</p>
+    <p class="say">More than ten years of Football Manager on YouTube and Twitch, <em>England at the FIFAe World Cup 2024</em>, and a free skin that rebuilds FM27.</p>
+    <span class="num" aria-hidden="true">10+</span>
+    <div class="orb" aria-hidden="true"><img src="assets/skin/wts-club-history.jpg" alt="" width="1920" height="1080" loading="lazy"></div>
+  </div></section>
 
   <section class="sec" id="about"><div class="w">
     <div class="sh"><h2>About</h2></div>
@@ -84,16 +99,19 @@
   </div></section>
 
   <section class="sec tight" id="skin"><div class="w">
-    <a class="feat rv" href="skin/">
-      <div class="fi"><img src="assets/skin/wts-club-overview.jpg" alt="Club overview screen in the WTS Skin" width="1920" height="1080" loading="lazy"></div>
+    <div class="feat rv">
+      <div class="fi">
+        <div class="deck" id="deck" tabindex="0" role="group" aria-label="WTS Skin screens. Drag, swipe or use the left and right arrow keys to flip through"><figure class="dk"><img src="assets/skin/wts-club-overview.jpg" alt="Club overview screen in the WTS Skin" width="1920" height="1080" loading="lazy" draggable="false"><figcaption>Club overview</figcaption></figure><figure class="dk"><img src="assets/skin/wts-player-profile.jpg" alt="Player profile screen in the WTS Skin" width="1920" height="1080" loading="lazy" draggable="false"><figcaption>Player profile</figcaption></figure><figure class="dk"><img src="assets/skin/wts-expert-mode.jpg" alt="Expert mode screen in the WTS Skin" width="1920" height="1080" loading="lazy" draggable="false"><figcaption>Expert mode</figcaption></figure><figure class="dk"><img src="assets/skin/wts-data-hub-list.jpg" alt="Recruitment Data Hub screen in the WTS Skin" width="1920" height="1080" loading="lazy" draggable="false"><figcaption>Recruitment Data Hub</figcaption></figure><figure class="dk"><img src="assets/skin/wts-squad-info.jpg" alt="Squad Info screen in the WTS Skin" width="1920" height="1080" loading="lazy" draggable="false"><figcaption>Squad Info</figcaption></figure><figure class="dk"><img src="assets/skin/wts-club-history.jpg" alt="Club history screen in the WTS Skin" width="1920" height="1080" loading="lazy" draggable="false"><figcaption>Club history</figcaption></figure></div>
+        <div class="dkf"><p class="hint">Drag, swipe or use the arrow keys</p><div class="dkd" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+      </div>
       <div class="ft">
         <span class="new">New</span>
         <p class="kick">WTS Skin 1.0 · Football Manager 27</p>
         <h2>Football Manager 27, rebuilt</h2>
         <p>A free skin for FM27 on Windows. It rebuilds the player and club screens, adds a Recruitment Data Hub, Squad Info and season snapshots, and supports 1920×1080, 2560×1440 and 3840×2160.</p>
-        <span class="btn">See the skin and download</span>
+        <div class="ctas"><a class="btn" href="skin/">See the skin and download</a><a class="btn alt" href="skin/#wts-gallery">See the screens</a></div>
       </div>
-    </a>
+    </div>
   </div></section>
 
   <section class="sec" id="support"><div class="w">
@@ -114,17 +132,71 @@
       <a href="https://buymeacoffee.com/workthespace" target="_blank" rel="noopener">Buy Me a Coffee</a>
     </nav>
     <p>© 2026 WorkTheSpace. Football Manager is a trademark of Sports Interactive and SEGA. WorkTheSpace and the WTS Skin are not affiliated with or endorsed by them.</p>
-  </div></footer>
+  </div><div class="crop" aria-hidden="true"><span>WorkTheSpace<em>.</em></span></div></footer>
 </div>
 <script>
 {
+  const root = document.getElementById("wts");
+  const motion = !matchMedia("(prefers-reduced-motion: reduce)").matches;
+  // Entry reveals: fire once, never un-reveal. Only scoped when motion is allowed.
   const els = document.querySelectorAll("#wts .rv");
-  if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  if ("IntersectionObserver" in window && motion) {
     const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), {rootMargin: "0px 0px -8% 0px"});
     els.forEach(el => { if (el.getBoundingClientRect().top > innerHeight) { el.classList.add("pre"); io.observe(el); } });
     const sweep = () => els.forEach(el => { if (el.classList.contains("pre") && el.getBoundingClientRect().top < innerHeight * 0.95) el.classList.add("in"); });
     addEventListener("scroll", sweep, {passive: true}); addEventListener("hashchange", () => setTimeout(sweep, 50));
     setTimeout(() => els.forEach(el => el.classList.add("in")), 8000);
+  }
+  // Portal hero and statement orb: bound to scroll position, so both play in reverse.
+  if (motion) {
+    root.classList.add("pm");
+    const portal = root.querySelector(".portal"), hero = portal.querySelector(".hero");
+    const stmt = root.querySelector(".stmt"), orb = root.querySelector(".orb");
+    const clamp = v => Math.max(0, Math.min(1, v)), ease = t => 1 - Math.pow(1 - t, 3);
+    let raf = 0;
+    const draw = () => {
+      raf = 0;
+      const run = portal.offsetHeight - hero.offsetHeight;
+      const p = clamp((scrollY - portal.offsetTop) / Math.max(1, run * 0.8));
+      const e = ease(p);
+      hero.style.setProperty("--p", e.toFixed(4));
+      hero.style.setProperty("--t", clamp(1 - (p - 0.45) / 0.3).toFixed(3));
+      hero.style.setProperty("--c", clamp((p - 0.55) / 0.35).toFixed(3));
+      const r = stmt.getBoundingClientRect(), q = (innerHeight - r.top) / (innerHeight + r.height);
+      orb.style.transform = `translate3d(0,${((0.5 - q) * 160).toFixed(1)}px,0) rotate(${(q * 50 - 25).toFixed(1)}deg)`;
+    };
+    const ask = () => { if (!raf) raf = requestAnimationFrame(draw); };
+    addEventListener("scroll", ask, {passive: true}); addEventListener("resize", ask); draw();
+  }
+  // Throwable deck: drag, swipe or arrow keys; works without a mouse.
+  const deck = document.getElementById("deck");
+  if (deck) {
+    let cards = [...deck.querySelectorAll(".dk")];
+    const dots = [...deck.parentElement.querySelectorAll(".dkd i")], n = cards.length;
+    let top = 0, busy = false;
+    const lay = () => cards.forEach((c, i) => {
+      const k = (i - top + n) % n, d = Math.min(k, 3);
+      c.style.zIndex = n - k;
+      c.style.transform = `translate(${d * 14}px,${d * -10}px) scale(${1 - d * 0.045}) rotate(${d * 1.6}deg)`;
+      c.style.opacity = k > 3 ? 0 : 1;
+      c.setAttribute("aria-hidden", k ? "true" : "false");
+      dots.forEach((o, j) => o.classList.toggle("on", j === top));
+    });
+    const fly = dir => {
+      if (busy) return; busy = true;
+      const c = cards[top], w = deck.offsetWidth;
+      c.style.transition = "transform .45s cubic-bezier(.3,.7,.3,1), opacity .45s";
+      c.style.transform = `translate(${dir * w * 1.15}px,-40px) rotate(${dir * 22}deg)`;
+      c.style.opacity = 0;
+      setTimeout(() => { top = (top + 1) % n; c.style.transition = "none"; lay(); requestAnimationFrame(() => { c.style.transition = ""; busy = false; }); }, 430);
+    };
+    let x0 = 0, y0 = 0, dx = 0, drag = null;
+    deck.addEventListener("pointerdown", e => { if (busy) return; drag = cards[top]; x0 = e.clientX; y0 = e.clientY; dx = 0; drag.setPointerCapture(e.pointerId); drag.style.transition = "none"; });
+    deck.addEventListener("pointermove", e => { if (!drag) return; dx = e.clientX - x0; const dy = (e.clientY - y0) * 0.25; drag.style.transform = `translate(${dx}px,${dy}px) rotate(${dx / 18}deg) scale(1.02)`; });
+    const up = () => { if (!drag) return; const c = drag; drag = null; c.style.transition = ""; if (Math.abs(dx) > deck.offsetWidth * 0.1) fly(Math.sign(dx)); else lay(); };
+    deck.addEventListener("pointerup", up); deck.addEventListener("pointercancel", up);
+    deck.addEventListener("keydown", e => { if (e.key === "ArrowRight") { e.preventDefault(); fly(1); } if (e.key === "ArrowLeft") { e.preventDefault(); fly(-1); } });
+    lay();
   }
 }
 </script>
