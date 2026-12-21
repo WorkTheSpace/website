@@ -303,6 +303,30 @@
 @media(max-width:800px){#wts .idx{grid-template-columns:minmax(0,1fr)}#wts .ix{grid-template-columns:48px minmax(0,1fr)}#wts .ix .n{font-size:26px}}
 #wts .dl .coffee{margin:14px 0 4px}
 #wts .news{display:block}
+
+/* highlight image cycles */
+#wts .cyc .shotw{position:relative}
+#wts .cyc .shotw img{opacity:0;pointer-events:none;transform:scale(1.05);transition:opacity .8s ease,transform 1.4s cubic-bezier(.2,.8,.2,1)}
+#wts .cyc .shotw img:not(:first-child){position:absolute;inset:0;height:100%}
+#wts .cyc .shotw img.on{opacity:1;pointer-events:auto;transform:none}
+#wts .ct{display:flex;gap:10px;margin-top:12px}
+#wts .ct button{all:unset;box-sizing:border-box;position:relative;flex:1;cursor:pointer;padding:10px 2px 2px;border-top:2px solid rgb(255 255 255/.14);font:700 15px "Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:.04em;color:var(--dim);transition:color .3s}
+#wts .ct button:hover{color:var(--soft)}
+#wts .ct button.on{color:var(--ink)}
+#wts .ct button:focus-visible{outline:2px solid var(--pink);outline-offset:3px}
+#wts .ct i{position:absolute;left:0;top:-2px;height:2px;width:100%;background:var(--pink);transform:scaleX(0);transform-origin:0 50%}
+#wts .ct button.on i{transform:none}
+#wts.mo .cyc.run .ct button.on i{animation:wtsfill 5s linear both}
+#wts.mo .cyc:hover .ct button.on i{animation-play-state:paused}
+@keyframes wtsfill{from{transform:scaleX(0)}to{transform:none}}
+@media(prefers-reduced-motion:no-preference){
+  #wts.mo .step .tx h2 .wd{opacity:0;transform:translateY(.55em);transition:opacity .5s ease,transform .6s cubic-bezier(.2,.8,.2,1);transition-delay:calc(.2s + var(--d) * 70ms)}
+  #wts.mo .step.on .tx h2 .wd{opacity:1;transform:none}
+  #wts.mo .step .shotw::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(110deg,transparent 35%,rgb(255 255 255/.16) 50%,transparent 65%);background-size:250% 100%;background-position:120% 0;z-index:2}
+  #wts.mo .step.on .shotw::after{animation:wtssweep 1.4s ease .9s both}
+}
+#wts .step .shotw{position:relative}
+@keyframes wtssweep{to{background-position:-60% 0}}
 #wts .step.duo .pics{max-width:min(100%,112vh);margin-inline:auto}
 #wts .step.duo .tx{margin-top:clamp(10px,2vh,24px)}
 #wts .step.duo .no{font-size:clamp(44px,5vw,72px);margin-bottom:8px}
@@ -455,23 +479,17 @@
   ];
 
   const HL = [
-    {img:"manager-profile", kick:"Career", h:"Your whole career on one page", t:"My Profile gathers your trophy shelf, career totals, job history club by club, league history, coaching badges, contract and relationships.",
-     rows:[["Trophy shelf and career totals","New"],["Job history by club and season","New"],["League history chart","New"]]},
     {duo:[["player-profile","Player profile","Attributes, attribute shape, positions, percentiles and career, in one view."],["club-overview","Club overview","Identity, results, fixtures, first team, kits, finances, transfers and honours."]],
      kick:"Rebuilt", h:"Core screens, rebuilt", t:"The screens you open every day, redesigned from the ground up. Same native data, links and buttons, laid out so the important things are where you look first."},
-    {img:"data-hub-list", kick:"Recruitment", h:"The Recruitment Data Hub", t:"A new home for scouting. One list of every player in the leagues you pick, scored against their own division, with per 90 figures, percentiles and a pizza chart for whoever you select.",
-     rows:[["Find Similar Players, with a similarity score","New"],["Scored against each player's own division","New"],["Quick filters, saved views and Edit Search","New"]]},
-    {img:"shortlist-board", kick:"Recruitment", h:"Scout with data", t:"See the same players as a Shortlist Board of percentile cards, plot any two figures on the Scatter Board, or put two players side by side.",
-     rows:[["Shortlist Board and Scatter Board","New"],["Percentile pizza charts","New"],["Player comparison","New"]]},
-    {img:"skin-preferences", kick:"Season snapshots", h:"Look back at any season", t:"Save a snapshot of the leagues you track, by hand, at season end or every month. Pick a saved season from the Data Hub's season filter and every list, chart and hover card shows that season. Snapshots are kept in your WTS Skin Data folder.",
-     rows:[["Season filter across the Data Hub","New"],["Season-end and monthly snapshots","New"],["Your own percentile colours","New"]]},
-    {img:"expert-mode", kick:"Expert mode", h:"A new way to play", t:"Turn on Expert mode for a save and player attributes disappear. You judge players the way real clubs do: on per 90 data, percentile charts against their league and position, scouting reports and what you see on the pitch.",
+    {imgs:[["data-hub-list","Data Hub"],["shortlist-board","Shortlist Board"],["skin-preferences","Season snapshots"]], kick:"Recruitment", h:"The Recruitment Data Hub", t:"A new home for scouting. One list of every player in the leagues you pick, scored against their own division, with per 90 figures and percentiles. See them as a Shortlist Board of percentile cards, plot any two figures on the Scatter Board, and save season snapshots to look back on any season.",
+     rows:[["Find Similar Players, with a similarity score","New"],["Shortlist Board, Scatter Board and comparison","New"],["Season snapshots and a season filter","New"]]},
+    {imgs:[["expert-mode","Expert mode"]], kick:"Expert mode", h:"A new way to play", t:"Turn on Expert mode for a save and player attributes disappear. You judge players the way real clubs do: on per 90 data, percentile charts against their league and position, scouting reports and what you see on the pitch.",
      rows:[["Attributes hidden, data and reports instead","New"],["Percentile charts against league peers","New"],["Optional, per save","New"]]},
-    {img:"squad-info", kick:"Squad", h:"Squad Info", t:"Under your squad list, Squad Info adds leaders, make-up and live charts: top scorers, assists, ratings and minutes, a rating against minutes scatter, nationalities and age against minutes. Expand it or open it full screen.",
-     rows:[["Squad leaders","New"],["Rating, minutes and age charts","New"],["Nationalities and languages","New"]]},
-    {img:"club-history", kick:"Club", h:"A proper trophy room", t:"Club History shows each club's biggest honours as featured cards, the full collection, an honours timeline since the club was founded, and an all-time Best XI.",
+    {imgs:[["squad-info","Squad Info"],["manager-profile","My Profile"]], kick:"Squad and career", h:"Your squad and your career", t:"Squad Info adds leaders, make-up and live charts under your squad list: top scorers, ratings and minutes, nationalities and age against minutes. My Profile gathers your trophy shelf, career totals, job history club by club and league history.",
+     rows:[["Squad leaders and live charts","New"],["Trophy shelf and career totals","New"],["Job history and league history","New"]]},
+    {imgs:[["club-history","Club History"]], kick:"Club", h:"A proper trophy room", t:"Club History shows each club's biggest honours as featured cards, the full collection, an honours timeline since the club was founded, and an all-time Best XI.",
      rows:[["Featured trophies and collection","New"],["Honours timeline","New"],["All-time Best XI","New"]]},
-    {img:"match-player-panel", kick:"Match", h:"Every player, mid-match", t:"Click a player during a match for his xG, xA, distance, sprints, passing, defending and a heat map, for the match or the whole season.",
+    {imgs:[["match-player-panel","Match player panel"]], kick:"Match", h:"Every player, mid-match", t:"Click a player during a match for his xG, xA, distance, sprints, passing, defending and a heat map, for the match or the whole season.",
      rows:[["xG, xA, distance and sprints","New"],["Passing, defending and heat map","New"],["Match or season view","New"]]}
   ];
 
@@ -544,7 +562,9 @@
   let side = 0;
   $("wts-hl").innerHTML = `<div class="story">${HL.map((h, i) => `<article class="step${h.duo ? " duo" : (side++ % 2 ? " flip" : "")}" data-i="${i}"><div class="in">
       <div class="pics">${h.duo ? h.duo.map(([img, cap, txt]) => `<figure><div class="shotw">${imgTag([img, cap])}</div><figcaption><b>${esc(cap)}</b><span>${esc(txt)}</span></figcaption></figure>`).join("")
-                               : `<div class="shotw">${imgTag([h.img, h.kick])}</div>`}</div>
+                               : h.imgs.length < 2 ? `<div class="shotw">${imgTag(h.imgs[0])}</div>`
+                               : `<div class="cyc"><div class="shotw">${h.imgs.map((x, k) => imgTag(x).replace("<img ", `<img class="${k ? "" : "on"}" `)).join("")}</div>
+                                  <div class="ct" role="tablist">${h.imgs.map(([, lab], k) => `<button type="button" role="tab" aria-selected="${!k}" class="${k ? "" : "on"}">${esc(lab)}<i></i></button>`).join("")}</div></div>`}</div>
       <div class="tx"><span class="no" aria-hidden="true">${String(i + 1).padStart(2, "0")}</span><p class="kick">${esc(h.kick)}</p><h2>${esc(h.h)}</h2><p class="t">${esc(h.t)}</p>
       ${h.duo ? "" : `<ul class="ticks">${h.rows.map(([a, b]) => `<li><span>${esc(a)}</span><em>${esc(b)}</em></li>`).join("")}</ul>`}</div></div></article>`).join("")}</div>`;
 
@@ -641,6 +661,15 @@
     const h1 = root.querySelector(".hero h1"); h1.setAttribute("aria-label", h1.textContent);
     h1.innerHTML = h1.textContent.split(" ").map((w, i) => `<span class="wd" aria-hidden="true" style="--d:${i}">${esc(w)}</span>`).join(" ");
   }
+  // highlight image cycles: auto-advance while on screen, tabs to pick
+  root.querySelectorAll(".cyc").forEach(c => {
+    const ims = [...c.querySelectorAll(".shotw img")], bs = [...c.querySelectorAll(".ct button")]; let k = 0;
+    const set = n => { k = (n + ims.length) % ims.length;
+      ims.forEach((im, j) => im.classList.toggle("on", j === k)); bs.forEach((b, j) => { b.classList.toggle("on", j === k); b.setAttribute("aria-selected", j === k); }); };
+    bs.forEach((b, j) => { b.addEventListener("click", () => set(j)); b.querySelector("i").addEventListener("animationend", () => { if (j === k) set(k + 1); }); });
+    if (MO && "IntersectionObserver" in window) new IntersectionObserver(es => es.forEach(e => c.classList.toggle("run", e.isIntersecting)), {threshold: .4}).observe(c);
+  });
+  if (MO) root.querySelectorAll(".step .tx h2").forEach(h => { h.setAttribute("aria-label", h.textContent); h.innerHTML = h.textContent.split(" ").map((w, i) => `<span class="wd" aria-hidden="true" style="--d:${i}">${esc(w)}</span>`).join(" "); });
 }
 </script>
 </body>
