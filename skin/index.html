@@ -306,6 +306,28 @@
 @media(max-width:800px){#wts .idx{grid-template-columns:minmax(0,1fr)}#wts .ix{grid-template-columns:48px minmax(0,1fr)}#wts .ix .n{font-size:26px}}
 #wts .dl .coffee{margin:14px 0 4px}
 #wts .news{display:block}
+#wts .rnrow{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;padding:14px 0}
+#wts .rnrow strong{display:block;font-size:17px}#wts .rnrow small{color:var(--soft);font-size:13px}
+#wts .rnd{width:min(760px,92vw);max-height:84vh;padding:0;border:1px solid rgb(255 15 138/.5);border-radius:12px;background:var(--p1);color:var(--ink);overflow:auto;box-shadow:0 40px 100px rgb(0 0 0/.7)}
+#wts .rnd::backdrop{background:rgb(8 4 10/.72);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+#wts .rndh{position:sticky;top:0;z-index:1;display:flex;align-items:center;justify-content:space-between;padding:16px 20px;background:linear-gradient(90deg,#3a0c26,var(--p1) 70%);border-bottom:1px solid var(--line)}
+#wts .rndh h3{font:700 26px "Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:.02em}
+#wts .rndx{all:unset;cursor:pointer;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--p3);font-size:16px;transition:background .2s,transform .3s}
+#wts .rndx:hover{background:var(--pink);transform:rotate(90deg)}
+#wts .rndx:focus-visible{outline:2px solid var(--pink)}
+#wts .rnd .rnb{margin:0;border-radius:0;background:none;padding:18px 22px 22px}
+#wts .rnd .rnb li{margin:7px 0}
+@media(prefers-reduced-motion:no-preference){
+  #wts .rnd.in{animation:wtsrnd .7s cubic-bezier(.2,.8,.2,1) both}
+  #wts .rnd.in::backdrop{animation:wtsfade .4s ease both}
+  #wts .rnd.in .rndh h3{animation:wtsup .5s cubic-bezier(.2,.8,.2,1) .25s both}
+  #wts .rnd.in .rnb li,#wts .rnd.in .rnb .kick{animation:wtsup .45s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(.3s + var(--d,0) * 45ms)}
+  #wts .rnd.out{animation:wtsrndout .26s ease both}
+  #wts .rnd.out::backdrop{animation:wtsfade .26s ease reverse both}
+}
+@keyframes wtsrnd{from{clip-path:circle(0 at var(--ox,50%) var(--oy,100%));transform:translateY(16px) scale(.97)}to{clip-path:circle(160% at var(--ox,50%) var(--oy,100%));transform:none}}
+@keyframes wtsrndout{to{opacity:0;transform:translateY(12px) scale(.97)}}
+@keyframes wtsfade{from{opacity:0}to{opacity:1}}
 #wts .dl{align-items:stretch}
 #wts .dl>.card:first-child{display:flex;flex-direction:column}
 #wts .dl .resw{margin-top:auto;padding-top:14px;border-top:1px solid var(--line)}
@@ -551,8 +573,9 @@
           <div><strong>Enjoying the skin? Say thanks</strong><small>WTS Skin is free and always will be. If it's made your saves better, you can buy me a coffee as a little thank you. It helps keep the updates coming.</small></div>
           <a class="btn y" href="https://buymeacoffee.com/workthespace" target="_blank" rel="noopener">Buy me a coffee</a>
         </div>
-        <details class="rn" id="wts-notes">
-          <summary><span><strong>Release notes</strong><small>What's in 1.0, and known issues</small></span><span class="btn alt">Show</span></summary>
+        <div class="rn rnrow"><span><strong>Release notes</strong><small>What's in 1.0, and known issues</small></span><button class="btn alt" id="wts-rnbtn" type="button" aria-haspopup="dialog">Show</button></div>
+        <dialog class="rnd" id="wts-rnd" aria-labelledby="wts-rnt">
+          <div class="rndh"><h3 id="wts-rnt">Release notes</h3><button class="rndx" type="button" aria-label="Close release notes">&#10005;</button></div>
           <div class="rnb">
             <p class="kick">Version 1.0 · for FM27 27.2.1</p>
             <ul id="wts-rn"></ul>
@@ -562,7 +585,7 @@
               <li>Only 1920×1080, 2560×1440 and 3840×2160 are officially supported.</li>
             </ul>
           </div>
-        </details>
+        </dialog>
         <div class="resw">
         <h3>Officially supported resolutions</h3>
         <div class="req">
@@ -717,7 +740,19 @@
     `<div class="file"><div><strong>${esc(f.name)}</strong><small>${esc(f.note)}</small></div><a class="btn${f.alt ? " alt" : ""}" href="${esc(f.url)}">${esc(f.label)}</a></div>`).join("");
 
   $("wts-rn").innerHTML = NEWS.map(([k, b, t]) => `<li><b>${esc(b)}</b>: ${esc(t)}</li>`).join("");
-  const sw = $("wts-notes"); sw.addEventListener("toggle", () => { sw.querySelector("summary .btn").textContent = sw.open ? "Hide" : "Show"; });
+  { const dlg = $("wts-rnd"), btn = $("wts-rnbtn");
+    dlg.querySelectorAll("li").forEach((li, k) => li.style.setProperty("--d", k));
+    btn.addEventListener("click", () => {
+      const b = btn.getBoundingClientRect(); dlg.classList.remove("out"); dlg.showModal();
+      const r = dlg.getBoundingClientRect();
+      dlg.style.setProperty("--ox", (b.left + b.width / 2 - r.left) + "px"); dlg.style.setProperty("--oy", (b.top + b.height / 2 - r.top) + "px");
+      dlg.classList.remove("in"); void dlg.offsetWidth; dlg.classList.add("in");
+    });
+    const shut = () => { if (!dlg.open || dlg.classList.contains("out")) return; dlg.classList.add("out"); setTimeout(() => { dlg.close(); dlg.classList.remove("out", "in"); btn.focus(); }, MO ? 260 : 0); };
+    dlg.querySelector(".rndx").addEventListener("click", shut);
+    dlg.addEventListener("click", e => { if (e.target === dlg) shut(); });
+    dlg.addEventListener("cancel", e => { e.preventDefault(); shut(); });
+  }
 
   $("wts-qa").innerHTML = QA.map(([t, q, a]) =>
     `<details><summary><small>${esc(t)}</small>${esc(q)}</summary><p>${esc(a).replace("discord.gg/workthespace", '<a href="https://discord.gg/workthespace" target="_blank" rel="noopener">discord.gg/workthespace</a>')}</p></details>`).join("");
