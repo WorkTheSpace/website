@@ -359,7 +359,7 @@
     <div class="arrows"><a href="../" aria-label="Back to WorkTheSpace">&#8249;</a><span aria-hidden="true">&#8250;</span></div>
     <a href="#wts-top" aria-label="WTS Skin, back to top"><span class="logo lg" role="img" aria-label="WTS"></span></a>
     <div class="tabs">
-      <a href="#wts-highlights">Highlights</a><a href="#wts-new">New in 1.0</a><a href="#wts-gallery">Screens</a><a href="#wts-download">Download</a><a href="#wts-faq">Questions</a>
+      <a href="#wts-highlights">Highlights</a><a href="#wts-gallery">Screens</a><a href="#wts-download">Download</a><a href="#wts-faq">Questions</a>
     </div>
     <a class="cont" href="#wts-download">Download 1.0 <span aria-hidden="true">&#187;</span></a>
   </div></div>
@@ -382,11 +382,6 @@
 
 
   <section class="sec" id="wts-highlights"><div class="w" id="wts-hl"></div></section>
-
-  <section class="sec" id="wts-new" style="padding-top:0"><div class="w">
-    <div class="sh"><h2>New in WTS Skin 1.0</h2><p>Not just a new look: these are screens and tools Football Manager 27 doesn't have.</p></div>
-    <div class="news" id="wts-news"></div>
-  </div></section>
 
   <section class="sec" id="wts-gallery" style="padding-top:0"><div class="w">
     <div class="sh"><h2>Screens</h2><p>Drag, swipe or use the arrow keys. Click the front screen to see it full size.</p></div>
@@ -475,7 +470,9 @@
     {img:"squad-info", kick:"Squad", h:"Squad Info", t:"Under your squad list, Squad Info adds leaders, make-up and live charts: top scorers, assists, ratings and minutes, a rating against minutes scatter, nationalities and age against minutes. Expand it or open it full screen.",
      rows:[["Squad leaders","New"],["Rating, minutes and age charts","New"],["Nationalities and languages","New"]]},
     {img:"club-history", kick:"Club", h:"A proper trophy room", t:"Club History shows each club's biggest honours as featured cards, the full collection, an honours timeline since the club was founded, and an all-time Best XI.",
-     rows:[["Featured trophies and collection","New"],["Honours timeline","New"],["All-time Best XI","New"]]}
+     rows:[["Featured trophies and collection","New"],["Honours timeline","New"],["All-time Best XI","New"]]},
+    {img:"match-player-panel", kick:"Match", h:"Every player, mid-match", t:"Click a player during a match for his xG, xA, distance, sprints, passing, defending and a heat map, for the match or the whole season.",
+     rows:[["xG, xA, distance and sprints","New"],["Passing, defending and heat map","New"],["Match or season view","New"]]}
   ];
 
   const SLIDES = [
@@ -484,7 +481,6 @@
     ["Recruitment","Comparison scatter","comparison-scatter","Two players plotted against their division on three scatter graphs."],
     ["Player","Profile stats","profile-attacker","Per 90 figures and percentiles against his league and position, on the profile."],
     ["Squad","Contracts","squad-list","Every contract and wage, season by season, against your wage budget."],
-    ["Match","Player panel","match-player-panel","Live player stats, positions and heat maps during matches."],
     ["Recruitment","Scatter Board","data-hub-scatter","Plot any two per 90 figures across the leagues you choose."],
     ["Portal","Overview","portal","Next match, results, fixtures, training and news."],
     ["Player","Kylian Mbappé","profile-mbappe","Attributes, attribute shape, traits, injury history, season and career stats."],
@@ -498,6 +494,7 @@
     ["Processing","This week","processing","Your week, inbox and table while the game processes."],
     ["Settings","Percentile colours","percentile-colours","Choose your own colours and boundaries, with a live preview."],
     ["Recruitment","Data Hub sidebar","data-hub-filters","Pick a player in the list for his percentile chart, Compare and Find Similar Players."],
+    ["Match","Player panel","match-player-panel","Live player stats, positions and heat maps during matches."],
     ["Club","Overview","club-overview","Club identity, results, fixtures, first team, kits, finances, transfers and honours."],
     ["Career","My Profile","manager-profile","Trophies, career totals, job history and league history."],
     ["Recruitment","Data Hub","data-hub-list","Every player in your chosen leagues, scored, with similar players and interest filters."],
@@ -516,6 +513,7 @@
     ["Mods","Does it work with my other BepInEx mods?","The installer checks your game folder first and tells you what it found before changing anything. Every file it replaces is backed up, and the uninstaller puts it back."],
     ["Saves","Will it touch my saves?","No. The skin changes how screens look and load. Your saves stay where they are."],
     ["Expert mode","What is Expert mode?","An optional setting, per save, that hides player attributes so you judge players on data, reports and what you see on the pitch."],
+    ["Bugs","I've found a bug. How do I report it?","Join the WorkTheSpace Discord at discord.gg/workthespace and post in the #wts-skin-support channel. Tell us what you were doing, which screen it happened on and your resolution, and add a screenshot if you can."],
     ["Updates","What happens when Football Manager updates?","A big game update can break parts of the skin until a new build is out. Check the release notes before you update if you rely on it."]
   ];
 
@@ -550,7 +548,6 @@
       <div class="tx"><span class="no" aria-hidden="true">${String(i + 1).padStart(2, "0")}</span><p class="kick">${esc(h.kick)}</p><h2>${esc(h.h)}</h2><p class="t">${esc(h.t)}</p>
       ${h.duo ? "" : `<ul class="ticks">${h.rows.map(([a, b]) => `<li><span>${esc(a)}</span><em>${esc(b)}</em></li>`).join("")}</ul>`}</div></div></article>`).join("")}</div>`;
 
-  $("wts-news").innerHTML = `<ol class="idx">${NEWS.map(([k, b, t], i) => `<li class="ix"><span class="n" aria-hidden="true">${String(i + 1).padStart(2, "0")}</span><div><small>${esc(k)}</small><b>${esc(b)}</b><p>${esc(t)}</p></div></li>`).join("")}</ol>`;
 
   $("wts-days").innerHTML = SLIDES.map(([tag, name], i) =>
     `<button class="day" type="button" data-i="${i}" aria-current="${i === 0}"><small>${esc(tag)}</small><b>${esc(name)}</b></button>`).join("");
@@ -564,7 +561,7 @@
   const sw = $("wts-notes"); sw.addEventListener("toggle", () => { sw.querySelector("summary .btn").textContent = sw.open ? "Hide" : "Show"; });
 
   $("wts-qa").innerHTML = QA.map(([t, q, a]) =>
-    `<details><summary><small>${esc(t)}</small>${esc(q)}</summary><p>${esc(a)}</p></details>`).join("");
+    `<details><summary><small>${esc(t)}</small>${esc(q)}</summary><p>${esc(a).replace("discord.gg/workthespace", '<a href="https://discord.gg/workthespace" target="_blank" rel="noopener">discord.gg/workthespace</a>')}</p></details>`).join("");
 
   const track = $("wts-track"), row = $("wts-days"), days = [...row.querySelectorAll(".day")], slides = [...track.querySelectorAll(".slide")], cap = $("wts-cap");
   const N = SLIDES.length; let cur = 0;
