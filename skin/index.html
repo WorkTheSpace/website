@@ -304,6 +304,43 @@
 #wts .dl .coffee{margin:14px 0 4px}
 #wts .news{display:block}
 
+/* header as FM's own UI: date and clock, inbox, Continue-style download */
+#wts .hero>.w{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(24px,4vw,64px);align-items:center}
+#wts .hero::before{opacity:.45}
+#wts .gm{display:flex;flex-direction:column;gap:10px}
+#wts .clock{align-self:flex-end;display:flex;align-items:center;gap:10px;background:rgb(22 22 27/.85);border:1px solid var(--line);border-radius:4px;padding:6px 6px 6px 12px;backdrop-filter:blur(8px)}
+#wts .clock b{display:block;font:700 13px Inter,sans-serif;letter-spacing:.02em}
+#wts .clock small{display:block;font-size:11px;color:var(--soft)}
+#wts .clock>span{font:700 15px Inter,sans-serif;background:#fff;color:#111;border-radius:3px;padding:6px 8px;font-variant-numeric:tabular-nums}
+#wts .ibx{background:rgb(22 22 27/.88);border:1px solid var(--line);border-radius:6px;overflow:hidden;backdrop-filter:blur(10px);box-shadow:0 30px 70px rgb(0 0 0/.45)}
+#wts .ibh{display:flex;align-items:center;justify-content:space-between;padding:12px 14px;border-bottom:1px solid var(--line)}
+#wts .ibh b{font:700 18px "Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:.03em}
+#wts .ibt{display:flex;gap:6px}
+#wts .ibt em{font-style:normal;font-size:12px;font-weight:600;color:var(--soft);padding:4px 10px;border-radius:3px;background:var(--p2)}
+#wts .ibt em.on{background:#3a1d63;color:#fff}
+#wts .ibt i{font-style:normal;display:inline-block;min-width:18px;text-align:center;margin-left:4px;padding:0 5px;border-radius:9px;background:var(--pink);color:#fff;font-size:11px}
+#wts #wts-inbox{list-style:none;margin:0;padding:0}
+#wts #wts-inbox li{border-top:1px solid var(--line)}
+#wts #wts-inbox li:first-child{border-top:0}
+#wts #wts-inbox a{display:grid;grid-template-columns:10px minmax(0,1fr) auto;gap:10px;align-items:start;padding:11px 14px;text-decoration:none;transition:background .2s}
+#wts #wts-inbox a:hover{background:rgb(255 255 255/.04)}
+#wts #wts-inbox .dot{width:8px;height:8px;margin-top:6px;border-radius:50%;background:transparent}
+#wts #wts-inbox li.new .dot{background:var(--pink)}
+#wts #wts-inbox li.new b{color:#fff}
+#wts #wts-inbox small{display:block;font-size:11px;color:var(--dim);font-weight:600;text-transform:uppercase;letter-spacing:.04em}
+#wts #wts-inbox b{display:block;font-size:14px;color:#dcdce2}
+#wts #wts-inbox .mt>span{display:block;font-size:13px;color:var(--soft);line-height:1.4}
+#wts #wts-inbox time{font-size:12px;color:var(--dim);font-variant-numeric:tabular-nums}
+#wts #wts-inbox li.wait{display:none}
+#wts #wts-inbox li.new{animation:wtsmsg .5s cubic-bezier(.2,.8,.2,1) both}
+@keyframes wtsmsg{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:none}}
+#wts .btn.go{background:linear-gradient(90deg,#e8127c,#ff2f8e);padding:0 14px 0 22px;gap:14px}
+#wts .btn.go .chev{display:grid;place-items:center;height:30px;padding:0 8px;border-left:1px solid rgb(255 255 255/.35);font-size:20px;line-height:1}
+@media(prefers-reduced-motion:no-preference){#wts .btn.go .chev{animation:wtsnudge 1.6s ease-in-out infinite}}
+@keyframes wtsnudge{50%{transform:translateX(3px)}}
+@media(max-width:1000px){#wts .hero>.w{grid-template-columns:minmax(0,1fr)}#wts .clock{align-self:flex-start}}
+@media(max-width:600px){#wts #wts-inbox li:nth-child(n+4){display:none}}
+
 /* highlight image cycles */
 #wts .cyc .shotw{position:relative}
 #wts .cyc .shotw img{opacity:0;pointer-events:none;transform:scale(1.05);transition:opacity .8s ease,transform 1.4s cubic-bezier(.2,.8,.2,1)}
@@ -395,11 +432,18 @@
     <h1>Football Manager 27, rebuilt</h1>
     <p class="lead">WTS Skin redesigns the screens you live in and adds ones FM doesn't have: a Recruitment Data Hub with similar-player search and season snapshots, Squad Info, a career profile and a club trophy room. Every native button, link and figure is kept.</p>
     <div class="ctas">
-      <a class="btn" href="#wts-download">Download WTS Skin 1.0</a>
+      <a class="btn go" href="#wts-download"><span>Download WTS Skin 1.0</span><span class="chev" aria-hidden="true">&#187;</span></a>
       <a class="btn y" href="https://buymeacoffee.com/workthespace" target="_blank" rel="noopener">Support WTS Skin</a>
       <a class="btn alt" href="#wts-gallery">See the screens</a>
     </div>
     <p class="fine">Free. Windows only. One installer, one uninstaller, and your saves are never touched.</p>
+  </div>
+  <div class="gm">
+    <div class="clock" aria-hidden="true"><div><b id="wts-day"></b><small>WTS Skin 1.0 · FM27 27.2.1</small></div><span id="wts-time">00:00</span></div>
+    <div class="ibx">
+      <div class="ibh"><b>Inbox</b><span class="ibt"><em class="on">All</em><em>Unread <i id="wts-unread">0</i></em></span></div>
+      <ul id="wts-inbox" aria-label="What's in WTS Skin 1.0"></ul>
+    </div>
   </div></div>
   <div class="blobs" aria-hidden="true"><i></i><i></i><i></i></div></section>
 
@@ -522,6 +566,16 @@
     ["Recruitment","Shortlist Board","shortlist-board","Every target as a percentile card."],
     ["Squad","Squad Info","squad-info","Squad view with leaders, make-up and charts underneath."],
     ["Settings","WTS Skin tab","skin-preferences","Expert mode, smooth loading, season snapshots, percentile colours and mouse navigation."]
+  ];
+
+  // Header inbox: each message links to the part of the page that covers it.
+  const INBOX = [
+    ["Release","WTS Skin 1.0 is ready","Free for FM27 27.2.1 on Windows: Steam, Epic and Microsoft Store.","#wts-download"],
+    ["Recruitment","Recruitment Data Hub added","Every player in the leagues you pick, scored against their own division.","#wts-highlights"],
+    ["Settings","Expert mode available","Hide attributes for a save and judge players on data and reports.","#wts-highlights"],
+    ["Squad","Squad Info added","Leaders, make-up and live charts under your squad list.","#wts-highlights"],
+    ["Club","Club History opened","A trophy room, an honours timeline and an all-time Best XI.","#wts-highlights"],
+    ["Screens","28 screens to look through","Profiles, the Data Hub, competitions, finances and matches.","#wts-gallery"]
   ];
 
   const QA = [
@@ -670,6 +724,20 @@
     if (MO && "IntersectionObserver" in window) new IntersectionObserver(es => es.forEach(e => c.classList.toggle("run", e.isIntersecting)), {threshold: .4}).observe(c);
   });
   if (MO) root.querySelectorAll(".step .tx h2").forEach(h => { h.setAttribute("aria-label", h.textContent); h.innerHTML = h.textContent.split(" ").map((w, i) => `<span class="wd" aria-hidden="true" style="--d:${i}">${esc(w)}</span>`).join(" "); });
+  // header: FM-style date, clock and inbox
+  { const d = new Date(), days = ["SUN","MON","TUE","WED","THU","FRI","SAT"];
+    $("wts-day").textContent = `${days[d.getDay()]} ${d.getDate()}/${d.getMonth() + 1}/${d.getFullYear()}`;
+    const tick = () => { const n = new Date(); $("wts-time").textContent = String(n.getHours()).padStart(2, "0") + ":" + String(n.getMinutes()).padStart(2, "0"); };
+    tick(); setInterval(tick, 10000);
+    const ul = $("wts-inbox"), un = $("wts-unread");
+    ul.innerHTML = INBOX.map(([tag, h, t, href], i) => `<li><a href="${href}"><span class="dot" aria-hidden="true"></span><span class="mt"><small>${esc(tag)}</small><b>${esc(h)}</b><span>${esc(t)}</span></span><time>${String(9 + Math.floor(i * 7 / 10)).padStart(2, "0")}:${String((i * 7 * 6) % 60).padStart(2, "0")}</time></a></li>`).join("");
+    const lis = [...ul.children];
+    if (MO) { lis.forEach(li => li.classList.add("wait")); let k = 0;
+      const next = () => { if (k >= lis.length) return; lis[k].classList.remove("wait"); lis[k].classList.add("new"); k++; un.textContent = k; setTimeout(next, k < 2 ? 900 : 700); };
+      setTimeout(next, 700);
+    } else un.textContent = lis.length;
+    lis.forEach(li => li.addEventListener("click", () => { if (li.classList.contains("new")) { li.classList.remove("new"); un.textContent = ul.querySelectorAll(".new").length; } }));
+  }
 }
 </script>
 </body>
