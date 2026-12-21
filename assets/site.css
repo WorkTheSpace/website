@@ -68,7 +68,7 @@ body{margin:0}
 #wts .av img{width:100%;height:100%;object-fit:cover}
 #wts .tl{list-style:none;padding:0;margin:24px 0 0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
 #wts .tl li{background:var(--p2);border-radius:6px;padding:16px;border-top:3px solid var(--pink)}
-#wts .tl li:nth-child(3){border-top-color:var(--yel)}
+#wts .tl li:nth-child(4){border-top-color:var(--yel)}
 #wts .tl b{display:block;font:700 22px "Barlow Condensed",sans-serif;text-transform:uppercase}
 #wts .tl span{font-size:14px;color:var(--soft)}
 @media(max-width:900px){#wts .about{grid-template-columns:1fr}#wts .av{max-width:420px}#wts .tl{grid-template-columns:1fr 1fr}}
