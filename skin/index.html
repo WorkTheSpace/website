@@ -306,6 +306,11 @@
 @media(max-width:800px){#wts .idx{grid-template-columns:minmax(0,1fr)}#wts .ix{grid-template-columns:48px minmax(0,1fr)}#wts .ix .n{font-size:26px}}
 #wts .dl .coffee{margin:14px 0 4px}
 #wts .news{display:block}
+#wts .lic{margin:12px 0 6px;padding:14px 16px;border-radius:6px;border:1px solid rgb(255 22 80/.55);border-left:4px solid var(--red,#ff1650);background:rgb(255 22 80/.08)}
+#wts .lic strong{display:block;font-size:16px;margin-bottom:6px}
+#wts .lic p{font-size:13.5px;color:#e2d6dc}
+#wts .lic p+p{margin-top:6px!important}
+#wts .lic a{color:#fff;font-weight:700}
 #wts .sh.shc{flex-direction:column;align-items:center;text-align:center;gap:10px}
 
 /* round 4: bigger highlight screens, varied reveals, looping chips, carousel entrance */
@@ -526,6 +531,11 @@
     <div class="dl">
       <div class="card">
         <h3>WTS Skin 1.0 <span class="pill">Free</span></h3>
+        <div class="lic" role="note">
+          <strong>Please don't re-upload WTS Skin</strong>
+          <p>Do not re-upload WTS Skin anywhere: no mirrors, file hosts, mod sites, Discord or forum attachments, whole or in part. Any site, post or video that offers WTS Skin must link directly to the official page instead: <a href="https://workthe.space/skin/">workthe.space/skin</a>.</p>
+          <p>Modified versions can't be shared, and the WTS name and logo are for official releases only. A copy that didn't come from this page isn't from WTS and isn't supported.</p>
+        </div>
         <div id="wts-files"></div>
         <div class="coffee">
           <div><strong>Enjoying the skin? Say thanks</strong><small>WTS Skin is free and always will be. If it's made your saves better, you can buy me a coffee as a little thank you. It helps keep the updates coming.</small></div>
@@ -566,7 +576,7 @@
     <div class="card inbox" id="wts-qa"></div>
   </div></section>
 
-  <div class="foot"><div class="w"><span class="fl lg" aria-hidden="true"></span>WTS Skin is an unofficial, community-created modification for Football Manager. It is not affiliated with or endorsed by Sports Interactive or SEGA. All trademarks belong to their respective owners. No game files are distributed: the installer works from your own copy of the game.</div></div>
+  <div class="foot"><div class="w"><span class="fl lg" aria-hidden="true"></span>WTS Skin is an unofficial, community-created modification for Football Manager. It is not affiliated with or endorsed by Sports Interactive or SEGA. All trademarks belong to their respective owners. No game files are distributed: the installer works from your own copy of the game. Do not re-upload WTS Skin anywhere; link to workthe.space/skin instead.</div></div>
 </div>
 
 <script>
@@ -643,6 +653,7 @@
     ["Mods","Does it work with my other BepInEx mods?","The installer checks your game folder first and tells you what it found before changing anything. Every file it replaces is backed up, and the uninstaller puts it back."],
     ["Saves","Will it touch my saves?","No. The skin changes how screens look and load. Your saves stay where they are."],
     ["Expert mode","What is Expert mode?","An optional setting, per save, that hides player attributes so you judge players on data, reports and what you see on the pitch."],
+    ["Sharing","Can I re-upload the skin or share it somewhere else?","No. Please don't re-upload WTS Skin anywhere: no mirrors, file hosts, mod sites, Discord or forum attachments, whole or in part. If you want to share it, link directly to the official page, workthe.space/skin. Modified versions can't be shared, and a copy that didn't come from the official page isn't from WTS and isn't supported."],
     ["AI","Was AI used to make the skin?","Yes, and openly. WTS Skin is a human-driven project: every screen, layout and design decision is mine. AI tools helped write some of the code and run automated testing, and I review, test and sign off everything that goes into a release."],
     ["Bugs","I've found a bug. How do I report it?","Join the WorkTheSpace Discord at discord.gg/workthespace and post in the #wts-skin-support channel. Tell us what you were doing, which screen it happened on and your resolution, and add a screenshot if you can."],
     ["Updates","What happens when Football Manager updates?","A big game update can break parts of the skin until a new build is out. Check the release notes before you update if you rely on it."]
