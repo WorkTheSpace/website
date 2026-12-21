@@ -306,7 +306,10 @@
 @media(max-width:800px){#wts .idx{grid-template-columns:minmax(0,1fr)}#wts .ix{grid-template-columns:48px minmax(0,1fr)}#wts .ix .n{font-size:26px}}
 #wts .dl .coffee{margin:14px 0 4px}
 #wts .news{display:block}
-#wts .dl{align-items:start}
+#wts .dl{align-items:stretch}
+#wts .dl>.card:first-child{display:flex;flex-direction:column}
+#wts .dl .resw{margin-top:auto;padding-top:14px;border-top:1px solid var(--line)}
+#wts .dl .resw h3{margin-bottom:0}
 #wts .dl .inst{margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}
 #wts .dl .inst h3{margin-bottom:6px}
 #wts .dlw{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(18px,3vw,40px);align-items:start}
@@ -548,20 +551,6 @@
           <div><strong>Enjoying the skin? Say thanks</strong><small>WTS Skin is free and always will be. If it's made your saves better, you can buy me a coffee as a little thank you. It helps keep the updates coming.</small></div>
           <a class="btn y" href="https://buymeacoffee.com/workthespace" target="_blank" rel="noopener">Buy me a coffee</a>
         </div>
-      </div>
-      <div class="card dlc">
-        <h3>Download</h3>
-        <div id="wts-files"></div>
-        <div class="inst">
-        <h3>Install</h3>
-        <div class="fx"><b>Step 1</b><div><strong>Close Football Manager 27 and unzip</strong><span>Right click the ZIP and choose Extract All.</span></div></div>
-        <div class="fx"><b>Step 2</b><div><strong>Run Install WTS Skin.bat</strong><span>It finds the game and backs up every file it replaces before installing.</span></div></div>
-        <div class="fx"><b>Step 3</b><div><strong>Choose the skin</strong><span>In game, open Preferences, Interface, and pick WTS Skin. Its own settings are in the WTS Skin tab.</span></div></div>
-        <p class="note">To remove it, run <code>Uninstall WTS Skin.bat</code>. It puts back every file it replaced.</p>
-        </div>
-      </div>
-      <div class="card dlw">
-        <div>
         <details class="rn" id="wts-notes">
           <summary><span><strong>Release notes</strong><small>What's in 1.0, and known issues</small></span><span class="btn alt">Show</span></summary>
           <div class="rnb">
@@ -574,8 +563,7 @@
             </ul>
           </div>
         </details>
-        </div>
-        <div>
+        <div class="resw">
         <h3>Officially supported resolutions</h3>
         <div class="req">
           <div><b>1920×1080</b><span>Full HD, 1080p</span></div>
@@ -583,6 +571,17 @@
           <div><b>3840×2160</b><span>4K UHD</span></div>
         </div>
         <p class="note">For Football Manager 27 version 27.2.1 on Windows: Steam, Epic Games Store and Microsoft Store (Windows Store) editions. Other resolutions and macOS are not supported in 1.0.</p>
+        </div>
+      </div>
+      <div class="card dlc">
+        <h3>Download</h3>
+        <div id="wts-files"></div>
+        <div class="inst">
+        <h3>Install</h3>
+        <div class="fx"><b>Step 1</b><div><strong>Close Football Manager 27 and unzip</strong><span>Right click the ZIP and choose Extract All.</span></div></div>
+        <div class="fx"><b>Step 2</b><div><strong>Run Install WTS Skin.bat</strong><span>It finds the game and backs up every file it replaces before installing.</span></div></div>
+        <div class="fx"><b>Step 3</b><div><strong>Choose the skin</strong><span>In game, open Preferences, Interface, and pick WTS Skin. Its own settings are in the WTS Skin tab.</span></div></div>
+        <p class="note">To remove it, run <code>Uninstall WTS Skin.bat</code>. It puts back every file it replaced.</p>
         </div>
       </div>
     </div>
