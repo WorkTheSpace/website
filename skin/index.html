@@ -63,6 +63,7 @@
 #wts .btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 24px;border-radius:4px;background:var(--pink);color:#fff;font:700 16px Inter,sans-serif;text-decoration:none;border:0;cursor:pointer}
 #wts .btn:hover{background:var(--pink2)}
 #wts .btn.alt{background:rgb(255 255 255/.08);border:1px solid rgb(255 255 255/.22)}
+#wts .btn.soon{opacity:.6;cursor:default;pointer-events:none;filter:saturate(.4)}
 #wts .btn.alt:hover{background:rgb(255 255 255/.16)}
 #wts .fine{margin-top:16px!important;font-size:13px;color:#cfc6d4}
 @media(max-width:760px){#wts .hero{min-height:0}#wts .hero::before{left:0;aspect-ratio:auto;background-position:70% top;-webkit-mask-image:none;mask-image:none}#wts .hero::after{background:linear-gradient(90deg,rgb(26 12 28/.94),rgb(26 12 28/.75)),linear-gradient(0deg,var(--bg),transparent 30%)}}
@@ -625,6 +626,8 @@
   const src = n => IDS[n] ? IMG + IDS[n] + "/wts-" + n + ".jpg" : IMG + "wts-" + n + ".jpg";
 
   // Downloads. Replace these once the 1.0 release is uploaded.
+  // Set to false once the release ZIPs are published.
+  const SOON = true;
   const FILES = [
     {name:"WTS Skin 1.0 with Stadium Pack", note:"Skin, installer and uninstaller, plus the stadium photo pack. Larger ZIP.", url:"https://github.com/OWNER/wts-skin-site/releases/latest/download/WTS-Skin-1.0-Stadium-Pack.zip", label:"Download with Stadium Pack"},
     {name:"WTS Skin 1.0 without Stadium Pack", note:"Skin, installer and uninstaller only. Smaller ZIP.", url:"https://github.com/OWNER/wts-skin-site/releases/latest/download/WTS-Skin-1.0.zip", label:"Download without Stadium Pack", alt:true}
@@ -739,7 +742,7 @@
     `<figure class="slide" data-i="${i}"><img src="${esc(src(img))}" alt="${esc(tag + " " + name + " screen in WTS Skin")}" loading="${i < 4 || i > SLIDES.length - 4 ? "eager" : "lazy"}" width="1920" height="1080" draggable="false"></figure>`).join("");
 
   $("wts-files").innerHTML = FILES.map(f =>
-    `<div class="file"><div><strong>${esc(f.name)}</strong><small>${esc(f.note)}</small></div><a class="btn${f.alt ? " alt" : ""}" href="${esc(f.url)}">${esc(f.label)}</a></div>`).join("");
+    `<div class="file"><div><strong>${esc(f.name)}</strong><small>${esc(f.note)}</small></div>${SOON ? `<span class="btn soon${f.alt ? " alt" : ""}" aria-disabled="true">Coming soon</span>` : `<a class="btn${f.alt ? " alt" : ""}" href="${esc(f.url)}">${esc(f.label)}</a>`}</div>`).join("");
 
   $("wts-rn").innerHTML = NEWS.map(([k, b, t]) => `<li><b>${esc(b)}</b>: ${esc(t)}</li>`).join("");
   { const dlg = $("wts-rnd"), btn = $("wts-rnbtn");
