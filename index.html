@@ -31,7 +31,7 @@
     <div class="duo" aria-hidden="true"></div>
     <div class="pan l" aria-hidden="true"></div><div class="pan r" aria-hidden="true"></div>
     <div class="dots" aria-hidden="true"><i></i><i></i></div>
-    <p class="ptitle" aria-hidden="true"><span>WorkThe</span><span>Space<em>.</em></span></p>
+    <div class="ptitle" aria-hidden="true"><img src="assets/wts-logo-flat.png" alt="" width="1002" height="402"><img src="assets/wts-logo-flat.png" alt="" width="1002" height="402"></div>
     <div class="meta" aria-hidden="true"><span>Football Manager creator since 2008</span><span>YouTube · Twitch · WTS Skin</span><span>Scroll to open</span><span>England · FIFAe World Cup 2024</span></div>
 <div class="w"><div class="in">
     <img class="big" src="assets/wts-logo.png" alt="WorkTheSpace" width="1080" height="489">
@@ -53,13 +53,6 @@
     <div><b>10+ years</b><span>of FM content</span></div>
     <div><b>WTS Skin</b><span>Creator</span></div>
   </div></div>
-
-  <section class="stmt" aria-label="In short"><div class="w">
-    <p class="lab">WorkTheSpace · since 2008</p>
-    <p class="say">More than ten years of Football Manager on YouTube and Twitch, <em>England at the FIFAe World Cup 2024</em>, and a free skin that rebuilds FM27.</p>
-    <span class="num" aria-hidden="true">10+</span>
-    <div class="orb" aria-hidden="true"><img src="assets/skin/wts-club-history.jpg" alt="" width="1920" height="1080" loading="lazy"></div>
-  </div></section>
 
   <section class="sec" id="about"><div class="w">
     <div class="sh"><h2>About</h2></div>
@@ -147,11 +140,10 @@
     addEventListener("scroll", sweep, {passive: true}); addEventListener("hashchange", () => setTimeout(sweep, 50));
     setTimeout(() => els.forEach(el => el.classList.add("in")), 8000);
   }
-  // Portal hero and statement orb: bound to scroll position, so both play in reverse.
+  // Portal hero: bound to scroll position, so both play in reverse.
   if (motion) {
     root.classList.add("pm");
     const portal = root.querySelector(".portal"), hero = portal.querySelector(".hero");
-    const stmt = root.querySelector(".stmt"), orb = root.querySelector(".orb");
     const clamp = v => Math.max(0, Math.min(1, v)), ease = t => 1 - Math.pow(1 - t, 3);
     let raf = 0;
     const draw = () => {
@@ -162,8 +154,6 @@
       hero.style.setProperty("--p", e.toFixed(4));
       hero.style.setProperty("--t", clamp(1 - (p - 0.45) / 0.3).toFixed(3));
       hero.style.setProperty("--c", clamp((p - 0.55) / 0.35).toFixed(3));
-      const r = stmt.getBoundingClientRect(), q = (innerHeight - r.top) / (innerHeight + r.height);
-      orb.style.transform = `translate3d(0,${((0.5 - q) * 160).toFixed(1)}px,0) rotate(${(q * 50 - 25).toFixed(1)}deg)`;
     };
     const ask = () => { if (!raf) raf = requestAnimationFrame(draw); };
     addEventListener("scroll", ask, {passive: true}); addEventListener("resize", ask); draw();

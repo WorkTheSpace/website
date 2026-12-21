@@ -232,10 +232,127 @@
 .wtslb button:hover{background:rgb(255 255 255/.25)}
 .wtslb .p{left:2vw}.wtslb .n{right:2vw}.wtslb .x{top:28px;right:2vw;transform:none;font-size:22px}
 @media(max-width:760px){.wtslb button.p,.wtslb button.n{display:none}}
+
+/* ===== 2026-12 fluid redesign layer (overrides the base styles above) ===== */
+#wts .nav{background:linear-gradient(90deg,rgb(42 10 28/.8),rgb(22 22 27/.72) 60%);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+#wts .prog{position:absolute;left:0;bottom:-1px;height:2px;width:100%;background:linear-gradient(90deg,var(--pink),var(--violet));transform:scaleX(var(--sp,0));transform-origin:0 50%;pointer-events:none}
+
+/* hero: split layout, tilted live screen, drifting colour */
+#wts .hero{min-height:calc(100vh - 94px);min-height:calc(100svh - 94px);background:#0d0911}
+#wts .hero::before{display:none}
+#wts .hero::after{background:radial-gradient(120% 80% at 0% 50%,rgb(13 9 17/.9),transparent 60%),linear-gradient(0deg,var(--bg),transparent 18%)}
+#wts .hero>.w{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(24px,4vw,64px);align-items:center}
+#wts .hero h1{font-size:clamp(46px,6.4vw,96px);line-height:.92}
+#wts .wd{display:inline-block}
+#wts .hx{perspective:1400px;--rx:0deg;--ry:0deg;--hs:0}
+#wts .hxf{position:relative;border-radius:12px;overflow:hidden;border:1px solid rgb(255 255 255/.14);box-shadow:0 40px 100px rgb(0 0 0/.6);transform:rotateY(calc((-18deg + var(--ry)) * (1 - var(--hs)))) rotateX(calc((7deg + var(--rx)) * (1 - var(--hs)))) translateY(calc(var(--hs) * -30px)) scale(calc(1 + var(--hs) * .06));transition:transform .25s ease-out;will-change:transform}
+#wts .hxf img{width:100%;height:auto;aspect-ratio:1600/1053;object-fit:cover}
+#wts .hxf::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgb(255 255 255/.12) 45%,transparent 60%);background-size:250% 100%;background-position:calc(100% - var(--gx,50%)) 0;pointer-events:none}
+#wts .blobs{position:absolute;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+#wts .blobs i{position:absolute;border-radius:50%;filter:blur(90px);opacity:.42}
+#wts .blobs i:nth-child(1){width:46vw;height:46vw;left:-10vw;top:-16vw;background:#7a0a4a}
+#wts .blobs i:nth-child(2){width:38vw;height:38vw;right:-8vw;bottom:-14vw;background:#4b1d8a}
+#wts .blobs i:nth-child(3){width:26vw;height:26vw;left:38vw;top:30%;background:#b00d3c;opacity:.25}
+@media(max-width:900px){#wts .hero>.w{grid-template-columns:minmax(0,1fr)}#wts .hx{order:2;margin-top:8px}#wts .hxf{transform:none}}
+
+/* stat strip as a moving ticker */
+#wts.mo .stats{overflow:hidden}
+#wts.mo .stats .w.mq{display:flex;width:max-content;max-width:none;padding:0;animation:wtsmq 36s linear infinite}
+#wts.mo .stats .w.mq:hover{animation-play-state:paused}
+#wts.mo .stats .w.mq>div{flex:none;padding:16px 46px;border-left:1px solid var(--line)!important;border-bottom:0!important}
+#wts.mo .stats .w.mq b{display:inline;margin-right:10px}
+@keyframes wtsmq{to{transform:translateX(-50%)}}
+
+/* section headings */
+#wts .sh h2{font-size:clamp(36px,5vw,68px);line-height:.95}
+
+/* highlights: scroll story with a sticky screen */
+#wts .story .screen{display:none}
+#wts .step{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:clamp(20px,3vw,44px);align-items:center}
+#wts .step+.step{margin-top:clamp(40px,6vw,90px)}
+#wts .step:nth-child(even) .pics{order:2}
+#wts .pics{display:grid;gap:12px}
+#wts .pics:has(.shotw+.shotw){grid-template-columns:1fr 1fr}
+#wts .no{display:block;font:800 clamp(64px,7vw,110px)/.8 "Barlow Condensed",sans-serif;color:transparent;-webkit-text-stroke:1.5px rgb(255 255 255/.25);margin-bottom:14px}
+#wts .tx h2{font-size:clamp(32px,3.6vw,52px);margin-bottom:14px;line-height:.95}
+#wts .tx p.t{color:#cfcfd8;font-size:16px}
+#wts .duoc li{display:block}#wts .duoc b{color:var(--ink)}
+@media(max-width:900px){#wts .step{grid-template-columns:minmax(0,1fr)}#wts .step:nth-child(even) .pics{order:0}}
+@media(min-width:1001px){
+  #wts.mo .story{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(30px,5vw,90px)}
+  #wts.mo .story .step{display:flex;align-items:center;min-height:80vh;margin:0}
+  #wts.mo .story .step .pics{display:none}
+  #wts.mo .story .step .tx{opacity:.2;transform:translateY(16px);transition:opacity .5s ease,transform .6s cubic-bezier(.2,.8,.2,1)}
+  #wts.mo .story .step.on .tx{opacity:1;transform:none}
+  #wts.mo .story .step.on .no{-webkit-text-stroke-color:var(--pink)}
+  #wts.mo .story .screen{display:flex;flex-direction:column;justify-content:center;gap:18px;position:sticky;top:94px;height:calc(100vh - 110px);perspective:1600px;--tx:0deg;--ty:0deg}
+  #wts.mo .sf{position:relative;width:100%;aspect-ratio:16/9;transform:rotateX(var(--tx)) rotateY(var(--ty));transition:transform .3s ease-out;transform-style:preserve-3d}
+  #wts.mo .fr{position:absolute;inset:0;border-radius:12px;overflow:hidden;border:1px solid rgb(255 255 255/.14);box-shadow:0 40px 90px rgb(0 0 0/.6);opacity:0;clip-path:inset(100% 0 0 0 round 12px);transform:scale(1.05);transition:clip-path .9s cubic-bezier(.7,0,.2,1),opacity .35s,transform 1s cubic-bezier(.2,.8,.2,1);pointer-events:none}
+  #wts.mo .fr.on{opacity:1;clip-path:inset(0 0 0 0 round 12px);transform:none;pointer-events:auto;z-index:2}
+  #wts.mo .fr img{width:100%;height:100%;object-fit:cover;cursor:zoom-in}
+  #wts.mo .fr.two img:last-child{position:absolute;right:3%;bottom:5%;width:46%;height:auto;aspect-ratio:16/9;border-radius:8px;border:1px solid rgb(255 255 255/.25);box-shadow:0 20px 50px rgb(0 0 0/.7);transform:translateY(30px);opacity:0;transition:transform .8s cubic-bezier(.2,.8,.2,1) .35s,opacity .5s .35s}
+  #wts.mo .fr.two.on img:last-child{transform:none;opacity:1}
+  #wts.mo .rail{display:flex;gap:8px;justify-content:center}
+  #wts.mo .rail i{width:8px;height:8px;border-radius:99px;background:rgb(255 255 255/.2);transition:width .4s,background .3s}
+  #wts.mo .rail i.on{width:28px;background:var(--pink)}
+}
+
+/* new in 1.0: cursor spotlight */
+#wts .nw{overflow:hidden;isolation:isolate}
+#wts .nw::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(260px circle at var(--x,50%) var(--y,50%),rgb(255 15 138/.28),transparent 70%);opacity:0;transition:opacity .3s}
+#wts .nw:hover::before{opacity:1}
+
+/* screens: 3D coverflow */
+#wts .cfw{position:relative;perspective:1700px}
+#wts .cf{position:relative;aspect-ratio:2.6/1;outline:0;touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:grab;transform-style:preserve-3d}
+#wts .cf:active{cursor:grabbing}
+#wts .cf:focus-visible{outline:2px solid var(--pink);outline-offset:6px;border-radius:12px}
+#wts .slide{position:absolute;left:50%;top:3%;width:60%;margin:0;transition:transform .75s cubic-bezier(.2,.8,.2,1),opacity .5s,filter .5s;will-change:transform}
+#wts .slide img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:10px;border:1px solid rgb(255 255 255/.12);box-shadow:0 30px 70px rgb(0 0 0/.6);background:#101015;cursor:pointer;pointer-events:auto}
+#wts .slide.on img{border-color:rgb(255 15 138/.55);cursor:zoom-in}
+#wts .cfw .ib{position:absolute;top:47%;z-index:20;transform:translateY(-50%)}
+#wts .cfw .ib.p{left:1%}#wts .cfw .ib.n{right:1%}
+#wts .cfw .ib:hover{transform:translateY(-50%) scale(1.08)}
+#wts .cfcap{display:flex;flex-wrap:wrap;justify-content:center;align-items:baseline;gap:6px 16px;text-align:center;margin:10px auto 0;max-width:820px;min-height:3.2em}
+#wts .cfcap b{font:700 24px "Barlow Condensed",sans-serif;text-transform:uppercase}
+#wts .cfcap span{color:var(--soft)}
+#wts .cfcap small{color:var(--dim);font-weight:600;font-variant-numeric:tabular-nums}
+#wts.mo .cfcap>*{animation:wtsup .45s cubic-bezier(.2,.8,.2,1) both}
+#wts #wts-gallery .days{border-top:0;padding:16px 0 4px;margin-top:6px}
+@media(max-width:700px){#wts .cf{aspect-ratio:1.5/1}#wts .slide{width:84%}}
+
+/* download: moving gradient edge */
+@property --wa{syntax:"<angle>";inherits:false;initial-value:0deg}
+#wts .dl>.card:first-child{border:1px solid transparent;background:linear-gradient(var(--p1),var(--p1)) padding-box,conic-gradient(from var(--wa),var(--pink),rgb(255 255 255/.08) 25%,var(--violet) 50%,rgb(255 255 255/.08) 75%,var(--pink)) border-box}
+#wts.mo .dl>.card:first-child{animation:wtsedge 7s linear infinite}
+@keyframes wtsedge{to{--wa:360deg}}
+
+/* questions: plus that turns */
+#wts .inbox summary{position:relative;padding-right:36px}
+#wts .inbox summary::after{content:"+";position:absolute;right:6px;top:50%;margin-top:-14px;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--p3);font-size:18px;transition:transform .3s,background .3s}
+#wts .inbox details[open] summary::after{transform:rotate(45deg);background:var(--pink)}
+#wts.mo .inbox details[open] p{animation:wtsup .35s ease both}
+
+/* magnetic buttons */
+#wts.mo .btn,#wts.mo .cont{transition:transform .25s cubic-bezier(.2,.8,.2,1),background-color .15s}
+
+@media(prefers-reduced-motion:no-preference){
+  #wts .blobs i:nth-child(1){animation:wtsb1 18s ease-in-out infinite alternate}
+  #wts .blobs i:nth-child(2){animation:wtsb2 22s ease-in-out infinite alternate}
+  #wts .blobs i:nth-child(3){animation:wtsb1 26s ease-in-out infinite alternate-reverse}
+  #wts.mo .hero h1{animation:none}
+  #wts.mo .hero h1 .wd{animation:wtsword .8s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(.3s + var(--d) * 70ms)}
+  #wts.mo .hx{animation:wtsin 1.1s cubic-bezier(.2,.8,.2,1) .2s both}
+  #wts .rv.cfw{transform:translateY(60px) scale(.96)}#wts .rv.cfw.on{transform:none}
+}
+@keyframes wtsb1{to{transform:translate(12vw,8vw) scale(1.15)}}
+@keyframes wtsb2{to{transform:translate(-10vw,-6vw) scale(.9)}}
+@keyframes wtsword{from{opacity:0;transform:translateY(.6em) rotate(4deg)}to{opacity:1;transform:none}}
+@keyframes wtsin{from{opacity:0;transform:translateX(60px)}to{opacity:1;transform:none}}
 </style>
 
 <div id="wts">
-  <div class="nav"><div class="w">
+  <div class="nav"><i class="prog" aria-hidden="true"></i><div class="w">
     <div class="arrows"><a href="../" aria-label="Back to WorkTheSpace">&#8249;</a><span aria-hidden="true">&#8250;</span></div>
     <a href="#wts-top" aria-label="WTS Skin, back to top"><span class="logo lg" role="img" aria-label="WTS"></span></a>
     <div class="tabs">
@@ -256,7 +373,8 @@
       <a class="btn alt" href="#wts-gallery">See the screens</a>
     </div>
     <p class="fine">Free. Windows only. One installer, one uninstaller, and your saves are never touched.</p>
-  </div></div></section>
+  </div><div class="hx" aria-hidden="true"><div class="hxf"><img id="wts-heroimg" alt="" width="1600" height="1053"></div></div></div>
+  <div class="blobs" aria-hidden="true"><i></i><i></i><i></i></div></section>
 
   <div class="stats"><div class="w">
     <div><b>1.0</b><span>For FM27 27.2.1</span></div>
@@ -276,20 +394,14 @@
   </div></section>
 
   <section class="sec" id="wts-gallery" style="padding-top:0"><div class="w">
-    <div class="modal">
-      <div class="mh">
-        <span class="ring" aria-hidden="true"></span>
-        <h2>Screens</h2>
-      </div>
-      <div class="stage">
-        <div class="track" id="wts-track" tabindex="0" aria-label="Screenshots, use the arrow keys to move"></div>
-        <div class="ov">
-          <button class="ib" type="button" id="wts-prev" aria-label="Previous screenshot">&#8249;</button>
-          <button class="ib" type="button" id="wts-next" aria-label="Next screenshot">&#8250;</button>
-        </div>
-      </div>
-      <div class="days" id="wts-days" aria-label="Choose a screen"></div>
+    <div class="sh"><h2>Screens</h2><p>Drag, swipe or use the arrow keys. Click the front screen to see it full size.</p></div>
+    <div class="cfw">
+      <div class="cf" id="wts-track" tabindex="0" aria-roledescription="carousel" aria-label="Screenshots, use the arrow keys to move"></div>
+      <button class="ib p" type="button" id="wts-prev" aria-label="Previous screenshot">&#8249;</button>
+      <button class="ib n" type="button" id="wts-next" aria-label="Next screenshot">&#8250;</button>
     </div>
+    <div class="cfcap" id="wts-cap" aria-live="polite"></div>
+    <div class="days" id="wts-days" aria-label="Choose a screen"></div>
   </div></section>
 
   <section class="sec" id="wts-download" style="padding-top:0"><div class="w">
@@ -372,23 +484,33 @@
   ];
 
   const SLIDES = [
+    ["Competition","Ligue 1","competition-ligue1","Table, team of the week, results, fixtures, player stats and transfers."],
+    ["Squad","Squad Info full screen","squad-dashboard","Leaders, age against minutes, nationalities and rating against minutes."],
+    ["Recruitment","Comparison scatter","comparison-scatter","Two players plotted against their division on three scatter graphs."],
+    ["Player","Profile stats","profile-attacker","Per 90 figures and percentiles against his league and position, on the profile."],
+    ["Squad","Contracts","squad-list","Every contract and wage, season by season, against your wage budget."],
+    ["Match","Player panel","match-player-panel","Live player stats, positions and heat maps during matches."],
+    ["Recruitment","Scatter Board","data-hub-scatter","Plot any two per 90 figures across the leagues you choose."],
+    ["Portal","Overview","portal","Next match, results, fixtures, training and news."],
+    ["Player","Kylian Mbappé","profile-mbappe","Attributes, attribute shape, traits, injury history, season and career stats."],
+    ["Club","Finances","finances","Balance, budgets, income and spending at a glance."],
+    ["Recruitment","Comparison","player-comparison","Two players side by side, by percentile."],
+    ["Tactics","Opposition","opposition","Expected XI, formations used and expected style."],
+    ["Recruitment","Comparison stats","comparison-expert","Two goalkeepers compared stat by stat, with percentiles."],
+    ["Match","Team News","team-news","Both line-ups, opposition news and staff advice."],
+    ["Competition","Overview","competition","Table, team of the week, results and player stats."],
+    ["Match","Two player panels","match-two-panels","Open two players at once during a match."],
+    ["Processing","This week","processing","Your week, inbox and table while the game processes."],
+    ["Settings","Percentile colours","percentile-colours","Choose your own colours and boundaries, with a live preview."],
+    ["Recruitment","Data Hub sidebar","data-hub-filters","Pick a player in the list for his percentile chart, Compare and Find Similar Players."],
     ["Club","Overview","club-overview","Club identity, results, fixtures, first team, kits, finances, transfers and honours."],
     ["Career","My Profile","manager-profile","Trophies, career totals, job history and league history."],
     ["Recruitment","Data Hub","data-hub-list","Every player in your chosen leagues, scored, with similar players and interest filters."],
     ["Player","Profile","player-profile","Attributes, attribute shape, positions, percentiles and career."],
     ["Player","Expert mode","expert-mode","Harry Kane's profile in Expert mode: no attributes, just his data against the Bundesliga's strikers."],
     ["Club","History","club-history","Trophy room, honours timeline and all-time Best XI."],
-    ["Recruitment","Scatter Board","data-hub-scatter","Plot any two per 90 figures across the leagues you choose."],
     ["Recruitment","Shortlist Board","shortlist-board","Every target as a percentile card."],
-    ["Recruitment","Comparison","player-comparison","Two players side by side, by percentile."],
     ["Squad","Squad Info","squad-info","Squad view with leaders, make-up and charts underneath."],
-    ["Portal","Overview","portal","Next match, results, fixtures, training and news."],
-    ["Competition","Overview","competition","Table, team of the week, results and player stats."],
-    ["Club","Finances","finances","Balance, budgets, income and spending at a glance."],
-    ["Tactics","Opposition","opposition","Expected XI, formations used and expected style."],
-    ["Match","Team News","team-news","Both line-ups, opposition news and staff advice."],
-    ["Match","Player panel","match-player-panel","Live player stats, positions and heat maps during matches."],
-    ["Processing","This week","processing","Your week, inbox and table while the game processes."],
     ["Settings","WTS Skin tab","skin-preferences","Expert mode, smooth loading, season snapshots, percentile colours and mouse navigation."]
   ];
 
@@ -418,24 +540,29 @@
   ];
 
   const $ = id => document.getElementById(id);
+  const root = $("wts"), MO = matchMedia("(prefers-reduced-motion: no-preference)").matches;
+  if (MO) root.classList.add("mo");
   const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 
   document.querySelector("#wts .hero").style.setProperty("--hero", `url("${src("hero")}")`);
+  $("wts-heroimg").src = src("hero");
 
-  { let k = 0; HL.forEach(h => { if (!h.duo) h.flip = k++ % 2 === 1; }); }
-  $("wts-hl").innerHTML = HL.map(h => h.duo
-    ? `<div class="duo"><div class="dh"><p class="kick">${esc(h.kick)}</p><h2>${esc(h.h)}</h2><p class="t">${esc(h.t)}</p></div>
-      <div class="dg">${h.duo.map(([img, cap, txt]) => `<figure><div class="shotw"><img src="${esc(src(img))}" alt="${esc(cap + " screen in WTS Skin")}" loading="lazy" width="1920" height="1080"></div><figcaption><b>${esc(cap)}</b><span>${esc(txt)}</span></figcaption></figure>`).join("")}</div></div>`
-    : `<div class="hl${h.flip ? " flip" : ""}"><div class="shotw"><img src="${esc(src(h.img))}" alt="${esc(h.kick + " screen in WTS Skin")}" loading="lazy" width="1920" height="1080"></div>
-    <div><p class="kick">${esc(h.kick)}</p><h2>${esc(h.h)}</h2><p class="t">${esc(h.t)}</p><ul class="ticks">${h.rows.map(([a, b]) => `<li><span>${esc(a)}</span><em>${esc(b)}</em></li>`).join("")}</ul></div></div>`).join("");
+  const pics = h => (h.duo ? h.duo.map(d => [d[0], d[1]]) : [[h.img, h.kick]]);
+  const imgTag = ([img, cap]) => `<img src="${esc(src(img))}" alt="${esc(cap + " screen in WTS Skin")}" loading="lazy" width="1920" height="1080">`;
+  $("wts-hl").innerHTML = `<div class="story"><div class="steps">${HL.map((h, i) => `<article class="step" data-i="${i}">
+      <div class="pics">${pics(h).map(x => `<div class="shotw">${imgTag(x)}</div>`).join("")}</div>
+      <div class="tx"><span class="no" aria-hidden="true">${String(i + 1).padStart(2, "0")}</span><p class="kick">${esc(h.kick)}</p><h2>${esc(h.h)}</h2><p class="t">${esc(h.t)}</p>
+      ${h.duo ? `<ul class="ticks duoc">${h.duo.map(([, cap, txt]) => `<li><span><b>${esc(cap)}</b> ${esc(txt)}</span></li>`).join("")}</ul>`
+              : `<ul class="ticks">${h.rows.map(([a, b]) => `<li><span>${esc(a)}</span><em>${esc(b)}</em></li>`).join("")}</ul>`}</div></article>`).join("")}</div>
+    <div class="screen" aria-hidden="true"><div class="sf">${HL.map((h, i) => `<div class="fr${i ? "" : " on"}${h.duo ? " two" : ""}" data-i="${i}">${pics(h).map(imgTag).join("")}</div>`).join("")}</div>
+      <div class="rail">${HL.map((h, i) => `<i class="${i ? "" : "on"}"></i>`).join("")}</div></div></div>`;
 
   $("wts-news").innerHTML = NEWS.map(([k, b, t]) => `<div class="nw"><i>NEW</i><small>${esc(k)}</small><b>${esc(b)}</b><p>${esc(t)}</p></div>`).join("");
 
   $("wts-days").innerHTML = SLIDES.map(([tag, name], i) =>
     `<button class="day" type="button" data-i="${i}" aria-current="${i === 0}"><small>${esc(tag)}</small><b>${esc(name)}</b></button>`).join("");
   $("wts-track").innerHTML = SLIDES.map(([tag, name, img, text], i) =>
-    `<figure class="slide"><a href="${esc(src(img))}" target="_blank" rel="noopener" aria-label="Open ${esc(tag + " " + name)} full size"><img src="${esc(src(img))}" alt="${esc(tag + " " + name + " screen in WTS Skin")}" loading="${i ? "lazy" : "eager"}" width="1920" height="1080"></a>
-      <figcaption><b>${esc(tag)} · ${esc(name)}</b><span>${esc(text)}</span></figcaption></figure>`).join("");
+    `<figure class="slide" data-i="${i}"><img src="${esc(src(img))}" alt="${esc(tag + " " + name + " screen in WTS Skin")}" loading="${i < 4 || i > SLIDES.length - 4 ? "eager" : "lazy"}" width="1920" height="1080" draggable="false"></figure>`).join("");
 
   $("wts-files").innerHTML = FILES.map(f =>
     `<div class="file"><div><strong>${esc(f.name)}</strong><small>${esc(f.note)}</small></div><a class="btn${f.alt ? " alt" : ""}" href="${esc(f.url)}">${esc(f.label)}</a></div>`).join("");
@@ -446,29 +573,42 @@
   $("wts-qa").innerHTML = QA.map(([t, q, a]) =>
     `<details><summary><small>${esc(t)}</small>${esc(q)}</summary><p>${esc(a)}</p></details>`).join("");
 
-  const track = $("wts-track"), row = $("wts-days"), days = [...row.querySelectorAll(".day")];
-  let cur = 0, t, lock = 0;
+  const track = $("wts-track"), row = $("wts-days"), days = [...row.querySelectorAll(".day")], slides = [...track.querySelectorAll(".slide")], cap = $("wts-cap");
+  const N = SLIDES.length; let cur = 0;
+  const lay = () => slides.forEach((el, i) => {
+    let o = (i - cur + N) % N; if (o > N / 2) o -= N;
+    const a = Math.abs(o), far = a > 3;
+    el.style.transform = `translateX(calc(-50% + ${o * 56}%)) translateZ(${-a * 140}px) rotateY(${o * -24}deg) scale(${1 - Math.min(a, 3) * 0.06})`;
+    el.style.opacity = far ? 0 : 1 - a * 0.18; el.style.zIndex = 10 - a; el.style.visibility = far ? "hidden" : "visible";
+    el.style.filter = a ? `brightness(${1 - Math.min(a, 3) * 0.22})` : "none";
+    el.classList.toggle("on", !o); el.setAttribute("aria-hidden", o ? "true" : "false");
+  });
   const mark = i => {
-    cur = i; days.forEach((d, j) => d.setAttribute("aria-current", j === i));
-    const d = days[i];
+    cur = (i + N) % N; lay(); days.forEach((d, j) => d.setAttribute("aria-current", j === cur));
+    const [tag, name, , text] = SLIDES[cur]; cap.innerHTML = `<b>${esc(tag)} · ${esc(name)}</b><span>${esc(text)}</span><small>${cur + 1} / ${N}</small>`;
+    const d = days[cur];
     if (d && (d.offsetLeft < row.scrollLeft || d.offsetLeft + d.offsetWidth > row.scrollLeft + row.clientWidth)) row.scrollTo({left: d.offsetLeft - 12, behavior: "smooth"});
   };
-  const go = i => { i = (i + SLIDES.length) % SLIDES.length; mark(i); lock = Date.now() + 700; track.scrollTo({left: i * track.clientWidth, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"}); };
+  const go = i => mark(i);
   days.forEach(d => d.addEventListener("click", () => go(+d.dataset.i)));
   $("wts-prev").addEventListener("click", () => go(cur - 1));
   $("wts-next").addEventListener("click", () => go(cur + 1));
   track.addEventListener("keydown", e => { if (e.key === "ArrowLeft") { e.preventDefault(); go(cur - 1); } if (e.key === "ArrowRight") { e.preventDefault(); go(cur + 1); } });
-  track.addEventListener("scroll", () => { clearTimeout(t); t = setTimeout(() => { if (Date.now() > lock) mark(Math.round(track.scrollLeft / track.clientWidth)); }, 60); }, {passive: true});
+  { let x0 = null, moved = false;
+    track.addEventListener("pointerdown", e => { x0 = e.clientX; moved = false; });
+    track.addEventListener("pointermove", e => { if (x0 === null) return; const dx = e.clientX - x0; if (Math.abs(dx) > 50) { go(cur - Math.sign(dx)); x0 = e.clientX; moved = true; } });
+    const end = () => { x0 = null; }; track.addEventListener("pointerup", end); track.addEventListener("pointercancel", end); track.addEventListener("pointerleave", end);
+    track.addEventListener("click", e => { const sl = e.target.closest(".slide"); if (!sl) return; if (moved) { e.stopPropagation(); e.preventDefault(); moved = false; return; } if (!sl.classList.contains("on")) { e.stopPropagation(); go(+sl.dataset.i); } }, true);
+  }
+  mark(0);
   // Scroll-in: only for things below the first screen, so nothing on screen at load is hidden.
   if ("IntersectionObserver" in window && matchMedia("(prefers-reduced-motion: no-preference)").matches) {
-    const items = [...document.querySelectorAll("#wts .stats .w>div, #wts .sh, #wts .nw, #wts .hl .shotw, #wts .hl>div:last-child, #wts .dh, #wts .dg figure, #wts .modal, #wts .dl>.card, #wts .inbox details")];
+    const items = [...document.querySelectorAll("#wts .sh, #wts .nw, #wts .step .tx, #wts .step .pics, #wts .cfw, #wts .dl>.card, #wts .inbox details")];
     const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("on"); io.unobserve(e.target); } }), {rootMargin: "0px 0px -8% 0px"});
     items.forEach((el, i) => {
       if (el.getBoundingClientRect().top < innerHeight) return;
       el.classList.add("rv");
-      if (el.matches(".hl:not(.flip) .shotw, .hl.flip>div:last-child")) el.classList.add("l");
-      else if (el.matches(".hl .shotw, .hl>div:last-child")) el.classList.add("r");
-      if (el.matches(".nw, .stats .w>div, .inbox details, .dg figure")) el.style.transitionDelay = ((i % 4) * 70) + "ms";
+      if (el.matches(".nw, .inbox details")) el.style.transitionDelay = ((i % 4) * 70) + "ms";
       io.observe(el);
     });
     const sweep = () => items.forEach(el => { if (el.classList.contains("rv") && !el.classList.contains("on") && el.getBoundingClientRect().top < innerHeight * 0.95) el.classList.add("on"); });
@@ -476,7 +616,7 @@
     setTimeout(() => items.forEach(el => el.classList.add("on")), 8000);
   }
   // Lightbox: click any screenshot to see it large; arrows, Esc or click to close.
-  const shots = () => [...document.querySelectorAll("#wts .shotw img, #wts .slide img")];
+  const shots = () => [...document.querySelectorAll(innerWidth > 1000 && root.classList.contains("mo") ? "#wts .sf img, #wts .slide img" : "#wts .shotw img, #wts .slide img")];
   let lb, lbi = 0;
   const show = i => { const all = shots(); lbi = (i + all.length) % all.length; const im = all[lbi]; lb.querySelector("img").src = im.currentSrc || im.src; lb.querySelector("img").alt = im.alt; lb.querySelector("figcaption").textContent = im.alt.replace(/ screen in WTS Skin$/, ""); };
   const close = () => { if (!lb) return; const l = lb; lb = null; l.classList.remove("on"); document.removeEventListener("keydown", key); setTimeout(() => l.remove(), 200); };
@@ -488,7 +628,51 @@
     document.body.appendChild(lb); show(shots().indexOf(im)); document.addEventListener("keydown", key);
     requestAnimationFrame(() => lb && lb.classList.add("on")); lb.querySelector(".x").focus();
   };
-  document.addEventListener("click", e => { const im = e.target.closest("#wts .shotw img, #wts .slide img"); if (!im) return; e.preventDefault(); open(im); });
+  document.addEventListener("click", e => { const im = e.target.closest("#wts .shotw img, #wts .sf .fr.on img, #wts .slide.on img"); if (!im) return; e.preventDefault(); open(im); });
+  // ===== fluid layer =====
+  const clamp01 = v => Math.max(0, Math.min(1, v));
+  const nav = root.querySelector(".nav"), hero = root.querySelector(".hero"), hx = root.querySelector(".hx");
+  const steps = [...root.querySelectorAll(".step")], frs = [...root.querySelectorAll(".fr")], rail = [...root.querySelectorAll(".rail i")];
+  let curStep = -1;
+  const setStep = i => { if (i === curStep) return; curStep = i;
+    steps.forEach((s, j) => s.classList.toggle("on", j === i)); frs.forEach((f, j) => f.classList.toggle("on", j === i)); rail.forEach((r, j) => r.classList.toggle("on", j === i)); };
+  let rq = 0;
+  const onScroll = () => { rq = 0;
+    const max = document.documentElement.scrollHeight - innerHeight;
+    nav.style.setProperty("--sp", (max > 0 ? scrollY / max : 0).toFixed(4));
+    if (MO) hx.style.setProperty("--hs", clamp01(scrollY / (hero.offsetHeight * 0.8)).toFixed(3));
+    if (steps.length) { let best = 0, bd = Infinity; const mid = innerHeight / 2;
+      steps.forEach((s, j) => { const r = s.getBoundingClientRect(), d = Math.abs(r.top + r.height / 2 - mid); if (d < bd) { bd = d; best = j; } }); setStep(best); }
+  };
+  addEventListener("scroll", () => { if (!rq) rq = requestAnimationFrame(onScroll); }, {passive: true});
+  addEventListener("resize", () => { if (!rq) rq = requestAnimationFrame(onScroll); });
+  onScroll();
+  if (MO) {
+    // hero headline, word by word
+    const h1 = hero.querySelector("h1"); h1.setAttribute("aria-label", h1.textContent);
+    h1.innerHTML = h1.textContent.split(" ").map((w, i) => `<span class="wd" aria-hidden="true" style="--d:${i}">${esc(w)}</span>`).join(" ");
+    // the hero screen and the story screen lean towards the pointer
+    const fine = matchMedia("(pointer: fine)").matches;
+    if (fine) {
+      hero.addEventListener("pointermove", e => { const r = hero.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+        hx.style.setProperty("--ry", (x * 14).toFixed(2) + "deg"); hx.style.setProperty("--rx", (-y * 10).toFixed(2) + "deg"); hx.style.setProperty("--gx", ((x + .5) * 100).toFixed(1) + "%"); });
+      hero.addEventListener("pointerleave", () => { hx.style.setProperty("--ry", "0deg"); hx.style.setProperty("--rx", "0deg"); });
+      const scr = root.querySelector(".screen");
+      if (scr) { scr.addEventListener("pointermove", e => { const r = scr.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+          scr.style.setProperty("--ty", (x * 8).toFixed(2) + "deg"); scr.style.setProperty("--tx", (-y * 6).toFixed(2) + "deg"); });
+        scr.addEventListener("pointerleave", () => { scr.style.setProperty("--ty", "0deg"); scr.style.setProperty("--tx", "0deg"); }); }
+      // magnetic buttons
+      root.querySelectorAll(".btn, .cont").forEach(b => {
+        b.addEventListener("pointermove", e => { const r = b.getBoundingClientRect(); b.style.transform = `translate(${((e.clientX - r.left) / r.width - .5) * 10}px,${((e.clientY - r.top) / r.height - .5) * 8}px)`; });
+        b.addEventListener("pointerleave", () => { b.style.transform = ""; });
+      });
+    }
+    // stat strip ticker
+    const sw2 = root.querySelector(".stats .w");
+    if (sw2) { const kids = [...sw2.children]; for (let r = 0; r < 3; r++) kids.forEach(k => { const c = k.cloneNode(true); c.setAttribute("aria-hidden", "true"); sw2.appendChild(c); }); sw2.classList.add("mq"); }
+  }
+  // new in 1.0 spotlight
+  root.querySelectorAll(".nw").forEach(c => c.addEventListener("pointermove", e => { const r = c.getBoundingClientRect(); c.style.setProperty("--x", (e.clientX - r.left) + "px"); c.style.setProperty("--y", (e.clientY - r.top) + "px"); }));
 }
 </script>
 </body>
