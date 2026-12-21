@@ -354,7 +354,8 @@
 /* header as FM's own UI: date and clock, inbox, Continue-style download */
 #wts .hero>.w{display:grid;grid-template-columns:minmax(0,12fr) minmax(0,10fr);gap:clamp(28px,4vw,64px);align-items:center}
 #wts .hero .big{width:clamp(160px,15vw,240px);margin-bottom:22px}
-#wts .hero h1{font-size:clamp(44px,5vw,80px);max-width:9em}
+#wts .hero h1{font-size:clamp(44px,5vw,80px);white-space:nowrap}
+#wts .hero{min-height:min(70vh,680px)}
 #wts .hero .lead{font-size:17px;max-width:34em;margin:18px 0 26px!important}
 #wts .hero .ctas{flex-wrap:nowrap}
 #wts .hero .ctas .btn{padding:0 16px;font-size:15px;min-height:46px}
@@ -416,8 +417,8 @@
 @media(prefers-reduced-motion:no-preference){
   #wts.mo .step .tx h2 .wd{opacity:0;transform:translateY(.55em);transition:opacity .5s ease,transform .6s cubic-bezier(.2,.8,.2,1);transition-delay:calc(.2s + var(--d) * 70ms)}
   #wts.mo .step.on .tx h2 .wd{opacity:1;transform:none}
-  #wts.mo .step .shotw::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(110deg,transparent 35%,rgb(255 255 255/.16) 50%,transparent 65%);background-size:250% 100%;background-position:120% 0;z-index:2}
-  #wts.mo .step.on .shotw::after{animation:wtssweep 1.4s ease .9s both}
+  #wts.mo .step:is([data-fx="iris"],[data-fx="zoom"]) .shotw::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(110deg,transparent 35%,rgb(255 255 255/.16) 50%,transparent 65%);background-size:250% 100%;background-position:120% 0;z-index:2}
+  #wts.mo .step.on:is([data-fx="iris"],[data-fx="zoom"]) .shotw::after{animation:wtssweep 1.4s ease .9s both}
 }
 #wts .step .shotw{position:relative}
 @keyframes wtssweep{to{background-position:-60% 0}}
@@ -486,8 +487,8 @@
   <section class="hero" id="wts-top"><div class="w"><div class="in">
     <span class="big lg" role="img" aria-label="WTS Skin"></span>
     <div class="ver">Version 1.0 · FM27 27.2.1 · Windows</div>
-    <h1>Football Manager 27, rebuilt</h1>
-    <p class="lead">WTS Skin redesigns the screens you live in and adds ones FM doesn't have: a Recruitment Data Hub with similar-player search and season snapshots, Squad Info, a career profile and a club trophy room. Every native button, link and figure is kept.</p>
+    <h1>FM27 rebuilt</h1>
+    <p class="lead">WTS Skin redesigns the screens you live in and adds ones FM doesn't have: a Recruitment Data Hub with similar-player search and season snapshots, Squad Info, a career profile and a club trophy room.</p>
     <div class="ctas">
       <a class="btn go" href="#wts-download"><span>Download WTS Skin 1.0</span><span class="chev" aria-hidden="true">&#187;</span></a>
       <a class="btn y" href="https://buymeacoffee.com/workthespace" target="_blank" rel="noopener">Support WTS Skin</a>
