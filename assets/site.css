@@ -27,7 +27,7 @@ body{margin:0}
 #wts .sub span,#wts .sub b{flex:none}
 @media(max-width:860px){#wts .tabs{display:none}}
 
-#wts .hero{position:relative;isolation:isolate;overflow:hidden;min-height:min(76vh,720px);display:flex;align-items:center;padding-block:64px;background:#160b14}
+#wts .hero{position:relative;isolation:isolate;overflow:hidden;min-height:min(60vh,560px);display:flex;align-items:center;padding-block:48px;background:#160b14}
 #wts .hero::before{content:"";position:absolute;inset:0;z-index:-2;background:url(studio.jpg) 75% 30%/cover no-repeat;animation:wtsZoom 14s ease-out both}
 #wts .hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgb(14 8 16/.96) 0%,rgb(14 8 16/.86) 30%,rgb(14 8 16/.45) 55%,rgb(14 8 16/.05) 80%),linear-gradient(0deg,var(--bg),transparent 30%),linear-gradient(180deg,rgb(12 12 16/.5),transparent 25%)}
 #wts .hero .w{width:100%}
