@@ -477,6 +477,22 @@
 #wts .cfcap small{color:var(--dim);font-weight:600;font-variant-numeric:tabular-nums}
 #wts.mo .cfcap>*{animation:wtsup .45s cubic-bezier(.2,.8,.2,1) both}
 #wts #wts-gallery .days{border-top:0;padding:16px 0 4px;margin-top:6px}
+
+/* screens: white studio floor with reflections */
+#wts #wts-gallery{position:relative;isolation:isolate;color:#16161b;padding-block:clamp(48px,6vw,96px) clamp(36px,4vw,64px);margin-bottom:clamp(40px,5vw,80px)}
+#wts #wts-gallery::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse 58% 52% at 50% 48%,#b4b4bd 0%,#cfcfd6 34%,#e7e7eb 64%,#f7f7f9 100%)}
+#wts #wts-gallery .sh h2,#wts #wts-gallery .cfcap b{color:#16161b}
+#wts #wts-gallery .sh p{color:#4a4a55}
+#wts #wts-gallery .slide img{border-color:rgb(0 0 0/.14);box-shadow:0 18px 34px rgb(20 20 30/.28)}
+#wts #wts-gallery .slide.on img{border-color:rgb(255 15 138/.6)}
+#wts .slide img.rf{position:absolute;left:0;top:calc(100% + 6px);transform:scaleY(-1);border:0;box-shadow:none;border-radius:10px;background:none;pointer-events:none;cursor:default;opacity:.38;-webkit-mask-image:linear-gradient(0deg,rgb(0 0 0/.9),rgb(0 0 0/.25) 28%,transparent 55%);mask-image:linear-gradient(0deg,rgb(0 0 0/.9),rgb(0 0 0/.25) 28%,transparent 55%)}
+#wts.mo .cf.pre .slide img.rf{opacity:0;transform:scaleY(-1) scale(.9)}
+#wts.mo .cf.pre.in .slide img.rf{opacity:.38;transform:scaleY(-1)}
+#wts #wts-gallery .cfw{padding-bottom:clamp(40px,9vw,150px)}
+#wts #wts-gallery .cfcap{transform:perspective(700px) rotateX(32deg);transform-origin:50% 0;margin-top:clamp(-40px,-2vw,-10px)}
+#wts #wts-gallery .cfcap span{color:#4a4a55}
+#wts #wts-gallery .cfcap small{color:#7a7a86}
+@media(max-width:700px){#wts #wts-gallery .cfcap{transform:perspective(700px) rotateX(18deg);margin-top:0}}
 @media(max-width:700px){#wts .cf{aspect-ratio:1.5/1}#wts .slide{width:84%}}
 
 /* download: moving gradient edge */
@@ -550,7 +566,7 @@
 
   <section class="sec" id="wts-highlights"><div class="w" id="wts-hl"></div></section>
 
-  <section class="sec" id="wts-gallery" style="padding-top:0"><div class="w">
+  <section class="sec" id="wts-gallery"><div class="w">
     <div class="sh shc"><h2>Screens</h2><p>Drag, swipe or use the arrow keys. Click the front screen to see it full size.</p></div>
     <div class="cfw">
       <div class="cf" id="wts-track" tabindex="0" aria-roledescription="carousel" aria-label="Screenshots, use the arrow keys to move"></div>
@@ -739,7 +755,7 @@
 
 
   $("wts-track").innerHTML = SLIDES.map(([tag, name, img, text], i) =>
-    `<figure class="slide" data-i="${i}"><img src="${esc(src(img))}" alt="${esc(tag + " " + name + " screen in WTS Skin")}" loading="${i < 4 || i > SLIDES.length - 4 ? "eager" : "lazy"}" width="1920" height="1080" draggable="false"></figure>`).join("");
+    `<figure class="slide" data-i="${i}"><img src="${esc(src(img))}" alt="${esc(tag + " " + name + " screen in WTS Skin")}" loading="${i < 4 || i > SLIDES.length - 4 ? "eager" : "lazy"}" width="1920" height="1080" draggable="false"><img class="rf" src="${esc(src(img))}" alt="" aria-hidden="true" loading="${i < 4 || i > SLIDES.length - 4 ? "eager" : "lazy"}" width="1920" height="1080" draggable="false"></figure>`).join("");
 
   $("wts-files").innerHTML = FILES.map(f =>
     `<div class="file"><div><strong>${esc(f.name)}</strong><small>${esc(f.note)}</small></div>${SOON ? `<span class="btn soon${f.alt ? " alt" : ""}" aria-disabled="true">Coming soon</span>` : `<a class="btn${f.alt ? " alt" : ""}" href="${esc(f.url)}">${esc(f.label)}</a>`}</div>`).join("");
@@ -818,7 +834,7 @@
     setTimeout(() => items.forEach(el => el.classList.add("on")), 8000);
   }
   // Lightbox: click any screenshot to see it large; arrows, Esc or click to close.
-  const shots = () => [...document.querySelectorAll("#wts .shotw img, #wts .slide img")];
+  const shots = () => [...document.querySelectorAll("#wts .shotw img, #wts .slide img:not(.rf)")];
   let lb, lbi = 0;
   const show = i => { const all = shots(); lbi = (i + all.length) % all.length; const im = all[lbi]; lb.querySelector("img").src = im.currentSrc || im.src; lb.querySelector("img").alt = im.alt; lb.querySelector("figcaption").textContent = im.alt.replace(/ screen in WTS Skin$/, ""); };
   const close = () => { if (!lb) return; const l = lb; lb = null; l.classList.remove("on"); document.removeEventListener("keydown", key); setTimeout(() => l.remove(), 200); };
