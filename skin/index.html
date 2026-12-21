@@ -314,10 +314,11 @@
   #wts .step.flip>.in{grid-template-columns:minmax(0,9fr) minmax(0,23fr)}
   #wts .step.duo .pics{max-width:min(100%,150vh)}
 }
-#wts .days{display:flex!important;justify-content:center;overflow:hidden!important;gap:8px}
-#wts .day{flex:0 0 auto;min-width:0;width:clamp(120px,13vw,170px)}
+#wts .days{display:flex!important;justify-content:center;overflow:hidden!important;gap:8px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+#wts .day{flex:0 0 auto;min-width:0;width:clamp(120px,13vw,190px)}
 #wts .day[data-o="-3"],#wts .day[data-o="3"]{opacity:.45}#wts .day[data-o="-2"],#wts .day[data-o="2"]{opacity:.7}
-#wts.mo .day{animation:wtsup .35s cubic-bezier(.2,.8,.2,1) both}
+#wts.mo .day{transition:transform .55s cubic-bezier(.2,.8,.2,1),opacity .45s ease,background-color .35s,border-color .35s}
+#wts .day b{overflow:hidden;text-overflow:ellipsis}
 #wts.mo .cf.pre .slide img{opacity:0;filter:blur(16px);transform:scale(.9)}
 #wts.mo .cf .slide img{transition:opacity .9s ease var(--sd,0ms),filter 1.1s ease var(--sd,0ms),transform 1.1s cubic-bezier(.2,.8,.2,1) var(--sd,0ms),border-color .3s}
 #wts.mo .cf.pre.in .slide img{opacity:1;filter:none;transform:none}
@@ -694,7 +695,7 @@
     `<details><summary><small>${esc(t)}</small>${esc(q)}</summary><p>${esc(a).replace("discord.gg/workthespace", '<a href="https://discord.gg/workthespace" target="_blank" rel="noopener">discord.gg/workthespace</a>')}</p></details>`).join("");
 
   const track = $("wts-track"), row = $("wts-days"), slides = [...track.querySelectorAll(".slide")], cap = $("wts-cap");
-  const N = SLIDES.length; let cur = 0;
+  const N = SLIDES.length; let cur = 0, prevCur = null;
   const lay = () => slides.forEach((el, i) => {
     let o = (i - cur + N) % N; if (o > N / 2) o -= N;
     const a = Math.abs(o), far = a > 3;
@@ -706,8 +707,17 @@
   const mark = i => {
     cur = (i + N) % N; lay();
     const K = innerWidth < 640 ? 3 : innerWidth < 1100 ? 5 : 7, M = (K - 1) / 2;
+    const before = {}; row.querySelectorAll(".day").forEach(d => { before[d.dataset.i] = d.getBoundingClientRect().left; });
+    const dir = prevCur === null ? 0 : Math.sign(((cur - prevCur + N + N / 2) % N) - N / 2); prevCur = cur;
     row.innerHTML = Array.from({length: K}, (_, j) => { const n = (cur + j - M + N) % N, [tg, nm] = SLIDES[n];
       return `<button class="day" type="button" data-i="${n}" data-o="${j - M}" aria-current="${j === M}"><small>${esc(tg)}</small><b>${esc(nm)}</b></button>`; }).join("");
+    if (MO && dir) row.querySelectorAll(".day").forEach(d => {
+      const was = before[d.dataset.i], now = d.getBoundingClientRect().left;
+      d.style.transition = "none";
+      d.style.transform = was !== undefined ? `translateX(${was - now}px)` : `translateX(${dir * 120}px)`;
+      if (was === undefined) d.style.opacity = 0;
+      requestAnimationFrame(() => requestAnimationFrame(() => { d.style.transition = ""; d.style.transform = ""; d.style.opacity = ""; }));
+    });
     const [tag, name, , text] = SLIDES[cur]; cap.innerHTML = `<b>${esc(tag)} · ${esc(name)}</b><span>${esc(text)}</span><small>${cur + 1} / ${N}</small>`;
   };
   const go = i => mark(i);
