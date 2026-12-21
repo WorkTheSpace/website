@@ -479,18 +479,22 @@
 #wts #wts-gallery .days{border-top:0;padding:16px 0 4px;margin-top:6px}
 
 /* screens: white studio floor with reflections */
-#wts #wts-gallery{position:relative;isolation:isolate;color:#16161b;padding-block:clamp(48px,6vw,96px) clamp(36px,4vw,64px);margin-bottom:clamp(40px,5vw,80px)}
-#wts #wts-gallery::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse 58% 52% at 50% 48%,#b4b4bd 0%,#cfcfd6 34%,#e7e7eb 64%,#f7f7f9 100%)}
-#wts #wts-gallery .sh h2,#wts #wts-gallery .cfcap b{color:#16161b}
+#wts #wts-gallery{--rft:perspective(900px) rotateX(-55deg);position:relative;isolation:isolate;color:#16161b;padding-block:clamp(48px,6vw,96px) clamp(36px,4vw,64px);margin-bottom:clamp(40px,5vw,80px)}
+#wts #wts-gallery::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse 58% 52% at 50% 48%,#b4b4bd 0%,#cfcfd6 34%,#e7e7eb 64%,#f7f7f9 100%);-webkit-mask-image:linear-gradient(180deg,#000 80%,transparent);mask-image:linear-gradient(180deg,#000 80%,transparent)}
+#wts #wts-gallery .sh h2{color:#16161b}
+#wts #wts-gallery .cfcap b{color:#fff;background:var(--pink);padding:3px 12px 1px;border-radius:6px;box-shadow:0 6px 18px rgb(255 15 138/.3)}
+#wts #wts-gallery .cfcap{align-items:center}
 #wts #wts-gallery .sh p{color:#4a4a55}
 #wts #wts-gallery .slide img{border-color:rgb(0 0 0/.14);box-shadow:0 18px 34px rgb(20 20 30/.28)}
 #wts #wts-gallery .slide.on img{border-color:rgb(255 15 138/.6)}
-#wts .slide img.rf{position:absolute;left:0;top:calc(100% + 6px);transform:scaleY(-1);border:0;box-shadow:none;border-radius:10px;background:none;pointer-events:none;cursor:default;opacity:.38;-webkit-mask-image:linear-gradient(0deg,rgb(0 0 0/.9),rgb(0 0 0/.25) 28%,transparent 55%);mask-image:linear-gradient(0deg,rgb(0 0 0/.9),rgb(0 0 0/.25) 28%,transparent 55%)}
-#wts.mo .cf.pre .slide img.rf{opacity:0;transform:scaleY(-1) scale(.9)}
-#wts.mo .cf.pre.in .slide img.rf{opacity:.38;transform:scaleY(-1)}
+#wts .step[id]{scroll-margin-top:90px}
+#wts .slide .rfw{position:absolute;left:0;right:0;top:calc(100% + 4px);transform-origin:50% 0;transform:var(--rft);pointer-events:none}
+#wts .slide img.rf{display:block;transform:scaleY(-1);border:0;box-shadow:none;border-radius:10px;background:none;pointer-events:none;cursor:default;opacity:.55;-webkit-mask-image:linear-gradient(0deg,rgb(0 0 0/.9),rgb(0 0 0/.25) 28%,transparent 55%);mask-image:linear-gradient(0deg,rgb(0 0 0/.9),rgb(0 0 0/.25) 28%,transparent 55%)}
+#wts.mo .cf.pre .slide img.rf{opacity:0;transform:scaleY(-1)}
+#wts.mo .cf.pre.in .slide img.rf{opacity:.55;transform:scaleY(-1)}
 #wts #wts-gallery .cfw{padding-bottom:clamp(40px,9vw,150px)}
 #wts #wts-gallery .cfcap{transform:perspective(700px) rotateX(32deg);transform-origin:50% 0;margin-top:clamp(-40px,-2vw,-10px)}
-#wts #wts-gallery .cfcap span{color:#4a4a55}
+#wts #wts-gallery .cfcap span{color:#16161b;font-weight:500}
 #wts #wts-gallery .cfcap small{color:#7a7a86}
 @media(max-width:700px){#wts #wts-gallery .cfcap{transform:perspective(700px) rotateX(18deg);margin-top:0}}
 @media(max-width:700px){#wts .cf{aspect-ratio:1.5/1}#wts .slide{width:84%}}
@@ -698,10 +702,10 @@
   // Header inbox: each message links to the part of the page that covers it.
   const INBOX = [
     ["Release","WTS Skin 1.0 is ready","Free for FM27 27.2.1 on Windows: Steam, Epic and Microsoft Store.","#wts-download"],
-    ["Recruitment","Recruitment Data Hub added","Every player in the leagues you pick, scored against their own division.","#wts-highlights"],
-    ["Settings","Expert mode available","Hide attributes for a save and judge players on data and reports.","#wts-highlights"],
-    ["Squad","Squad Info added","Leaders, make-up and live charts under your squad list.","#wts-highlights"],
-    ["Club","Club History opened","A trophy room, an honours timeline and an all-time Best XI.","#wts-highlights"]
+    ["Recruitment","Recruitment Data Hub added","Every player in the leagues you pick, scored against their own division.","#wts-hl-2"],
+    ["Settings","Expert mode available","Hide attributes for a save and judge players on data and reports.","#wts-hl-3"],
+    ["Squad","Squad Info added","Leaders, make-up and live charts under your squad list.","#wts-hl-4","squad-info"],
+    ["Club","Club History opened","A trophy room, an honours timeline and an all-time Best XI.","#wts-hl-5"]
   ];
 
   const QA = [
@@ -744,7 +748,7 @@
   const pics = h => (h.duo ? h.duo.map(d => [d[0], d[1]]) : [[h.img, h.kick]]);
   const imgTag = ([img, cap]) => `<img src="${esc(src(img))}" alt="${esc(cap + " screen in WTS Skin")}" loading="lazy" width="1920" height="1080">`;
   let side = 0;
-  $("wts-hl").innerHTML = `<div class="story">${HL.map((h, i) => `<article class="step${h.duo ? " duo" : (side++ % 2 ? " flip" : "")}" data-i="${i}" data-fx="${["rise", "iris", "focus", "diag", "zoom", "split"][i % 6]}"><div class="in">
+  $("wts-hl").innerHTML = `<div class="story">${HL.map((h, i) => `<article class="step${h.duo ? " duo" : (side++ % 2 ? " flip" : "")}" id="wts-hl-${i + 1}" data-i="${i}" data-fx="${["rise", "iris", "focus", "diag", "zoom", "split"][i % 6]}"><div class="in">
       <div class="pics">${h.duo ? h.duo.map(([img, cap, txt]) => `<figure><div class="shotw">${imgTag([img, cap])}</div><figcaption><b>${esc(cap)}</b><span>${esc(txt)}</span></figcaption></figure>`).join("")
                                : h.imgs.length < 2 ? `<div class="shotw">${imgTag(h.imgs[0])}</div>`
                                : `<div class="cyc"><div class="shotw">${h.imgs.map((x, k) => imgTag(x).replace("<img ", `<img class="${k ? "" : "on"}" `)).join("")}</div>
@@ -755,7 +759,7 @@
 
 
   $("wts-track").innerHTML = SLIDES.map(([tag, name, img, text], i) =>
-    `<figure class="slide" data-i="${i}"><img src="${esc(src(img))}" alt="${esc(tag + " " + name + " screen in WTS Skin")}" loading="${i < 4 || i > SLIDES.length - 4 ? "eager" : "lazy"}" width="1920" height="1080" draggable="false"><img class="rf" src="${esc(src(img))}" alt="" aria-hidden="true" loading="${i < 4 || i > SLIDES.length - 4 ? "eager" : "lazy"}" width="1920" height="1080" draggable="false"></figure>`).join("");
+    `<figure class="slide" data-i="${i}"><img src="${esc(src(img))}" alt="${esc(tag + " " + name + " screen in WTS Skin")}" loading="${i < 4 || i > SLIDES.length - 4 ? "eager" : "lazy"}" width="1920" height="1080" draggable="false"><span class="rfw" aria-hidden="true"><img class="rf" src="${esc(src(img))}" alt="" loading="${i < 4 || i > SLIDES.length - 4 ? "eager" : "lazy"}" width="1920" height="1080" draggable="false"></span></figure>`).join("");
 
   $("wts-files").innerHTML = FILES.map(f =>
     `<div class="file"><div><strong>${esc(f.name)}</strong><small>${esc(f.note)}</small></div>${SOON ? `<span class="btn soon${f.alt ? " alt" : ""}" aria-disabled="true">Coming soon</span>` : `<a class="btn${f.alt ? " alt" : ""}" href="${esc(f.url)}">${esc(f.label)}</a>`}</div>`).join("");
@@ -874,6 +878,7 @@
     const ims = [...c.querySelectorAll(".shotw img")], bs = [...c.querySelectorAll(".ct button")]; let k = 0;
     const set = n => { k = (n + ims.length) % ims.length;
       ims.forEach((im, j) => im.classList.toggle("on", j === k)); bs.forEach((b, j) => { b.classList.toggle("on", j === k); b.setAttribute("aria-selected", j === k); }); };
+    c._show = key => { const j = ims.findIndex(im => (im.getAttribute("src") || "").includes(key)); if (j >= 0) set(j); };
     bs.forEach((b, j) => { b.addEventListener("click", () => set(j)); b.querySelector("i").addEventListener("animationend", () => { if (j === k) set(k + 1); }); });
     if (MO && "IntersectionObserver" in window) new IntersectionObserver(es => es.forEach(e => c.classList.toggle("run", e.isIntersecting)), {threshold: .4}).observe(c);
   });
@@ -881,12 +886,15 @@
   // header: FM-style date, clock and inbox
   { const d = new Date(), days = ["SUN","MON","TUE","WED","THU","FRI","SAT"];
     const ul = $("wts-inbox"), un = $("wts-unread");
-    ul.innerHTML = INBOX.map(([tag, h, t, href], i) => `<li><a href="${href}"><span class="dot" aria-hidden="true"></span><span class="mt"><small>${esc(tag)}</small><b>${esc(h)}</b><span>${esc(t)}</span></span><time>${String(9 + Math.floor(i * 7 / 10)).padStart(2, "0")}:${String((i * 7 * 6) % 60).padStart(2, "0")}</time></a></li>`).join("");
+    ul.innerHTML = INBOX.map(([tag, h, t, href, img], i) => `<li><a href="${href}"${img ? ` data-img="${esc(img)}"` : ""}><span class="dot" aria-hidden="true"></span><span class="mt"><small>${esc(tag)}</small><b>${esc(h)}</b><span>${esc(t)}</span></span><time>${String(9 + Math.floor(i * 7 / 10)).padStart(2, "0")}:${String((i * 7 * 6) % 60).padStart(2, "0")}</time></a></li>`).join("");
     const lis = [...ul.children];
     if (MO) { lis.forEach(li => li.classList.add("wait")); let k = 0;
       const next = () => { if (k >= lis.length) return; lis[k].classList.remove("wait"); lis[k].classList.add("new"); k++; un.textContent = k; setTimeout(next, 650); };
       setTimeout(next, 700);
     } else un.textContent = lis.length;
+    ul.addEventListener("click", e => { const a = e.target.closest('a[href^="#wts-hl-"]'); if (!a) return; const st = document.querySelector(a.getAttribute("href")); if (!st) return; e.preventDefault();
+      const c = st.querySelector(".cyc"); if (a.dataset.img && c && c._show) c._show(a.dataset.img);
+      st.scrollIntoView({behavior: MO ? "smooth" : "auto", block: "center"}); history.replaceState(null, "", a.getAttribute("href")); });
     lis.forEach(li => li.addEventListener("click", () => { if (li.classList.contains("new")) { li.classList.remove("new"); un.textContent = ul.querySelectorAll(".new").length; } }));
   }
 }
