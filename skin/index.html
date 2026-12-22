@@ -528,7 +528,10 @@
 #wts .fixn small{display:block;margin-top:3px;font-size:13px;line-height:1.4;color:var(--soft)}
 #wts .fixp>h3{margin-bottom:6px}
 #wts .fixp>p{color:var(--soft);margin-bottom:10px!important}
-#wts .fixp details,#wts .fixp .err{scroll-margin-top:84px}
+#wts .inbox details,#wts .fixp .err{scroll-margin-top:84px}
+#wts .err>b>a{color:inherit;text-decoration:none}
+#wts .err>b>a:hover{text-decoration:underline}
+#wts .err.on{background:rgb(255 255 255/.05);box-shadow:inset 3px 0 0 var(--pink)}
 #wts .fixp ol,#wts .fixp ul{margin:10px 0 0;padding-left:22px;color:var(--soft);max-width:64em}
 #wts .fixp li{margin:6px 0;padding-left:4px}
 #wts .fixp li::marker{color:var(--pink);font-weight:700}
@@ -842,16 +845,16 @@
       ["purple-portal","Why is my Portal background purple?",String.raw`<p>That one isn't the skin. It's the default background in FM27, and the game uses it when your next match is in a competition that doesn't have licensed artwork, so there's nothing wrong with your install.</p>`]
     ]},
     {id:"installer", see:"The installer stops with an error", why:"Find your message in the list", h:"The installer stops with an error", introHtml:String.raw`Most of these are fixed by downloading 1.0.2 and running it again. Whatever you do, don't delete <code>%LOCALAPPDATA%\WTS Skin Installer</code>, because that's where the backups of your game files are.`, errors:[
-      ["\"Windows protected your PC\"","Click More info, then Run anyway."],
-      ["\"Football Manager 27 is running\"","Close the game, then check Task Manager for <code>fm.exe</code> and end it if it's there."],
-      ["\"Source and destination path must have identical roots\"","This was a 1.0 issue when FM and Documents are on different drives. Don't uninstall, run the 1.0.2 installer and it'll finish the job."],
-      ["\"Already installed here with a different user data folder. Uninstall first\"","Fixed in 1.0.2. You don't need to uninstall, run the new installer."],
-      ["\"An unrecognised mod loader is in this game folder\"","Update to 1.0.2, which handles leftovers from an old BepInEx. If you still get it, you have a different mod loader that needs removing first."],
-      ["\"Cannot write to the graphics folder\"","Usually Controlled folder access. <a href=\"#wts-fix-folder-access\">Let the installer through</a>"],
-      ["\"Unable to remove the file to be replaced\", or a file is in use","Restart your PC, keep Steam and Epic closed, and run it again. If it still happens, pause your antivirus and OneDrive while you install."],
-      ["\"This isn't the copy of Football Manager 27 that Steam starts\"","You've picked an old copy of the game. Choose the folder named in the message."],
-      ["\"Does not match the version this release supports\"","Your game isn't on 27.2.1. Update FM, or wait for a new WTS version if FM is newer."],
-      ["Error 88500000 when starting the Xbox or Game Pass version","Uninstall WTS Skin, start FM once up to the main menu, then install again."]
+      ["windows-protected","\"Windows protected your PC\"","Click More info, then Run anyway."],
+      ["fm-running","\"Football Manager 27 is running\"","Close the game, then check Task Manager for <code>fm.exe</code> and end it if it's there."],
+      ["identical-roots","\"Source and destination path must have identical roots\"","This was a 1.0 issue when FM and Documents are on different drives. Don't uninstall, run the 1.0.2 installer and it'll finish the job."],
+      ["uninstall-first","\"Already installed here with a different user data folder. Uninstall first\"","Fixed in 1.0.2. You don't need to uninstall, run the new installer."],
+      ["mod-loader","\"An unrecognised mod loader is in this game folder\"","Update to 1.0.2, which handles leftovers from an old BepInEx. If you still get it, you have a different mod loader that needs removing first."],
+      ["graphics-folder","\"Cannot write to the graphics folder\"","Usually Controlled folder access. <a href=\"#wts-fix-folder-access\">Let the installer through</a>"],
+      ["file-in-use","\"Unable to remove the file to be replaced\", or a file is in use","Restart your PC, keep Steam and Epic closed, and run it again. If it still happens, pause your antivirus and OneDrive while you install."],
+      ["wrong-copy","\"This isn't the copy of Football Manager 27 that Steam starts\"","You've picked an old copy of the game. Choose the folder named in the message."],
+      ["wrong-version","\"Does not match the version this release supports\"","Your game isn't on 27.2.1. Update FM, or wait for a new WTS version if FM is newer."],
+      ["error-88500000","Error 88500000 when starting the Xbox or Game Pass version","Uninstall WTS Skin, start FM once up to the main menu, then install again."]
     ], items:[
       ["folder-access","How do I let the installer through Controlled folder access?",String.raw`<ol><li>Open Windows Security, then Virus &amp; threat protection, then Ransomware protection.</li><li>If Controlled folder access is on, click Allow an app through Controlled folder access.</li><li>Add <code>C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe</code> and run the installer again.</li></ol>`]
     ]},
@@ -921,29 +924,38 @@
   }
 
   $("wts-qa").innerHTML = QA.map(([t, q, a]) =>
-    `<details><summary><small>${esc(t)}</small>${esc(q)}</summary><p>${esc(a).replace("discord.gg/workthespace", '<a href="https://discord.gg/workthespace" target="_blank" rel="noopener">discord.gg/workthespace</a>')}</p></details>`).join("");
+    `<details id="wts-q-${t.toLowerCase().replace(/ /g, "-")}"><summary><small>${esc(t)}</small>${esc(q)}</summary><p>${esc(a).replace("discord.gg/workthespace", '<a href="https://discord.gg/workthespace" target="_blank" rel="noopener">discord.gg/workthespace</a>')}</p></details>`).join("");
+  // Each question has its own link too, #wts-q-<tag>, put in the address bar when it's opened.
+  { const qa = $("wts-qa");
+    const goQ = () => { const el = location.hash.startsWith("#wts-q-") && document.getElementById(location.hash.slice(1)); if (!el) return false; el.open = true; el.scrollIntoView({block: "start"}); return true; };
+    qa.addEventListener("click", e => { const q = e.target.closest("summary"); if (q && !q.parentNode.open) history.replaceState(null, "", "#" + q.parentNode.id); });
+    addEventListener("hashchange", goQ);
+    if (goQ()) addEventListener("load", goQ, {once: true});
+  }
 
   // Frequent issues: the picker shows one group at a time. Hidden groups stay searchable with Ctrl+F where the browser supports it.
   { const tl = $("wts-fixt"), pw = $("wts-fixp");
     tl.innerHTML = FIXES.map((f, i) => `<button type="button" role="tab" id="wts-fixt-${f.id}" aria-controls="wts-fix-${f.id}" aria-selected="${!i}" tabindex="${i ? -1 : 0}"><b>${esc(f.see)}</b><small>${esc(f.why)}</small></button>`).join("");
     pw.innerHTML = FIXES.map((f, i) => `<div role="tabpanel" id="wts-fix-${f.id}" aria-labelledby="wts-fixt-${f.id}"${i ? ' hidden="until-found"' : ""}><div class="card inbox fixp"><h3>${esc(f.h)}</h3>${f.intro ? `<p>${esc(f.intro)}</p>` : f.introHtml ? `<p>${f.introHtml}</p>` : ""}${
-      (f.errors || []).map(([m, a]) => `<div class="err"><b>${esc(m)}</b><span>${a}</span></div>`).join("")}<div>${
+      (f.errors || []).map(([id, m, a]) => `<div class="err" id="wts-fix-${id}"><b><a href="#wts-fix-${id}">${esc(m)}</a></b><span>${a}</span></div>`).join("")}<div>${
       f.items.map(([id, q, a]) => `<details id="wts-fix-${id}"><summary>${esc(q)}</summary>${a}</details>`).join("")}</div></div></div>`).join("");
     const tabs = [...tl.children], panels = [...pw.children];
     const pick = i => { tabs.forEach((t, j) => { t.setAttribute("aria-selected", j === i); t.tabIndex = j === i ? 0 : -1; });
       panels.forEach((p, j) => { if (j === i) p.removeAttribute("hidden"); else p.setAttribute("hidden", "until-found"); }); };
     const link = id => history.replaceState(null, "", "#" + id);
+    const light = el => { pw.querySelectorAll(".err.on").forEach(x => x.classList.remove("on")); if (el.matches(".err")) el.classList.add("on"); };
     const goFix = (hash, smooth) => { const el = hash.startsWith("#wts-fix-") && document.getElementById(hash.slice(1)); if (!el || !pw.contains(el)) return false;
       pick(panels.findIndex(p => p.contains(el))); if (el.tagName === "DETAILS") el.open = true;
-      (el.tagName === "DETAILS" ? el : $("wts-issues")).scrollIntoView({behavior: smooth && MO ? "smooth" : "auto", block: "start"}); return true; };
+      light(el); (panels.includes(el) ? $("wts-issues") : el).scrollIntoView({behavior: smooth && MO ? "smooth" : "auto", block: "start"}); return true; };
     tabs.forEach((t, i) => {
       t.addEventListener("click", () => { pick(i); link(panels[i].id); if (innerWidth <= 900) panels[i].scrollIntoView({behavior: MO ? "smooth" : "auto", block: "start"}); });
       t.addEventListener("keydown", e => { const n = tabs.length, to = {ArrowDown: i + 1, ArrowRight: i + 1, ArrowUp: i - 1 + n, ArrowLeft: i - 1 + n, Home: 0, End: n - 1}[e.key];
-        if (to === undefined) return; e.preventDefault(); pick(to % n); tabs[to % n].focus(); });
+        if (to === undefined) return; e.preventDefault(); pick(to % n); link(panels[to % n].id); tabs[to % n].focus(); });
     });
     panels.forEach((p, i) => p.addEventListener("beforematch", () => pick(i)));
     pw.addEventListener("click", e => { const a = e.target.closest('a[href^="#wts-fix-"]'), q = e.target.closest("summary");
-      if (a) { if (goFix(a.getAttribute("href"), true)) { e.preventDefault(); link(a.getAttribute("href").slice(1)); } }
+      if (a && a.matches(".err>b>a")) { e.preventDefault(); light(a.closest(".err")); link(a.closest(".err").id); }
+      else if (a) { if (goFix(a.getAttribute("href"), true)) { e.preventDefault(); link(a.getAttribute("href").slice(1)); } }
       else if (q && !q.parentNode.open) link(q.parentNode.id); });
     addEventListener("hashchange", () => goFix(location.hash, true));
     if (goFix(location.hash)) addEventListener("load", () => goFix(location.hash), {once: true});
