@@ -538,10 +538,20 @@
 #wts .fixp li>ul{margin:4px 0}
 #wts .fixp details>:last-child{margin-bottom:6px!important}
 #wts .fixp a{overflow-wrap:anywhere}
+#wts .fixp code{-webkit-user-select:all;user-select:all} /* one click selects a whole path */
 #wts .err{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:4px 20px;padding:12px 8px;border-top:1px solid var(--line)}
 #wts .err b{font-weight:600;overflow-wrap:anywhere}
 #wts .err span{color:var(--soft)}
 #wts details .err{padding-inline:0}
+/* where the game is: Steam, Epic or Xbox */
+#wts .wh{margin:12px 0;padding:12px 14px;border:1px solid var(--line);border-radius:6px;background:var(--p1)}
+#wts .whs{display:flex;flex-wrap:wrap;gap:6px}
+#wts .whs button{font:inherit;font-size:13px;font-weight:600;color:var(--soft);cursor:pointer;padding:5px 12px;border-radius:999px;border:1px solid var(--line);background:var(--p2)}
+#wts .whs button:hover{color:var(--ink)}
+#wts .whs button:focus-visible{outline:2px solid var(--pink);outline-offset:2px}
+#wts .whs button[aria-pressed=true]{background:var(--pink);border-color:var(--pink);color:#fff}
+#wts .inbox details .stp{margin-top:18px!important}
+#wts .stp b{display:block;color:var(--ink)}
 #wts details .errs{margin-top:12px;border-bottom:1px solid var(--line)}
 @media(max-width:900px){#wts .fixw{grid-template-columns:minmax(0,1fr)}#wts .fixn{position:static}}
 @media(max-width:560px){#wts .err{grid-template-columns:minmax(0,1fr)}}
@@ -800,11 +810,20 @@
     ["Expert mode","What is Expert mode?","It's an optional setting you turn on per save. It hides player attributes so you judge players on their data, reports and what you see on the pitch."],
     ["Sharing","Can I re-upload the skin or share it somewhere else?","No, please don't re-upload WTS Skin anywhere. That means no mirrors, file hosts, mod sites, or Discord or forum attachments, whether it's the whole skin or just part of it. If you want to share it, link straight to workthe.space/skin. Modified versions can't be shared, and if a copy didn't come from the official page, it isn't from me and I can't support it."],
     ["AI","Was AI used to make the skin?","Yes, and I'm open about it. WTS Skin is a human-driven project, so every screen, layout and design decision is mine. I've used AI tools to help write some of the code and to run automated testing, and I review, test and sign off everything that goes into a release."],
-    ["Bugs","I've found a bug. How do I report it?","Join the WorkTheSpace Discord at discord.gg/workthespace and post in #wts-skin-support. Tell me what you were doing, which screen it happened on and your resolution, and add a screenshot if you can. Logs help a lot too."],
+    ["Bugs","I've found a bug. How do I report it?","Join the WorkTheSpace Discord at discord.gg/workthespace and post in #wts-skin-support. Tell me what you were doing, which screen it happened on and your resolution, and add a screenshot if you can. The log file helps a lot too, and you can see where to find it on Steam, Epic and Xbox."],
     ["Updates","What happens when Football Manager updates?","A big game update can break parts of the skin until I get a new version out. If you rely on the skin, check the release notes before you update the game."]
   ];
 
   // Frequent issues. Answers are HTML. Each fix has its own link, #wts-fix-<id>, for pointing people at it from Discord.
+  // Where the game is on each store. WHERE(sub) shows a folder or file inside it with a Steam / Epic / Xbox switch, WHERE(null) only how to find it.
+  const STORES = [
+    ["steam","Steam",String.raw`C:\Program Files (x86)\Steam\steamapps\common\Football Manager 27`,"right click FM27 in your Steam library, go to Manage, then Browse local files"],
+    ["epic","Epic Games",String.raw`C:\Program Files\Epic Games\FootballManager27`,"click the three dots on FM27 in your Epic library, go to Manage, then open the install location"],
+    ["xbox","Xbox / Game Pass",String.raw`C:\XboxGames\Football Manager 27\Content`,"click the three dots on FM27 in the Xbox app, go to Manage, then Files, then Browse, and open the Football Manager 27 folder and then Content"]
+  ];
+  const cap1 = t => t[0].toUpperCase() + t.slice(1);
+  const WHERE = sub => `<div class="wh"><div class="whs" role="group" aria-label="Where you got FM27">${STORES.map(([id, n]) => `<button type="button" data-s="${id}">${n}</button>`).join("")}</div>${
+    STORES.map(([id, , dir, how]) => `<div class="whp" data-s="${id}">${sub === null ? `<p>${cap1(how)}.</p>` : `<p><code>${dir}${sub ? "\\" + sub : ""}</code></p><p>Copy that and paste it into the bar at the top of File Explorer, then press Enter and it'll open. If it can't find it, your game is somewhere else, so ${how}${sub ? `, and it's <code>${sub}</code> from there` : ""}.</p>`}</div>`).join("")}</div>`;
   const FIXES = [
     {id:"preferences", see:"WTS Skin isn't in Preferences", why:"Or there's no skin option at all", h:"WTS Skin isn't showing in Preferences", items:[
       ["select","Where do I select the skin?",String.raw`<p>Go to Preferences, then Interface, and choose WTS Skin under Skin. The installer doesn't switch it on for you, so you do need to go in and pick it the first time.</p>`],
@@ -817,29 +836,47 @@
         <ol><li>Close FM.</li><li>In OneDrive, go to Settings, Sync and backup, Manage backup, and turn off Documents.</li><li>Move the Sports Interactive folder from your OneDrive Documents into <code>C:\Users\&lt;your name&gt;\Documents</code>.</li><li>Start FM once to check your saves are there, then close it and run the installer again.</li></ol>`]
     ]},
     {id:"normal-fm", see:"It's selected but it still looks like normal FM", why:"Or the loading video plays and then you get the normal main menu", h:"WTS Skin is selected but the game doesn't look right", intro:"There's two parts to the skin. There's the skin files, which is what you're selecting in Preferences, and then there's a plugin that does most of the work. If the plugin doesn't load, you can still select the skin, but you won't get my main menu, the WTS Skin tab in Preferences or most of the new screens, and it'll look like the normal game.", items:[
-      ["log","How do I tell what's wrong?",String.raw`<p>Start the game, wait for the main menu, then close it and open <code>BepInEx\LogOutput.log</code> in your Football Manager 27 folder. The default Steam location is:</p>
-        <p><code>C:\Program Files (x86)\Steam\steamapps\common\Football Manager 27\BepInEx\LogOutput.log</code></p>
-        <p>If your game is somewhere else, right click it in Steam, go to Manage, then Browse local files, and open the BepInEx folder. Then look for one of these:</p>
-        <div class="errs"><div class="err"><b>"An Application Control policy has blocked this file" or <code>0x800711C7</code></b><span>Windows is blocking the plugin. <a href="#wts-fix-smart-app-control">Fix Smart App Control</a></span></div>
-        <div class="err"><b><code>MissingMethodException</code></b><span>Old BepInEx files. <a href="#wts-fix-main-menu">Clear the old BepInEx files</a></span></div>
-        <div class="err"><b>There's no log file, or it's from an old date</b><span>BepInEx isn't starting. <a href="#wts-fix-antivirus">Check your antivirus</a>, or <a href="#wts-fix-moved-game">whether you've moved the game</a></span></div>
-        <div class="err"><b>"Applied skin:" followed by a different skin</b><span>The plugin is working but WTS Skin isn't selected. <a href="#wts-fix-select">Where to select it</a></span></div></div>`],
+      ["main-menu","The loading screen is WTS but the menu and the game look like normal FM. What's wrong?",String.raw`<p>There's quite a few different things that can cause this and they all look the same in game, so go through these in order and stop at the first one that matches what you've got.</p>
+        <p class="stp"><b>1. Check Preferences</b> In game, go to Preferences, then Interface, and look at the Skin option.</p>
+        <div class="errs"><div class="err"><b>There's no WTS Skin, or no skin option at all</b><span>The skin has most likely gone into a different folder from the one the game is using. <a href="#wts-fix-no-option">Put it in the right folder</a></span></div>
+        <div class="err"><b>WTS Skin is there but it isn't selected</b><span>Pick it and you're done. <a href="#wts-fix-select">Where to select it</a></span></div>
+        <div class="err"><b>WTS Skin is selected</b><span>The skin is fine, so it's the plugin. Carry on to the log.</span></div></div>
+        <p class="stp"><b>2. Check the log</b> Start the game, wait for the main menu, then close it and open the log. Pick where you got the game and this is where it normally is:</p>
+        ${WHERE(String.raw`BepInEx\LogOutput.log`)}
+        <div class="errs"><div class="err"><b>There's no log, or its date isn't from when you last played</b><span>The plugin isn't starting at all, and it's usually antivirus removing a file. <a href="#wts-fix-antivirus">Check your antivirus</a></span></div>
+        <div class="err"><b>It says "An Application Control policy has blocked this file" or <code>0x800711C7</code></b><span>Windows is blocking the plugin. <a href="#wts-fix-smart-app-control">Fix Smart App Control</a></span></div>
+        <div class="err"><b>It says <code>MissingMethodException</code></b><span>Your BepInEx files are old. <a href="#wts-fix-old-bepinex">Clear the old BepInEx files</a></span></div>
+        <div class="err"><b>It gets to "Chainloader startup complete" but there's no "Applied skin:" line</b><span>On Steam, the game has most likely started twice. <a href="#wts-fix-double-loading">Stop it loading twice</a>. On Epic or Xbox, send me the log. <a href="#wts-fix-help">What to send</a></span></div>
+        <div class="err"><b>It's none of these</b><span>Send me that log file and I'll have a look. <a href="#wts-fix-help">What to send</a></span></div></div>
+        <p>If the loading screen is the normal one as well, it's a different issue. <a href="#wts-fix-normal-loading">See what to do about that</a>.</p>`],
       ["smart-app-control","Smart App Control is blocking the .dll. How do I fix it?",String.raw`<p>This is one of the main ones I've seen. Smart App Control is part of Windows 11, and it blocks files that aren't signed and that Microsoft doesn't recognise. My plugin isn't signed, so Windows can block it even though the rest of the skin has installed fine, and that's why you can select it in Preferences but nothing looks the way it should. Only do this if you downloaded the skin from this page.</p>
-        <ol><li>Close FM and open <code>BepInEx\plugins\WTSSkin</code> in your Football Manager 27 folder.</li><li>Right click the file that starts with <code>FM27.WTSSkin</code>, choose Properties, tick Unblock if it's there, and press OK.</li><li>Start the game. If it's still blocked, open Windows Security, then App &amp; browser control, then Smart App Control settings, and choose Off.</li><li>Restart your PC and try again.</li></ol>
+        <ol><li>Close FM and open my plugin's folder:${WHERE(String.raw`BepInEx\plugins\WTSSkin`)}</li><li>Right click the file that starts with <code>FM27.WTSSkin</code>, choose Properties, tick Unblock if it's there, and press OK.</li><li>Start the game. If it's still blocked, open Windows Security, then App &amp; browser control, then Smart App Control settings, and choose Off.</li><li>Restart your PC and try again.</li></ol>
         <p>Try Unblock first, but it might not work for everyone, because <a href="https://support.microsoft.com/windows/smart-app-control-faq-285ea03d-fa88-4d56-882e-6698afdb7003" target="_blank" rel="noopener">Microsoft says</a> there's no way to let a single app through Smart App Control. Turning it off removes that protection for your whole PC, so that one's up to you. If your Windows is up to date you should be able to turn it back on afterwards, but on older versions you might have to reset Windows to get it back.</p>
         <p>If it's a work or school PC, it may be a policy that only your IT team can change.</p>`],
-      ["antivirus","Could my antivirus be the problem?",String.raw`<p>Yes, and it can remove files without really telling you. The main one to look for is <code>winhttp.dll</code>, which should be next to <code>fm.exe</code> in your Football Manager 27 folder, and if that's missing then the plugin won't load at all.</p>
+      ["antivirus","Could my antivirus be the problem?",String.raw`<p>Yes, and it can remove files without really telling you. The main one to look for is <code>winhttp.dll</code>, which should be next to <code>fm.exe</code> in your Football Manager 27 folder, and if that's missing then the plugin won't load at all. This is where your Football Manager 27 folder normally is:</p>
+        ${WHERE("")}
         <ol><li>Open Windows Security, then Virus &amp; threat protection, then Protection history, or check the history in your own antivirus.</li><li>Restore anything it took from your Football Manager 27 folder, and add an exception for that folder.</li><li>Run Install WTS Skin.bat again to put back anything missing.</li></ol>`],
-      ["moved-game","I've moved Football Manager to another drive. Does that matter?",String.raw`<p>It can do. When you move the game, a full copy can get left behind in the old folder, and if you point the installer at that one it'll go through the whole process and look like it's worked, but Steam is launching the game from the new folder. If you're not getting my loading video either, that's a good sign this is what's happened.</p>
-        <p>Right click FM27 in Steam, go to Manage and then Browse local files, and pick that folder in the installer. In 1.0.2 the installer checks where the game actually is, and if you pick the wrong folder it'll stop and tell you which one to use.</p>`],
-      ["main-menu","The loading video works but the main menu is empty or it's the normal one. How do I fix it?",String.raw`<p>If it isn't <a href="#wts-fix-smart-app-control">Smart App Control</a> or <a href="#wts-fix-antivirus">your antivirus</a>, it's usually old BepInEx files that don't match your version of the game. I've seen it with people running a load of other mods alongside the skin, and 1.0.2 has a fix in for it.</p>
-        <ol><li>Update to 1.0.2.</li><li>If it still happens, close FM and delete the <code>BepInEx\interop</code> folder. Only delete that one.</li><li>Start the game and give it a few minutes, because it has to rebuild that folder.</li><li>If it's still missing, move your other mods out of <code>BepInEx\plugins</code> and try WTS Skin on its own.</li></ol>`],
-      ["two-dlls","I've got two WTS .dll files. Is that right?",String.raw`<p>No, there should only be one. Close FM, look in <code>BepInEx\plugins</code> and the <code>WTSSkin</code> folder inside it, and remove the older <code>FM27.WTSSkin</code> file so only the newest is left.</p>`],
+      ["normal-loading","The loading screen is normal FM as well. What's happened?",String.raw`<p>That means the game you're playing doesn't have my game files in it. There's usually one of two reasons.</p>
+        <div class="errs"><div class="err"><b>You've moved the game, or you've got two copies of it</b><span>The skin has gone into the copy you're not playing. <a href="#wts-fix-moved-game">Install it to the right one</a></span></div>
+        <div class="err"><b>You've verified the game files since installing, or FM has updated</b><span>That puts the original files back over mine. Close FM, run Uninstall WTS Skin.bat, then run Install WTS Skin.bat again. If FM has updated, check there's a WTS version for it first.</span></div></div>`],
+      ["moved-game","I've moved Football Manager to another drive. Does that matter?",String.raw`<p>It can do. When you move the game, a full copy can get left behind in the old folder, and if you point the installer at that one it'll go through the whole process and look like it's worked, but Steam, Epic or the Xbox app is launching the game from the new folder. If you're not getting my loading video either, that's a good sign this is what's happened.</p>
+        <p>This is how to open the folder the game is really in, and that's the one to pick in the installer:</p>
+        ${WHERE(null)}
+        <p>In 1.0.2 the installer checks where the game actually is, and if you pick the wrong folder it'll stop and tell you which one to use.</p>`],
+      ["old-bepinex","I've got old BepInEx files. How do I clear them?",String.raw`<p>This is when BepInEx has files left over that don't match your version of the game. I've seen it with people running a load of other mods alongside the skin, and 1.0.2 has a fix in for it.</p>
+        <ol><li>Update to 1.0.2.</li><li>If it still happens, close FM, open the BepInEx folder and delete the folder inside it called <code>interop</code>. Only delete that one.${WHERE("BepInEx")}</li><li>Start the game and give it a few minutes, because it has to rebuild that folder.</li><li>If it's still not right, move your other mods out of <code>BepInEx\plugins</code> and try WTS Skin on its own.</li></ol>`],
+      ["double-loading","The game is starting twice. How do I stop it?",String.raw`<p>Only do this one if you're on Steam, WTS Skin is selected in Preferences and your log gets to "Chainloader startup complete" with no "Applied skin:" line in it. If you haven't looked yet, <a href="#wts-fix-main-menu">go through the checks first</a>, because a few other things look the same. The log is normally here, and the checks show you how to open it:</p>
+        <p><code>C:\Program Files (x86)\Steam\steamapps\common\Football Manager 27\BepInEx\LogOutput.log</code></p>
+        <p>What seems to happen is the first one loads my plugin and then FM restarts itself through Steam, and the second one, which is the one you're playing, runs without it. It can happen if you open FM from a shortcut while Steam is closed.</p>
+        <ol><li>Close FM, then close Steam completely by clicking Steam in the top left and choosing Exit, or restart your PC.</li><li>Open Steam first, then start FM with the Play button in your Steam library and not from a shortcut.</li><li>If it still looks like normal FM, close the game, right click FM27 in Steam, go to Manage, then Browse local files, and open <code>doorstop_config.ini</code> in Notepad. Change <code>ignore_disable_switch = false</code> to <code>ignore_disable_switch = true</code> and save it, then do the first two steps again.</li></ol>`],
+      ["two-dlls","I've got two WTS .dll files. Is that right?",String.raw`<p>No, there should only be one. Close FM, look in the plugins folder and the <code>WTSSkin</code> folder inside it, and remove the older <code>FM27.WTSSkin</code> file so only the newest is left.</p>
+        ${WHERE(String.raw`BepInEx\plugins`)}`],
       ["first-launch","The first launch is really slow, or the BepInEx console doesn't open. Is it broken?",String.raw`<p>No, that's all normal. The first launch after you install takes longer because BepInEx has to set itself up, and I've hidden the console window on purpose, so not seeing it doesn't mean anything has gone wrong.</p>`]
     ]},
     {id:"one-screen", see:"Most of it works but one screen looks wrong", why:"Finances, tactics lag, logos, stadiums or the Portal", h:"Most of it works but one screen looks wrong", items:[
       ["finances","Why am I getting the normal finances screen?",String.raw`<p>The game saves its own layouts on your PC, and an old one can override mine. The 1.0.2 installer moves that file out of the way for you, but if you want to do it yourself, close FM, go to <code>%USERPROFILE%\AppData\LocalLow\Sports Interactive\Football Manager 27\CustomGridCompositions</code> and move any file starting with <code>ClubFinancesCardGridComposition</code> to your desktop.</p>`],
-      ["tactics-lag","The tactics screen lags. What can I do?",String.raw`<p>Update to 1.0.2, because I've fixed the lag some of you were getting. If you changed <code>BackgroundPreload</code> to false to get round it, set it back to true in <code>BepInEx\config\local.fm27.wts.skin.cfg</code>, otherwise your other screens will be slower to load.</p>`],
+      ["tactics-lag","The tactics screen lags. What can I do?",String.raw`<p>Update to 1.0.2, because I've fixed the lag some of you were getting. If you changed <code>BackgroundPreload</code> to false to get round it, set it back to true, otherwise your other screens will be slower to load. It's in a file called <code>local.fm27.wts.skin.cfg</code>, which you can open in Notepad, and it's in this folder:</p>
+        ${WHERE(String.raw`BepInEx\config`)}`],
       ["logos","Why are competition logos missing, or showing as trophies?",String.raw`<p>Update to 1.0.2 first, because there were a few issues with logos in the older versions. If you're getting trophies where the logos should be, run Patch Trophy Pack.bat and select the trophy pack you've downloaded, and that should sort it. If you're still seeing a plain coloured square, your logo pack most likely doesn't have a logo for that competition.</p>`],
       ["stadiums","Why are some stadium pictures missing?",String.raw`<p>The stadium pack is optional and it covers around 1,550 clubs, so any other ground will get a default picture. There's also some grounds that are in the pack but aren't pulling through, because the game has a different name for them, and I'm working on a fix for that.</p>`],
       ["purple-portal","Why is my Portal background purple?",String.raw`<p>That one isn't the skin. It's the default background in FM27, and the game uses it when your next match is in a competition that doesn't have licensed artwork, so there's nothing wrong with your install.</p>`]
@@ -860,10 +897,10 @@
     ]},
     {id:"still-stuck", see:"Nothing has worked", why:"Clean reinstall, and what to send me", h:"Nothing has worked", items:[
       ["reinstall","How do I do a clean reinstall?",String.raw`<p>Your saves aren't touched by any of this.</p>
-        <ol><li>Close FM and run Uninstall WTS Skin.bat.</li><li>In Steam, right click FM27, go to Properties, then Installed Files, and click Verify integrity of game files. On Epic it's under Manage, then Verify.</li><li>Start FM once without the skin to make sure it works, then close it.</li><li>Extract the whole 1.0.2 ZIP to a new folder and run Install WTS Skin.bat from there.</li><li>Start the game and select WTS Skin in Preferences.</li></ol>
+        <ol><li>Close FM and run Uninstall WTS Skin.bat.</li><li>In Steam, right click FM27, go to Properties, then Installed Files, and click Verify integrity of game files. On Epic, click the three dots on FM27 and it's under Manage, then Verify. In the Xbox app, click the three dots and it's under Manage, then Files, then Verify and repair.</li><li>Start FM once without the skin to make sure it works, then close it.</li><li>Extract the whole 1.0.2 ZIP to a new folder and run Install WTS Skin.bat from there.</li><li>Start the game and select WTS Skin in Preferences.</li></ol>
         <p>Do the first two steps as well if FM has updated since you installed the skin, then wait for a WTS version that supports the new update.</p>`],
       ["help","Where do I get help, and what should I send?",String.raw`<p>Post in #wts-skin-support on the <a href="https://discord.gg/workthespace" target="_blank" rel="noopener">WorkTheSpace Discord</a> with:</p>
-        <ul><li>What's wrong, and a screenshot of it.</li><li>Your WTS version, which is in the bottom right of the main menu, and whether you're on Steam, Epic or Xbox.</li><li>The <code>BepInEx\LogOutput.log</code> file. Attach the file rather than pasting the text, because Discord cuts it off.</li><li>Any other mods you're using.</li><li>If the installer stopped, the text from Copy the full log.</li><li>If the game crashed, <code>Player.log</code> from <code>%USERPROFILE%\AppData\LocalLow\Sports Interactive\Football Manager 27</code>. Copy it before you start FM again, because it gets overwritten.</li></ul>`]
+        <ul><li>What's wrong, and a screenshot of it.</li><li>Your WTS version, which is in the bottom right of the main menu, and whether you're on Steam, Epic or Xbox.</li><li>Your log file. Attach the file rather than pasting the text, because Discord cuts it off. This is where it normally is:${WHERE(String.raw`BepInEx\LogOutput.log`)}</li><li>Any other mods you're using.</li><li>If the installer stopped, the text from Copy the full log.</li><li>If the game crashed, the game's own log as well, which is at <code>%USERPROFILE%\AppData\LocalLow\Sports Interactive\Football Manager 27\Player.log</code>. Paste that into the bar at the top of File Explorer to open it, because it's in a hidden folder. Save a copy of it before you start FM again, because it gets overwritten.</li></ul>`]
     ]}
   ];
 
@@ -924,7 +961,7 @@
   }
 
   $("wts-qa").innerHTML = QA.map(([t, q, a]) =>
-    `<details id="wts-q-${t.toLowerCase().replace(/ /g, "-")}"><summary><small>${esc(t)}</small>${esc(q)}</summary><p>${esc(a).replace("discord.gg/workthespace", '<a href="https://discord.gg/workthespace" target="_blank" rel="noopener">discord.gg/workthespace</a>')}</p></details>`).join("");
+    `<details id="wts-q-${t.toLowerCase().replace(/ /g, "-")}"><summary><small>${esc(t)}</small>${esc(q)}</summary><p>${esc(a).replace("discord.gg/workthespace", '<a href="https://discord.gg/workthespace" target="_blank" rel="noopener">discord.gg/workthespace</a>').replace("where to find it", '<a href="#wts-fix-help">where to find it</a>')}</p></details>`).join("");
   // Each question has its own link too, #wts-q-<tag>, put in the address bar when it's opened.
   { const qa = $("wts-qa");
     const goQ = () => { const el = location.hash.startsWith("#wts-q-") && document.getElementById(location.hash.slice(1)); if (!el) return false; el.open = true; el.scrollIntoView({block: "start"}); return true; };
@@ -938,13 +975,19 @@
     tl.innerHTML = FIXES.map((f, i) => `<button type="button" role="tab" id="wts-fixt-${f.id}" aria-controls="wts-fix-${f.id}" aria-selected="${!i}" tabindex="${i ? -1 : 0}"><b>${esc(f.see)}</b><small>${esc(f.why)}</small></button>`).join("");
     pw.innerHTML = FIXES.map((f, i) => `<div role="tabpanel" id="wts-fix-${f.id}" aria-labelledby="wts-fixt-${f.id}"${i ? ' hidden="until-found"' : ""}><div class="card inbox fixp"><h3>${esc(f.h)}</h3>${f.intro ? `<p>${esc(f.intro)}</p>` : f.introHtml ? `<p>${f.introHtml}</p>` : ""}${
       (f.errors || []).map(([id, m, a]) => `<div class="err" id="wts-fix-${id}"><b><a href="#wts-fix-${id}">${esc(m)}</a></b><span>${a}</span></div>`).join("")}<div>${
-      f.items.map(([id, q, a]) => `<details id="wts-fix-${id}"><summary>${esc(q)}</summary>${a}</details>`).join("")}</div></div></div>`).join("");
+      f.items.map(([id, q, a]) => `<details id="wts-fix-${id}"${id === "main-menu" ? " open" : ""}><summary>${esc(q)}</summary>${a}</details>`).join("")}</div></div></div>`).join("");
+    const store = id => { pw.querySelectorAll(".wh [data-s]").forEach(x => { const on = x.dataset.s === id; if (x.matches("button")) x.setAttribute("aria-pressed", on); else x.hidden = !on; }); };
+    let saved = null; try { saved = localStorage.getItem("wts-store"); } catch {}
+    store(STORES.some(x => x[0] === saved) ? saved : "steam");
+    pw.addEventListener("click", e => { const b = e.target.closest(".whs button"); if (!b) return; const y = b.getBoundingClientRect().top; store(b.dataset.s);
+      scrollBy({top: b.getBoundingClientRect().top - y, behavior: "instant"}); try { localStorage.setItem("wts-store", b.dataset.s); } catch {} });
     const tabs = [...tl.children], panels = [...pw.children];
     const pick = i => { tabs.forEach((t, j) => { t.setAttribute("aria-selected", j === i); t.tabIndex = j === i ? 0 : -1; });
       panels.forEach((p, j) => { if (j === i) p.removeAttribute("hidden"); else p.setAttribute("hidden", "until-found"); }); };
     const link = id => history.replaceState(null, "", "#" + id);
     const light = el => { pw.querySelectorAll(".err.on").forEach(x => x.classList.remove("on")); if (el.matches(".err")) el.classList.add("on"); };
-    const goFix = (hash, smooth) => { const el = hash.startsWith("#wts-fix-") && document.getElementById(hash.slice(1)); if (!el || !pw.contains(el)) return false;
+    const MOVED = {"#wts-fix-log": "#wts-fix-main-menu"}; // links already shared under an old name
+    const goFix = (hash, smooth) => { hash = MOVED[hash] || hash; const el = hash.startsWith("#wts-fix-") && document.getElementById(hash.slice(1)); if (!el || !pw.contains(el)) return false;
       pick(panels.findIndex(p => p.contains(el))); if (el.tagName === "DETAILS") el.open = true;
       light(el); (panels.includes(el) ? $("wts-issues") : el).scrollIntoView({behavior: smooth && MO ? "smooth" : "auto", block: "start"}); return true; };
     tabs.forEach((t, i) => {
