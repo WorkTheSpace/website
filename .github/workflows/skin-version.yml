@@ -1,0 +1,29 @@
+name: Skin version file
+
+# Keeps skin/version.json (read by the skin's update notice) equal to the version on the skin page.
+on:
+  push:
+    paths: [skin/**, .github/sync-version.py, .github/workflows/skin-version.yml]
+
+permissions:
+  contents: write
+  pages: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 .github/sync-version.py
+      - name: Commit the file if it changed
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add skin/version.json
+          git diff --cached --quiet && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Skin version file: $(cat skin/version.json)"
+          git push
+          # A push made by a workflow doesn't publish the site by itself, so ask for it.
+          if [ "$GITHUB_REF" = refs/heads/main ]; then gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"; fi
