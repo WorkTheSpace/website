@@ -518,7 +518,7 @@
 #wts .fixtip{margin-bottom:18px;padding:14px 16px;border-radius:6px;border:1px solid var(--line);border-left:4px solid var(--pink);background:var(--p1)}
 #wts .fixtip strong{display:block;font-size:16px;margin-bottom:4px}
 #wts .fixtip span{color:var(--soft)}
-#wts .help{display:flex;flex-wrap:wrap;gap:14px 28px;align-items:center;justify-content:space-between;margin-bottom:10px;padding:18px 20px;border-radius:6px;border:1px solid rgb(88 101 242/.55);background:linear-gradient(135deg,rgb(88 101 242/.3),rgb(88 101 242/.08) 70%),var(--p1)}
+#wts .help{display:flex;flex-wrap:wrap;gap:14px 28px;align-items:center;justify-content:space-between;margin-top:24px;padding:18px 20px;border-radius:6px;border:1px solid rgb(88 101 242/.55);background:linear-gradient(135deg,rgb(88 101 242/.3),rgb(88 101 242/.08) 70%),var(--p1)}
 #wts .help>div{flex:1 1 380px}
 #wts .help strong{display:block;font-size:20px;line-height:1.3;margin-bottom:4px}
 #wts .help span{color:#d3d3dc}
@@ -754,7 +754,7 @@
         <div class="fx"><b>Step 2</b><div><strong>Run Install WTS Skin.bat</strong><span>It finds your game and backs up every file it replaces before it installs anything.</span></div></div>
         <div class="fx"><b>Step 3</b><div><strong>Pick the skin</strong><span>In game, open Preferences and choose WTS Skin at the bottom, next to Reset Layouts. All of its own settings are in the WTS Skin tab.</span></div></div>
         <p class="note">To remove it, run <code>Uninstall WTS Skin.bat</code> and it'll put back every file it replaced.</p>
-        <p class="note ask">Having issues? Check the <a href="#wts-issues">frequent issues</a>, or <a href="https://discord.gg/workthespace" target="_blank" rel="noopener">ask in the Discord</a>.</p>
+        <p class="note ask">Having issues? Check the <a href="#wts-issues">frequent issues</a>, because the fix is probably in there.</p>
         </div>
       </div>
     </div>
@@ -762,12 +762,12 @@
 
   <section class="sec" id="wts-issues" style="padding-top:0"><div class="w">
     <div class="sh"><h2>Frequent issues</h2><p>Quite a few people have had issues getting the skin installed, and most of them come down to one of two things. Either the skin has gone into a folder the game isn't looking at, or Windows has blocked the plugin and it's never loaded.</p></div>
-    <div class="help"><div><strong>Still having issues? Ask in the Discord</strong><span>Post in #wts-skin-support and I'll have a look. Please ask there instead of tweeting me, because you can send me your log file and screenshots, and other people can help you as well.</span></div><a class="btn dc" href="https://discord.gg/workthespace" target="_blank" rel="noopener">Join the Discord</a></div>
     <div class="fixtip"><strong>Before you try anything else</strong><span>Make sure you're on WTS Skin 1.0.4 and Football Manager 27 version 27.2.1, because I've already fixed a lot of this stuff. You can install it over the top of your old version and you don't need to uninstall first.</span></div>
     <div class="fixw">
       <div class="fixn"><p class="kick" id="wts-fixl">What are you seeing?</p><div role="tablist" aria-labelledby="wts-fixl" aria-orientation="vertical" id="wts-fixt"></div></div>
       <div id="wts-fixp"></div>
     </div>
+    <div class="help"><div><strong>Still having issues? Ask in the Discord</strong><span>Post in #wts-skin-support and I'll have a look. Please ask there instead of tweeting me, because you can send me your log file and screenshots, and other people can help you as well.</span></div><a class="btn dc" href="https://discord.gg/workthespace" target="_blank" rel="noopener">Join the Discord</a></div>
   </div></section>
 
   <div class="foot"><div class="w"><span class="fl lg" aria-hidden="true"></span>WTS Skin is an unofficial, fan-made mod for Football Manager. It isn't affiliated with or endorsed by Sports Interactive or SEGA, and all trademarks belong to their owners. No game files are included, because the installer works from your own copy of the game. Please don't re-upload WTS Skin anywhere, link to workthe.space/skin instead.<br>Need help? <a href="https://discord.gg/workthespace" target="_blank" rel="noopener">Join the Discord</a></div></div>
@@ -1030,7 +1030,7 @@
     tl.innerHTML = FIXES.map((f, i) => `<button type="button" role="tab" id="wts-fixt-${f.id}" aria-controls="wts-fix-${f.id}" aria-selected="${!i}" tabindex="${i ? -1 : 0}"><b>${esc(f.see)}</b><small>${esc(f.why)}</small></button>`).join("");
     pw.innerHTML = FIXES.map((f, i) => `<div role="tabpanel" id="wts-fix-${f.id}" aria-labelledby="wts-fixt-${f.id}"${i ? ' hidden="until-found"' : ""}><div class="card inbox fixp"><h3>${esc(f.h)}</h3>${f.intro ? `<p>${esc(f.intro)}</p>` : f.introHtml ? `<p>${f.introHtml}</p>` : ""}${
       (f.errors || []).map(([id, m, a]) => `<div class="err" id="wts-fix-${id}"><b><a href="#wts-fix-${id}">${esc(m)}</a></b><span>${a}</span></div>`).join("")}<div>${
-      f.items.map(([id, q, a]) => `<details id="wts-fix-${id}"${id === "main-menu" || id === "help" ? " open" : ""}><summary>${esc(q)}</summary>${a}</details>`).join("")}</div>${f.id === "still-stuck" ? "" : `<p class="ask">Still not working? <a href="https://discord.gg/workthespace" target="_blank" rel="noopener">Ask in the Discord</a>, and here's <a href="#wts-fix-help">what to send me</a>.</p>`}</div></div>`).join("");
+      f.items.map(([id, q, a]) => `<details id="wts-fix-${id}"${id === "main-menu" || id === "help" ? " open" : ""}><summary>${esc(q)}</summary>${a}</details>`).join("")}</div>${f.id === "still-stuck" ? "" : `<p class="ask">Still not working? Check <a href="#wts-fix-help">what to send me</a>, then ask in the Discord below.</p>`}</div></div>`).join("");
     const store = id => { pw.querySelectorAll(".wh [data-s]").forEach(x => { const on = x.dataset.s === id; if (x.matches("button")) x.setAttribute("aria-pressed", on); else x.hidden = !on; }); };
     let saved = null; try { saved = localStorage.getItem("wts-store"); } catch {}
     store(STORES.some(x => x[0] === saved) ? saved : "steam");
