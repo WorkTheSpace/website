@@ -518,6 +518,14 @@
 #wts .fixtip{margin-bottom:18px;padding:14px 16px;border-radius:6px;border:1px solid var(--line);border-left:4px solid var(--pink);background:var(--p1)}
 #wts .fixtip strong{display:block;font-size:16px;margin-bottom:4px}
 #wts .fixtip span{color:var(--soft)}
+#wts .help{display:flex;flex-wrap:wrap;gap:14px 28px;align-items:center;justify-content:space-between;margin-bottom:10px;padding:18px 20px;border-radius:6px;border:1px solid rgb(88 101 242/.55);background:linear-gradient(135deg,rgb(88 101 242/.3),rgb(88 101 242/.08) 70%),var(--p1)}
+#wts .help>div{flex:1 1 380px}
+#wts .help strong{display:block;font-size:20px;line-height:1.3;margin-bottom:4px}
+#wts .help span{color:#d3d3dc}
+#wts .btn.dc{background:#5865f2}
+#wts .btn.dc:hover{background:#4752c4}
+#wts .fixp>.ask{margin:14px 0 0!important;padding:14px 8px 0;border-top:1px solid var(--line)}
+#wts .ask a{color:var(--ink);font-weight:600}
 #wts .fixw{display:grid;grid-template-columns:minmax(260px,340px) minmax(0,1fr);gap:18px;align-items:start}
 #wts .fixn{position:sticky;top:76px}
 #wts .fixn button{display:block;width:100%;text-align:left;font:inherit;color:var(--ink);cursor:pointer;margin:0 0 6px;padding:12px 14px;background:var(--p1);border:1px solid var(--line);border-left:4px solid transparent;border-radius:6px;transition:background-color .2s,border-color .2s}
@@ -664,7 +672,7 @@
               <li><b>Data Hub</b>: Scatter graphs open the player card in one click and it stays open, and if you can't use Compare yet it tells you why.</li>
               <li><b>Languages</b>: Quite a few things that were missing or messed up in other languages are fixed, including the Actions button, wages, position filters, Find Similar, shortlists and manager awards.</li>
               <li><b>Main menu warnings</b>: They have the right steps in them now, and the button on the BepInEx one works.</li>
-              <li><b>Inbox</b>: I've put a fix in for messages sometimes coming up blank, but it's a hard one to test, so let me know in the Discord if you still see it.</li>
+              <li><b>Inbox</b>: I've put a fix in for messages sometimes coming up blank, but it's a hard one to test, so let me know in the <a href="https://discord.gg/workthespace" target="_blank" rel="noopener">Discord</a> if you still see it.</li>
               <li><b>Installer</b>: It asks you to remove any other skins first, lists any leftover files from other mods and shows you where they are, and it can repair missing BepInEx files. It also changes a BepInEx setting that could leave the plugin off if FM started twice.</li>
             </ul>
             <p class="kick" style="margin-top:14px!important">Version 1.0.3 · new</p>
@@ -672,7 +680,7 @@
               <li><b>Update notice</b>: The main menu now tells you when a new version of the skin is out, with a button to go and get it. "Don't show again" only hides it for that version, so you'll still hear about the next one.</li>
               <li><b>Install problems</b>: If the skin isn't installed properly or BepInEx isn't running, the main menu says so and gives you a button that opens the fix on this page.</li>
               <li><b>Game updates</b>: If FM has been updated and the skin hasn't caught up yet, the main menu tells you and explains how to uninstall it until it has.</li>
-              <li><b>Languages</b>: I've translated the skin's own text into all of FM's languages, and it changes when you switch language. The translations are new, so let me know in the Discord if one reads wrong.</li>
+              <li><b>Languages</b>: I've translated the skin's own text into all of FM's languages, and it changes when you switch language. The translations are new, so let me know in the <a href="https://discord.gg/workthespace" target="_blank" rel="noopener">Discord</a> if one reads wrong.</li>
               <li><b>Training</b>: U21 and U18 players now have a Training tab.</li>
               <li><b>Comparison</b>: There's a new "Your division" option.</li>
               <li><b>Smooth Loading</b>: The settings are simpler, and player preloading is now its own switch, which is off by default.</li>
@@ -746,6 +754,7 @@
         <div class="fx"><b>Step 2</b><div><strong>Run Install WTS Skin.bat</strong><span>It finds your game and backs up every file it replaces before it installs anything.</span></div></div>
         <div class="fx"><b>Step 3</b><div><strong>Pick the skin</strong><span>In game, open Preferences and choose WTS Skin at the bottom, next to Reset Layouts. All of its own settings are in the WTS Skin tab.</span></div></div>
         <p class="note">To remove it, run <code>Uninstall WTS Skin.bat</code> and it'll put back every file it replaced.</p>
+        <p class="note ask">Having issues? Check the <a href="#wts-issues">frequent issues</a>, or <a href="https://discord.gg/workthespace" target="_blank" rel="noopener">ask in the Discord</a>.</p>
         </div>
       </div>
     </div>
@@ -753,6 +762,7 @@
 
   <section class="sec" id="wts-issues" style="padding-top:0"><div class="w">
     <div class="sh"><h2>Frequent issues</h2><p>Quite a few people have had issues getting the skin installed, and most of them come down to one of two things. Either the skin has gone into a folder the game isn't looking at, or Windows has blocked the plugin and it's never loaded.</p></div>
+    <div class="help"><div><strong>Still having issues? Ask in the Discord</strong><span>Post in #wts-skin-support and I'll have a look. Please ask there instead of tweeting me, because you can send me your log file and screenshots, and other people can help you as well.</span></div><a class="btn dc" href="https://discord.gg/workthespace" target="_blank" rel="noopener">Join the Discord</a></div>
     <div class="fixtip"><strong>Before you try anything else</strong><span>Make sure you're on WTS Skin 1.0.4 and Football Manager 27 version 27.2.1, because I've already fixed a lot of this stuff. You can install it over the top of your old version and you don't need to uninstall first.</span></div>
     <div class="fixw">
       <div class="fixn"><p class="kick" id="wts-fixl">What are you seeing?</p><div role="tablist" aria-labelledby="wts-fixl" aria-orientation="vertical" id="wts-fixt"></div></div>
@@ -760,7 +770,7 @@
     </div>
   </div></section>
 
-  <div class="foot"><div class="w"><span class="fl lg" aria-hidden="true"></span>WTS Skin is an unofficial, fan-made mod for Football Manager. It isn't affiliated with or endorsed by Sports Interactive or SEGA, and all trademarks belong to their owners. No game files are included, because the installer works from your own copy of the game. Please don't re-upload WTS Skin anywhere, link to workthe.space/skin instead.</div></div>
+  <div class="foot"><div class="w"><span class="fl lg" aria-hidden="true"></span>WTS Skin is an unofficial, fan-made mod for Football Manager. It isn't affiliated with or endorsed by Sports Interactive or SEGA, and all trademarks belong to their owners. No game files are included, because the installer works from your own copy of the game. Please don't re-upload WTS Skin anywhere, link to workthe.space/skin instead.<br>Need help? <a href="https://discord.gg/workthespace" target="_blank" rel="noopener">Join the Discord</a></div></div>
 </div>
 
 <script>
@@ -940,12 +950,12 @@
     ], items:[
       ["folder-access","How do I let the installer through Controlled folder access?",String.raw`<ol><li>Open Windows Security, then Virus &amp; threat protection, then Ransomware protection.</li><li>If Controlled folder access is on, click Allow an app through Controlled folder access.</li><li>Add <code>C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe</code> and run the installer again.</li></ol>`]
     ]},
-    {id:"still-stuck", see:"Nothing has worked", why:"Clean reinstall, and what to send me", h:"Nothing has worked", items:[
+    {id:"still-stuck", see:"Nothing has worked", why:"Get help in the Discord, or do a clean reinstall", h:"Nothing has worked", items:[
+      ["help","Where do I get help, and what should I send?",String.raw`<p>Post in #wts-skin-support on the <a href="https://discord.gg/workthespace" target="_blank" rel="noopener">WorkTheSpace Discord</a> with:</p>
+        <ul><li>What's wrong, and a screenshot of it.</li><li>Your WTS version, which is in the bottom right of the main menu, and whether you're on Steam, Epic or Xbox.</li><li>Your log file. Attach the file rather than pasting the text, because Discord cuts it off. This is where it normally is:${WHERE(String.raw`BepInEx\LogOutput.log`)}</li><li>Any other mods you're using.</li><li>If the installer stopped, the text from Copy the full log.</li><li>If the game crashed, the game's own log as well, which is at <code>%USERPROFILE%\AppData\LocalLow\Sports Interactive\Football Manager 27\Player.log</code>. Paste that into the bar at the top of File Explorer to open it, because it's in a hidden folder. Save a copy of it before you start FM again, because it gets overwritten.</li></ul>`],
       ["reinstall","How do I do a clean reinstall?",String.raw`<p>Your saves aren't touched by any of this.</p>
         <ol><li>Close FM and run Uninstall WTS Skin.bat.</li><li>In Steam, right click FM27, go to Properties, then Installed Files, and click Verify integrity of game files. On Epic, click the three dots on FM27 and it's under Manage, then Verify. In the Xbox app, click the three dots and it's under Manage, then Files, then Verify and repair.</li><li>Start FM once without the skin to make sure it works, then close it.</li><li>Extract the whole 1.0.4 ZIP to a new folder and run Install WTS Skin.bat from there.</li><li>Start the game and select WTS Skin in Preferences.</li></ol>
-        <p>Do the first two steps as well if FM has updated since you installed the skin, then wait for a WTS version that supports the new update.</p>`],
-      ["help","Where do I get help, and what should I send?",String.raw`<p>Post in #wts-skin-support on the <a href="https://discord.gg/workthespace" target="_blank" rel="noopener">WorkTheSpace Discord</a> with:</p>
-        <ul><li>What's wrong, and a screenshot of it.</li><li>Your WTS version, which is in the bottom right of the main menu, and whether you're on Steam, Epic or Xbox.</li><li>Your log file. Attach the file rather than pasting the text, because Discord cuts it off. This is where it normally is:${WHERE(String.raw`BepInEx\LogOutput.log`)}</li><li>Any other mods you're using.</li><li>If the installer stopped, the text from Copy the full log.</li><li>If the game crashed, the game's own log as well, which is at <code>%USERPROFILE%\AppData\LocalLow\Sports Interactive\Football Manager 27\Player.log</code>. Paste that into the bar at the top of File Explorer to open it, because it's in a hidden folder. Save a copy of it before you start FM again, because it gets overwritten.</li></ul>`]
+        <p>Do the first two steps as well if FM has updated since you installed the skin, then wait for a WTS version that supports the new update.</p>`]
     ]}
   ];
 
@@ -1006,7 +1016,7 @@
   }
 
   $("wts-qa").innerHTML = QA.map(([t, q, a]) =>
-    `<details id="wts-q-${t.toLowerCase().replace(/ /g, "-")}"><summary><small>${esc(t)}</small>${esc(q)}</summary><p>${esc(a).replace("discord.gg/workthespace", '<a href="https://discord.gg/workthespace" target="_blank" rel="noopener">discord.gg/workthespace</a>').replace("where to find it", '<a href="#wts-fix-help">where to find it</a>')}</p></details>`).join("");
+    `<details id="wts-q-${t.toLowerCase().replace(/ /g, "-")}"><summary><small>${esc(t)}</small>${esc(q)}</summary><p>${esc(a).replace(/discord\.gg\/workthespace|Discord(?=\.$)/, '<a href="https://discord.gg/workthespace" target="_blank" rel="noopener">$&</a>').replace("where to find it", '<a href="#wts-fix-help">where to find it</a>')}</p></details>`).join("");
   // Each question has its own link too, #wts-q-<tag>, put in the address bar when it's opened.
   { const qa = $("wts-qa");
     const goQ = () => { const el = location.hash.startsWith("#wts-q-") && document.getElementById(location.hash.slice(1)); if (!el) return false; el.open = true; el.scrollIntoView({block: "start"}); return true; };
@@ -1020,7 +1030,7 @@
     tl.innerHTML = FIXES.map((f, i) => `<button type="button" role="tab" id="wts-fixt-${f.id}" aria-controls="wts-fix-${f.id}" aria-selected="${!i}" tabindex="${i ? -1 : 0}"><b>${esc(f.see)}</b><small>${esc(f.why)}</small></button>`).join("");
     pw.innerHTML = FIXES.map((f, i) => `<div role="tabpanel" id="wts-fix-${f.id}" aria-labelledby="wts-fixt-${f.id}"${i ? ' hidden="until-found"' : ""}><div class="card inbox fixp"><h3>${esc(f.h)}</h3>${f.intro ? `<p>${esc(f.intro)}</p>` : f.introHtml ? `<p>${f.introHtml}</p>` : ""}${
       (f.errors || []).map(([id, m, a]) => `<div class="err" id="wts-fix-${id}"><b><a href="#wts-fix-${id}">${esc(m)}</a></b><span>${a}</span></div>`).join("")}<div>${
-      f.items.map(([id, q, a]) => `<details id="wts-fix-${id}"${id === "main-menu" ? " open" : ""}><summary>${esc(q)}</summary>${a}</details>`).join("")}</div></div></div>`).join("");
+      f.items.map(([id, q, a]) => `<details id="wts-fix-${id}"${id === "main-menu" || id === "help" ? " open" : ""}><summary>${esc(q)}</summary>${a}</details>`).join("")}</div>${f.id === "still-stuck" ? "" : `<p class="ask">Still not working? <a href="https://discord.gg/workthespace" target="_blank" rel="noopener">Ask in the Discord</a>, and here's <a href="#wts-fix-help">what to send me</a>.</p>`}</div></div>`).join("");
     const store = id => { pw.querySelectorAll(".wh [data-s]").forEach(x => { const on = x.dataset.s === id; if (x.matches("button")) x.setAttribute("aria-pressed", on); else x.hidden = !on; }); };
     let saved = null; try { saved = localStorage.getItem("wts-store"); } catch {}
     store(STORES.some(x => x[0] === saved) ? saved : "steam");
@@ -1092,7 +1102,7 @@
     const io2 = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { track.classList.add("in"); setTimeout(() => track.classList.remove("pre", "in"), 1900); io2.disconnect(); } }, {threshold: .35}); io2.observe(track); }
   // Scroll-in: only for things below the first screen, so nothing on screen at load is hidden.
   if ("IntersectionObserver" in window && matchMedia("(prefers-reduced-motion: no-preference)").matches) {
-    const items = [...document.querySelectorAll("#wts .sh, #wts .step .tx, #wts .step .pics, #wts .dl>.card, #wts #wts-qa details, #wts .fixtip, #wts .fixw")];
+    const items = [...document.querySelectorAll("#wts .sh, #wts .step .tx, #wts .step .pics, #wts .dl>.card, #wts #wts-qa details, #wts .help, #wts .fixtip, #wts .fixw")];
     const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("on"); io.unobserve(e.target); } }), {rootMargin: "0px 0px -8% 0px"});
     items.forEach((el, i) => {
       if (el.getBoundingClientRect().top < innerHeight) return;
