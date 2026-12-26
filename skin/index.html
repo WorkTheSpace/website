@@ -32,7 +32,6 @@
         <a class="btn alt" href="https://buymeacoffee.com/workthespace" target="_blank" rel="noopener">Buy me a coffee</a>
       </div>
     </div>
-    <div class="ibx"><h2>Inbox</h2><ul id="wts-inbox"></ul></div>
   </div></section>
 
   <!-- .github/sync-version.py reads the version from the span below and from FILES. Both must match. -->
@@ -245,14 +244,6 @@
     ["Data Hub sidebar", "data-hub-filters", "Pick a player in the list for his percentile chart, Compare and Find Similar Players."]
   ];
 
-  // Inbox: each message links to the highlight that covers it, and picks the screenshot when it's named.
-  const INBOX = [
-    ["Recruitment Data Hub added","Every player in the leagues you pick, scored against their own division.","#wts-hl-2"],
-    ["Expert mode available","Hide the attributes for a save and judge players on their data and reports instead.","#wts-hl-3"],
-    ["Squad Info added","Leaders, squad make-up and live charts under your squad list.","#wts-hl-4","squad-info"],
-    ["Club History opened","A trophy room, an honours timeline and an all-time Best XI.","#wts-hl-5"]
-  ];
-
   // Questions: [id, question, answer]. The id makes the link, #wts-q-<id>. The first QSHOWN are listed, the rest are behind a button.
   const QSHOWN = 7;
   const QA = [
@@ -418,7 +409,6 @@
     const set = n => { k = n; ims.forEach((im, j) => im.classList.toggle("on", j === k)); bs.forEach((b, j) => { b.classList.toggle("on", j === k); b.setAttribute("aria-pressed", j === k); });
       box.setAttribute("aria-label", `Open ${ims[k].alt} full size`); };
     const stop = () => { done = true; c.classList.remove("run"); };
-    c._show = key => { stop(); set(Math.max(0, ims.findIndex(im => im.getAttribute("src").includes(key)))); };
     bs.forEach((b, j) => { b.addEventListener("click", () => { stop(); set(j); });
       b.querySelector("i").addEventListener("animationend", () => { if (j !== k || done) return; if (k === ims.length - 1) { stop(); set(0); } else set(k + 1); }); });
     box.addEventListener("click", stop);
@@ -429,11 +419,6 @@
     const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("on"); io.unobserve(e.target); } }), {rootMargin: "0px 0px -8% 0px"});
     root.classList.add("mo"); root.querySelectorAll(".step").forEach(s => io.observe(s));
   }
-
-  $("wts-inbox").innerHTML = INBOX.map(([h, t, href, img]) => `<li><a href="${href}"${img ? ` data-img="${esc(img)}"` : ""}><b>${esc(h)}</b><span>${esc(t)}</span></a></li>`).join("");
-  $("wts-inbox").addEventListener("click", e => { const a = e.target.closest("a"); if (!a) return; e.preventDefault();
-    const st = document.querySelector(a.getAttribute("href")), c = st.querySelector(".cyc"); if (a.dataset.img && c) c._show(a.dataset.img);
-    st.scrollIntoView({behavior: calm, block: innerWidth > 1000 ? "center" : "start"}); link(st.id); });
 
   // ===== download =====
   $("wts-files").innerHTML = FILES.map(f =>
