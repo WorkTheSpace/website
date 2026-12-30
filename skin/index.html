@@ -178,6 +178,7 @@
     <form class="fixs" role="search" id="wts-fixs"><label for="wts-fixq">Search the frequent issues</label><input type="search" id="wts-fixq" placeholder="Try OneDrive or Smart App Control" autocomplete="off" spellcheck="false" enterkeyhint="search"></form>
     <p class="sr" role="status" id="wts-fixc"></p>
     <div id="wts-fixr" hidden></div>
+    <div class="fixc" id="wts-fixm"></div>
     <div class="fixw" id="wts-fixw">
       <div class="fixn"><p id="wts-fixl">What are you seeing?</p><div role="tablist" aria-labelledby="wts-fixl" aria-orientation="vertical" id="wts-fixt"></div></div>
       <div id="wts-fixp"></div>
@@ -375,6 +376,16 @@
     ]}
   ];
 
+  // The ones people report the most, shown as tiles above the picker: fix id, title, line under it. The first one is highlighted.
+  const COMMON = [
+    ["smart-app-control","Smart App Control is blocking it","The skin is selected but it looks like normal FM"],
+    ["no-option","WTS Skin isn't in Preferences","Or there's no skin option at all"],
+    ["main-menu","The main menu is normal FM","But the loading screen is WTS"],
+    ["onedrive","The installer says OneDrive","It won't use your user data folder"],
+    ["missing-graphics","Saves or graphics are missing","Or your tactics, faces or logos"],
+    ["mod-loader","\"Unrecognised mod loader\"","The installer stops with this error"]
+  ];
+
   // Extra words people might search for that aren't in the answer itself. The search already covers every title and answer.
   const FIND = {
     "select": "turn on enable activate change switch skin", "no-option": "dropdown not showing up missing cant find skin", "location": "gamepass xbox save location",
@@ -509,6 +520,7 @@
     const SKIP = new Set("a an and are at be been but can cant do does doesnt dont for from get getting got have help how i if im in is isnt it its ive just me my of on or please so that the there this to was what whats when where why will with wont you your fix problem issue error wts fm fm27".split(" "));
     const fixes = FIXES.flatMap(f => [...(f.errors || []).map(([id, q, a]) => [id, q, `<p>${a}</p>`]), ...f.items].map(([id, q, a]) =>
       ({id, q, a, group: f.see, fields: [[field(plain(q)), 8], [field(plain(FIND[id] || "")), 5], [field(text(a)), 2], [field(plain(f.see)), 1]]})));
+    $("wts-fixm").innerHTML = `<h3>Most common issues</h3><div>${COMMON.map(([id, t, d]) => `<a href="#wts-fix-${id}"><b>${esc(t)}</b><small>${esc(d)}</small></a>`).join("")}</div>`;
     const near = (a, b) => { // one letter wrong, missing, extra or swapped
       if (Math.abs(a.length - b.length) > 1 || a[0] !== b[0]) return false;
       let i = 0; while (i < a.length && a[i] === b[i]) i++;
@@ -529,7 +541,7 @@
     };
     const find = () => {
       const q = box.value.trim(), res = q ? search(q) : [];
-      $("wts-fixw").hidden = !!q; out.hidden = !q;
+      $("wts-fixw").hidden = $("wts-fixm").hidden = !!q; out.hidden = !q;
       $("wts-fixc").textContent = !q ? "" : res.length ? `${res.length} ${res.length === 1 ? "result" : "results"}` : "No results";
       out.innerHTML = !q ? "" : res.length ? `<div class="card inbox fixp">${res.map(x => `<details data-fix="wts-fix-${x.id}"${res.length === 1 ? " open" : ""}><summary>${esc(x.q)}<small>${esc(x.group)}</small></summary>${x.a}</details>`).join("")}</div>`
         : `<div class="card fixp"><p>I couldn't find anything for that. Try fewer words or part of the error message, and if it's still not coming up, <a href="#wts-fix-help">check what to send me</a> and ask in the Discord below.</p></div>`;

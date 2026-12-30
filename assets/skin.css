@@ -122,7 +122,14 @@ code{background:var(--p3);padding:1px 6px;border-radius:3px;font-size:var(--s);o
 .fixs input{width:100%;height:50px;padding:0 16px;font:16px Inter,system-ui,sans-serif;color:var(--ink);background:var(--p1);border:1px solid rgb(255 255 255/.24);border-radius:var(--r);color-scheme:dark}
 .fixs input::placeholder{color:var(--soft);opacity:1}
 #wts-fixr{min-height:50vh} /* so the page doesn't jump while you type */
-#wts-fixr small{display:block;margin-top:2px;font-size:var(--s);font-weight:400;line-height:1.4;color:var(--soft)}
+.fixc{margin-bottom:28px}
+.fixc h3{font:600 var(--m)/1.6 Inter,system-ui,sans-serif;text-transform:none;letter-spacing:0;margin-bottom:10px}
+.fixc>div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.fixc a{padding:12px 16px;text-decoration:none;background:var(--p1);border:1px solid var(--line);border-radius:var(--r)}
+.fixc a:hover{background:var(--p3)}
+.fixc a:first-child{background:var(--p3);border-color:var(--pink)}
+.fixc b{display:block;font-weight:600;line-height:1.35}
+#wts-fixr small,.fixc small{display:block;margin-top:2px;font-size:var(--s);font-weight:400;line-height:1.4;color:var(--soft)}
 .fixn{position:sticky;top:calc(var(--nav) + 16px)}
 .fixn p{font-weight:600;margin-bottom:10px;color:var(--ink)}
 .fixn button{display:block;width:100%;text-align:left;font:inherit;color:var(--ink);cursor:pointer;margin:0 0 4px;padding:11px 14px;background:none;border:1px solid transparent;border-radius:var(--r)}
@@ -176,5 +183,5 @@ code{background:var(--p3);padding:1px 6px;border-radius:3px;font-size:var(--s);o
   .step,.step.flip{grid-template-columns:minmax(0,1fr);gap:18px}
   .step.flip .pics{order:0}
 }
-@media(max-width:900px){.fixw{grid-template-columns:minmax(0,1fr)}.fixn{position:static}}
-@media(max-width:700px){.step.duo .pics,.spec .w{grid-template-columns:minmax(0,1fr)}.err{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:900px){.fixw{grid-template-columns:minmax(0,1fr)}.fixc>div{grid-template-columns:repeat(2,minmax(0,1fr))}.fixn{position:static}}
+@media(max-width:700px){.fixc>div{grid-template-columns:minmax(0,1fr)}.step.duo .pics,.spec .w{grid-template-columns:minmax(0,1fr)}.err{grid-template-columns:minmax(0,1fr)}}
