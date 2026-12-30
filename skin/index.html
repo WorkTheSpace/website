@@ -376,8 +376,15 @@
     ]}
   ];
 
-  // The ones people report the most, shown above the picker. The first is always open. Each one is still in its own group below as well.
-  const COMMON = ["smart-app-control", "no-option", "main-menu", "onedrive", "missing-graphics", "mod-loader"];
+  // The ones people report the most, shown as tiles above the picker: fix id, title, line under it. The first one is highlighted.
+  const COMMON = [
+    ["smart-app-control","Smart App Control is blocking it","The skin is selected but it looks like normal FM"],
+    ["no-option","WTS Skin isn't in Preferences","Or there's no skin option at all"],
+    ["main-menu","The main menu is normal FM","But the loading screen is WTS"],
+    ["onedrive","The installer says OneDrive","It won't use your user data folder"],
+    ["missing-graphics","Saves or graphics are missing","Or your tactics, faces or logos"],
+    ["mod-loader","\"Unrecognised mod loader\"","The installer stops with this error"]
+  ];
 
   // Extra words people might search for that aren't in the answer itself. The search already covers every title and answer.
   const FIND = {
@@ -513,9 +520,7 @@
     const SKIP = new Set("a an and are at be been but can cant do does doesnt dont for from get getting got have help how i if im in is isnt it its ive just me my of on or please so that the there this to was what whats when where why will with wont you your fix problem issue error wts fm fm27".split(" "));
     const fixes = FIXES.flatMap(f => [...(f.errors || []).map(([id, q, a]) => [id, q, `<p>${a}</p>`]), ...f.items].map(([id, q, a]) =>
       ({id, q, a, group: f.see, fields: [[field(plain(q)), 8], [field(plain(FIND[id] || "")), 5], [field(text(a)), 2], [field(plain(f.see)), 1]]})));
-    { const [first, ...rest] = COMMON.map(id => fixes.find(x => x.id === id)), head = x => `${esc(x.q)}<small>${esc(x.group)}</small>`;
-      $("wts-fixm").innerHTML = `<h3>Most common issues</h3><div class="fixc2"><div class="card inbox fixp"><h4>${head(first)}</h4>${first.a}</div><div class="card inbox fixp">${rest.map(x => `<details data-fix="wts-fix-${x.id}"><summary>${head(x)}</summary>${x.a}</details>`).join("")}</div></div>`;
-      store(saved); }
+    $("wts-fixm").innerHTML = `<h3>Most common issues</h3><div>${COMMON.map(([id, t, d]) => `<a href="#wts-fix-${id}"><b>${esc(t)}</b><small>${esc(d)}</small></a>`).join("")}</div>`;
     const near = (a, b) => { // one letter wrong, missing, extra or swapped
       if (Math.abs(a.length - b.length) > 1 || a[0] !== b[0]) return false;
       let i = 0; while (i < a.length && a[i] === b[i]) i++;
