@@ -175,7 +175,10 @@
   <section class="sec" id="wts-issues"><div class="w">
     <h2>Frequent issues</h2>
     <p>Before you try anything else, make sure you're on WTS Skin 1.0.4 and Football Manager 27 version 27.2.1, because I've already fixed a lot of this stuff. You can install it over the top of your old version and you don't need to uninstall first.</p>
-    <div class="fixw">
+    <form class="fixs" role="search" id="wts-fixs"><label for="wts-fixq">Search the frequent issues</label><input type="search" id="wts-fixq" placeholder="Try OneDrive or Smart App Control" autocomplete="off" spellcheck="false" enterkeyhint="search"></form>
+    <p class="sr" role="status" id="wts-fixc"></p>
+    <div id="wts-fixr" hidden></div>
+    <div class="fixw" id="wts-fixw">
       <div class="fixn"><p id="wts-fixl">What are you seeing?</p><div role="tablist" aria-labelledby="wts-fixl" aria-orientation="vertical" id="wts-fixt"></div></div>
       <div id="wts-fixp"></div>
     </div>
@@ -372,6 +375,19 @@
     ]}
   ];
 
+  // Extra words people might search for that aren't in the answer itself. The search already covers every title and answer.
+  const FIND = {
+    "select": "turn on enable activate change switch skin", "no-option": "dropdown not showing up missing cant find skin", "location": "gamepass xbox save location",
+    "onedrive": "one drive cloud backup sync documents", "main-menu": "not working plugin not loading default menu log logoutput",
+    "smart-app-control": "sac dll blocked application control policy 0x800711C7 windows 11 unblock unsigned", "antivirus": "anti virus defender norton avast avg mcafee bitdefender kaspersky malwarebytes quarantine deleted virus trojan",
+    "normal-loading": "loading video verify update", "moved-game": "drive ssd moved copy", "old-bepinex": "MissingMethodException interop mods", "missing-bepinex": "interop il2cpp chainloader",
+    "double-loading": "twice two shortcut steam doorstop", "two-dlls": "duplicate", "first-launch": "stuck frozen black screen long time loading forever console",
+    "missing-graphics": "lost saves save game career disappeared deleted facepack", "finances": "finance money", "tactics-lag": "slow stutter fps performance laggy",
+    "logos": "badges logo pack trophy", "stadiums": "stadium background ground photos", "purple-portal": "pink background",
+    "windows-protected": "smartscreen unknown publisher", "folder-access": "ransomware protection permission denied", "error-88500000": "gamepass game pass",
+    "help": "support contact discord log crash crashing crashed bug report", "reinstall": "uninstall remove delete reinstall verify"
+  };
+
   const NEWS = [
     ["Recruitment","Recruitment Data Hub","Every player in the leagues you pick, scored against their own division, with per 90 figures and percentiles."],
     ["Squad","Squad Info","Leaders, make-up and live charts under your squad list, or full screen."],
@@ -459,10 +475,12 @@
     pw.innerHTML = FIXES.map((f, i) => `<div role="tabpanel" id="wts-fix-${f.id}" aria-labelledby="wts-fixt-${f.id}"${i ? ' hidden="until-found"' : ""}><div class="card inbox fixp"><h3>${esc(f.h)}</h3>${f.intro ? `<p>${esc(f.intro)}</p>` : f.introHtml ? `<p>${f.introHtml}</p>` : ""}${
       (f.errors || []).map(([id, m, a]) => `<div class="err" id="wts-fix-${id}"><b><a href="#wts-fix-${id}">${esc(m)}</a></b><span>${a}</span></div>`).join("")}<div>${
       f.items.map(([id, q, a]) => `<details id="wts-fix-${id}"${id === "main-menu" || id === "help" || (f.items.length === 1 && !f.errors) ? " open" : ""}><summary>${esc(q)}</summary>${a}</details>`).join("")}</div>${f.id === "still-stuck" ? "" : `<p class="ask">Still not working? Check <a href="#wts-fix-help">what to send me</a>, then ask in the Discord below.</p>`}</div></div>`).join("");
-    const store = id => { pw.querySelectorAll(".wh [data-s]").forEach(x => { const on = x.dataset.s === id; if (x.matches("button")) x.setAttribute("aria-pressed", on); else x.hidden = !on; }); };
+    const sec = $("wts-issues"), form = $("wts-fixs"), box = $("wts-fixq"), out = $("wts-fixr");
+    const store = id => { sec.querySelectorAll(".wh [data-s]").forEach(x => { const on = x.dataset.s === id; if (x.matches("button")) x.setAttribute("aria-pressed", on); else x.hidden = !on; }); };
     let saved = null; try { saved = localStorage.getItem("wts-store"); } catch {}
-    store(STORES.some(x => x[0] === saved) ? saved : "steam");
-    pw.addEventListener("click", e => { const b = e.target.closest(".whs button"); if (!b) return; const y = b.getBoundingClientRect().top; store(b.dataset.s);
+    if (!STORES.some(x => x[0] === saved)) saved = "steam";
+    store(saved);
+    sec.addEventListener("click", e => { const b = e.target.closest(".whs button"); if (!b) return; const y = b.getBoundingClientRect().top; store(saved = b.dataset.s);
       scrollBy({top: b.getBoundingClientRect().top - y, behavior: "instant"}); try { localStorage.setItem("wts-store", b.dataset.s); } catch {} });
     const tabs = [...tl.children], panels = [...pw.children];
     const pick = i => { tabs.forEach((t, j) => { t.setAttribute("aria-selected", j === i); t.tabIndex = j === i ? 0 : -1; });
@@ -470,6 +488,7 @@
     const light = el => { pw.querySelectorAll(".err.on").forEach(x => x.classList.remove("on")); if (el.matches(".err")) el.classList.add("on"); };
     const MOVED = {"#wts-fix-log": "#wts-fix-main-menu"}; // links already shared under an old name
     const goFix = (hash, smooth) => { hash = MOVED[hash] || hash; const el = hash.startsWith("#wts-fix-") && document.getElementById(hash.slice(1)); if (!el || !pw.contains(el)) return false;
+      if (box.value) { box.value = ""; find(); }
       pick(panels.findIndex(p => p.contains(el))); if (el.tagName === "DETAILS") el.open = true;
       light(el); (panels.includes(el) ? $("wts-issues") : el).scrollIntoView({behavior: smooth ? calm : "instant", block: "start"}); return true; };
     tabs.forEach((t, i) => {
@@ -478,10 +497,49 @@
         if (to === undefined) return; e.preventDefault(); pick(to % n); link(panels[to % n].id); tabs[to % n].focus(); });
     });
     panels.forEach((p, i) => p.addEventListener("beforematch", () => pick(i)));
-    pw.addEventListener("click", e => { const a = e.target.closest('a[href^="#wts-fix-"]'), q = e.target.closest("summary");
+    sec.addEventListener("click", e => { const a = e.target.closest('a[href^="#wts-fix-"]'), q = e.target.closest("summary");
       if (a && a.matches(".err>b>a")) { e.preventDefault(); light(a.closest(".err")); link(a.closest(".err").id); }
       else if (a) { if (goFix(a.getAttribute("href"), true)) { e.preventDefault(); link(a.getAttribute("href").slice(1)); } }
-      else if (q && !q.parentNode.open) link(q.parentNode.id); });
+      else if (q && !q.parentNode.open) link(q.parentNode.dataset.fix || q.parentNode.id); });
+
+    // Search. While there's something in the box, the matching fixes take the place of the picker, best match first.
+    const plain = t => t.toLowerCase().normalize("NFKD").replace(/[\u0300-\u036f'\u2019]/g, "").replace(/[^\p{L}\p{N}]+/gu, " ").trim();
+    const text = html => { const d = new DOMParser().parseFromString(html, "text/html"); d.querySelectorAll(".wh").forEach(x => x.remove()); return plain(d.body.innerHTML.replace(/<[^>]+>/g, " ")); };
+    const field = t => ({words: t.split(" "), solid: t.replace(/ /g, "")});
+    const SKIP = new Set("a an and are at be been but can cant do does doesnt dont for from get getting got have help how i if im in is isnt it its ive just me my of on or please so that the there this to was what whats when where why will with wont you your fix problem issue error wts fm fm27".split(" "));
+    const fixes = FIXES.flatMap(f => [...(f.errors || []).map(([id, q, a]) => [id, q, `<p>${a}</p>`]), ...f.items].map(([id, q, a]) =>
+      ({id, q, a, group: f.see, fields: [[field(plain(q)), 8], [field(plain(FIND[id] || "")), 5], [field(text(a)), 2], [field(plain(f.see)), 1]]})));
+    const near = (a, b) => { // one letter wrong, missing, extra or swapped
+      if (Math.abs(a.length - b.length) > 1 || a[0] !== b[0]) return false;
+      let i = 0; while (i < a.length && a[i] === b[i]) i++;
+      return a.slice(i + 1) === b.slice(i + 1) || a.slice(i) === b.slice(i + 1) || a.slice(i + 1) === b.slice(i) || (a[i] === b[i + 1] && a[i + 1] === b[i] && a.slice(i + 2) === b.slice(i + 2)); };
+    const search = q => {
+      const all = plain(q).split(" ").filter(Boolean), key = all.filter(w => !SKIP.has(w)), want = key.length ? key : all, whole = want.join("");
+      if (!want.length) return [];
+      const run = hit => fixes.map(x => { let score = 0, n = 0;
+        want.forEach(w => { const got = x.fields.reduce((sum, [f, pts]) => sum + pts * hit(f.words, w), 0); if (got) n++; score += got; });
+        // The whole search as one phrase, so "one drive" finds OneDrive and a pasted error finds its own entry.
+        if (whole.length > 3) x.fields.forEach(([f, pts]) => { if (f.solid.includes(whole)) { n = want.length; score += pts * 2; } });
+        return {x, score, n}; }).filter(r => r.n);
+      const word = (ws, w) => ws.includes(w) ? 1 : w.length > 1 && ws.some(v => v.startsWith(w)) ? .7 : 0;
+      let res = run(word);
+      if (!res.some(r => r.n === want.length)) { const loose = run((ws, w) => word(ws, w) || (w.length > 4 && ws.some(v => near(w, v)) ? .5 : 0)); if (loose.length) res = loose; }
+      const most = Math.max(0, ...res.map(r => r.n));
+      return res.filter(r => r.n === most).sort((a, b) => b.score - a.score).map(r => r.x);
+    };
+    const find = () => {
+      const q = box.value.trim(), res = q ? search(q) : [];
+      $("wts-fixw").hidden = !!q; out.hidden = !q;
+      $("wts-fixc").textContent = !q ? "" : res.length ? `${res.length} ${res.length === 1 ? "result" : "results"}` : "No results";
+      out.innerHTML = !q ? "" : res.length ? `<div class="card inbox fixp">${res.map(x => `<details data-fix="wts-fix-${x.id}"${res.length === 1 ? " open" : ""}><summary>${esc(x.q)}<small>${esc(x.group)}</small></summary>${x.a}</details>`).join("")}</div>`
+        : `<div class="card fixp"><p>I couldn't find anything for that. Try fewer words or part of the error message, and if it's still not coming up, <a href="#wts-fix-help">check what to send me</a> and ask in the Discord below.</p></div>`;
+      if (res.length) store(saved);
+    };
+    box.addEventListener("input", find);
+    box.addEventListener("keydown", e => { if (e.key === "Escape" && box.value) { e.preventDefault(); box.value = ""; find(); } });
+    form.addEventListener("submit", e => { e.preventDefault(); const d = out.querySelector("details"); if (d) { d.open = true; link(d.dataset.fix); d.querySelector("summary").focus(); } });
+    if (box.value) find(); // the browser can fill the box back in after going back or reloading
+
     addEventListener("hashchange", () => goFix(location.hash, true));
     if (goFix(location.hash)) addEventListener("load", () => goFix(location.hash), {once: true});
   }
